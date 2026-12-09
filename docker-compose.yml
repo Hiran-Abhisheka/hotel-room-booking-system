@@ -1,0 +1,70 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: hotel_booking
+    ports:
+      - '${PORT_MONGO}:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  auth-service:
+    build: ./services/auth-service
+    restart: unless-stopped
+    ports:
+      - '${PORT_AUTH}:${PORT_AUTH}'
+    environment:
+      PORT: ${PORT_AUTH}
+      MONGO_URI: ${MONGO_URI}
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN}
+    volumes:
+      # Bind mount makes source edits visible immediately.
+      - ./services/auth-service:/app
+      # Anonymous volume keeps container-installed node_modules from being hidden.
+      - /app/node_modules
+    depends_on:
+      - mongo
+
+  hotel-api-service:
+    build: ./services/hotel-api-service
+    restart: unless-stopped
+    ports:
+      - '${PORT_API}:${PORT_API}'
+    environment:
+      PORT: ${PORT_API}
+      MONGO_URI: ${MONGO_URI}
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN}
+    volumes:
+      - ./services/hotel-api-service:/app
+      - /app/node_modules
+    depends_on:
+      - mongo
+
+  realtime-service:
+    build: ./services/realtime-service
+    restart: unless-stopped
+    ports:
+      - '${PORT_REALTIME}:${PORT_REALTIME}'
+    environment:
+      PORT: ${PORT_REALTIME}
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN}
+    volumes:
+      - ./services/realtime-service:/app
+      - /app/node_modules
+
+  client:
+    build: ./client
+    restart: unless-stopped
+    ports:
+      - '${PORT_CLIENT}:5173'
+    environment:
+      VITE_AUTH_URL: ${VITE_AUTH_URL}
+      VITE_API_URL: ${VITE_API_URL}
+      VITE_REALTIME_URL: ${VITE_REALTIME_URL}
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+
+volumes:
+  mongo-data:
