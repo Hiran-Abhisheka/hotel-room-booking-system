@@ -1,0 +1,16 @@
+node_modules/
+.env
+dist/
+coverage/
+.DS_Store
+
+# IDE and editor folders.
+.vscode/
+.idea/
+.vs/
+*.iml
+
+# Local MongoDB data, if you ever run mongo outside Docker.
+mongo-data/
+data/db/
+*.log
