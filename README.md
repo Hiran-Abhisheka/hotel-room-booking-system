@@ -2,12 +2,12 @@
 
 A simple full-stack, distributed hotel room booking system for a university group project.
 Day 1 built the runnable skeleton: one React app, three small Node.js services, MongoDB and
-Docker Compose. Day 2 adds the auth-service: user registration, login, JWT protection and roles.
+Docker Compose. Day 2 adds the auth-service: staff accounts, login, JWT protection and roles.
 
 ## What is inside
 
 - `client/`: React + Vite frontend that shows the health of the three backend services.
-- `services/auth-service/`: Express service for registration, login and JWT-protected routes (port 4001).
+- `services/auth-service/`: Express service for staff accounts, login and JWT-protected routes (port 4001).
 - `services/hotel-api-service/`: Express service for future hotel and booking work (port 4002).
 - `services/realtime-service/`: Express + Socket.IO service for future real-time updates (port 4003).
 - `docker-compose.yml`: Starts MongoDB and all app containers with one command.
@@ -22,9 +22,10 @@ Day 1 scaffold:
 
 Day 2 auth-service:
 
-- `User` model with a hashed password and guest / receptionist / admin roles
-- register, login, `me` and a temporary admin-only route
+- `User` model with a hashed password and receptionist / admin roles
+- staff login, admin-created staff accounts, `me` and temporary role-check routes
 - JWT authentication and role middleware
+- an idempotent seed command that creates the first admin
 - central JSON error handling and request validation
 - unit and integration tests
 
@@ -99,56 +100,74 @@ Every error response has this shape:
 { "error": { "code": "ERROR_CODE", "message": "Human-readable message" } }
 ```
 
+### Staff-only model
+
+The auth-service only manages hotel staff. There is no public registration: the first
+`admin` is created with the seed command, and that admin then creates `receptionist`
+accounts through `POST /auth/staff`. The only roles are `receptionist` and `admin`.
+
 ### Endpoint summary
 
-| Method | Path               | Auth needed  | Success | Error codes                                   |
-| ------ | ------------------ | ------------ | ------- | --------------------------------------------- |
-| POST   | `/auth/register`   | No           | 201     | 400 validation, 409 email already exists      |
-| POST   | `/auth/login`      | No           | 200     | 400 validation, 401 invalid email or password |
-| GET    | `/auth/me`         | Bearer token | 200     | 401 missing / invalid token or deleted user   |
-| GET    | `/auth/admin-only` | Bearer token | 200     | 401 missing / invalid token, 403 not an admin |
+| Method | Path               | Auth needed         | Success | Error codes                                                            |
+| ------ | ------------------ | ------------------- | ------- | ---------------------------------------------------------------------- |
+| POST   | `/auth/login`      | No                  | 200     | 400 validation, 401 invalid email or password                          |
+| POST   | `/auth/staff`      | Admin bearer token  | 201     | 400 validation, 401 missing / invalid token, 403 not an admin, 409 email already exists |
+| GET    | `/auth/me`         | Bearer token        | 200     | 401 missing / invalid token or deleted user                            |
+| GET    | `/auth/admin-only` | Bearer token        | 200     | 401 missing / invalid token, 403 not an admin                          |
+| GET    | `/auth/staff-only` | Bearer token        | 200     | 401 missing / invalid token, 403 not a staff member                    |
 
 Notes:
 
-- `POST /auth/register` accepts `name`, `email` and `password`. Any `role` sent by the client is
-  ignored, so every new account is a `guest`.
+- `POST /auth/staff` accepts `name`, `email`, `password` and an optional `role`. Unknown fields
+  are ignored. An omitted `role` defaults to `receptionist`; the only accepted values are
+  `receptionist` and `admin`. An invalid role returns `400`.
+- Validation: `name` is 1–100 characters, `email` must look like an email address, and
+  `password` must be 8–72 **bytes** (not characters) of UTF-8. Values that are not strings
+  (objects, arrays, numbers, booleans, `null`) return `400` before the database is queried.
 - `passwordHash` is stored with bcryptjs and is never returned by any response.
 - `POST /auth/login` returns `{ "token": "...", "user": { ... } }`. Send the token as
-  `Authorization: Bearer <token>`.
+  `Authorization: Bearer <token>`. The token payload is `{ "sub": "<userId>", "role": "<role>" }`.
 - `GET /auth/me` returns `{ "user": { ... } }` for the user in the token.
-- `GET /auth/admin-only` is temporary and only exists to prove the role check works.
+- `GET /auth/admin-only` and `GET /auth/staff-only` are temporary routes that only exist to
+  prove the role checks work.
 
-### Register
+The examples below use Windows PowerShell 5.1. Run the login example first: every other
+example reuses the `$token` variable it sets.
 
-```bash
-curl -X POST http://localhost:4001/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Test Guest","email":"test@example.com","password":"password123"}'
+### First admin account (seed)
+
+Set the three seed values in `.env` before starting the containers:
+
+```dotenv
+SEED_ADMIN_NAME=Hotel Admin
+SEED_ADMIN_EMAIL=admin@example.com
+SEED_ADMIN_PASSWORD=ChangeMe123!
 ```
 
-Success `201`:
+Then create the admin inside the running auth-service container:
 
-```json
-{
-  "user": {
-    "id": "665f...",
-    "name": "Test Guest",
-    "email": "test@example.com",
-    "role": "guest",
-    "createdAt": "2026-12-11T10:00:00.000Z"
-  }
-}
+```powershell
+docker compose exec auth-service npm run seed:admin
 ```
 
-Validation `400` example: `{"error":{"code":"VALIDATION_ERROR","message":"Validation failed: email must be a valid email address"}}`.
-Duplicate email `409` example: `{"error":{"code":"EMAIL_ALREADY_EXISTS","message":"An account with this email already exists"}}`.
+The command is safe to run more than once. It validates the same rules as the API, creates an
+`admin` only when that email does not exist yet, and never overwrites an existing password or
+role. It never prints the password or the password hash. To run it outside Docker instead, set
+`MONGO_URI` and the same `SEED_ADMIN_*` variables, then run `npm run seed:admin` from
+`services/auth-service`.
 
 ### Login
 
-```bash
-curl -X POST http://localhost:4001/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"test@example.com","password":"password123"}'
+```powershell
+$body = @{
+  email    = 'admin@example.com'
+  password = 'ChangeMe123!'
+} | ConvertTo-Json
+
+$login = Invoke-RestMethod -Method Post -Uri 'http://localhost:4001/auth/login' `
+  -ContentType 'application/json' -Body $body
+
+$token = $login.token
 ```
 
 Success `200`:
@@ -158,9 +177,9 @@ Success `200`:
   "token": "eyJhbGciOiJIUzI1NiIs...",
   "user": {
     "id": "665f...",
-    "name": "Test Guest",
-    "email": "test@example.com",
-    "role": "guest",
+    "name": "Hotel Admin",
+    "email": "admin@example.com",
+    "role": "admin",
     "createdAt": "2026-12-11T10:00:00.000Z"
   }
 }
@@ -172,10 +191,46 @@ Wrong password and unknown email both return the same `401`:
 { "error": { "code": "INVALID_CREDENTIALS", "message": "Invalid email or password" } }
 ```
 
+### Create a staff account (admin only)
+
+This is the admin-creates-receptionist flow. Reuse `$token` from the login example.
+
+```powershell
+$body = @{
+  name     = 'Front Desk'
+  email    = 'reception@example.com'
+  password = 'ChangeMe123!'
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post -Uri 'http://localhost:4001/auth/staff' `
+  -ContentType 'application/json' -Headers @{ Authorization = "Bearer $token" } -Body $body
+```
+
+Success `201`:
+
+```json
+{
+  "user": {
+    "id": "665f...",
+    "name": "Front Desk",
+    "email": "reception@example.com",
+    "role": "receptionist",
+    "createdAt": "2026-12-11T10:00:00.000Z"
+  }
+}
+```
+
+Validation `400` example:
+`{"error":{"code":"VALIDATION_ERROR","message":"Validation failed: email must be a valid email address"}}`.
+Duplicate email `409` example:
+`{"error":{"code":"EMAIL_ALREADY_EXISTS","message":"An account with this email already exists"}}`.
+A receptionist token on this route returns `403 FORBIDDEN`.
+
 ### Current user (`me`)
 
-```bash
-curl http://localhost:4001/auth/me -H "Authorization: Bearer <token>"
+```powershell
+Invoke-RestMethod -Method Get -Uri 'http://localhost:4001/auth/me' `
+  -Headers @{ Authorization = "Bearer $token" }
 ```
 
 Success `200`:
@@ -184,9 +239,9 @@ Success `200`:
 {
   "user": {
     "id": "665f...",
-    "name": "Test Guest",
-    "email": "test@example.com",
-    "role": "guest",
+    "name": "Hotel Admin",
+    "email": "admin@example.com",
+    "role": "admin",
     "createdAt": "2026-12-11T10:00:00.000Z"
   }
 }
@@ -197,20 +252,22 @@ Deleted user: `401 UNAUTHORIZED`.
 
 ### Admin-only check
 
-```bash
-curl http://localhost:4001/auth/admin-only -H "Authorization: Bearer <token>"
+```powershell
+Invoke-RestMethod -Method Get -Uri 'http://localhost:4001/auth/admin-only' `
+  -Headers @{ Authorization = "Bearer $token" }
 ```
 
-- Guest token: `403 FORBIDDEN`
 - Admin token: `200 { "message": "admin ok" }`
+- Receptionist token: `403 FORBIDDEN`
 
-To promote the demo user for a manual test, run this inside the MongoDB container:
+### Staff-only check
 
-```bash
-docker compose exec mongo mongosh hotel_booking --eval 'db.users.updateOne({email:"test@example.com"},{$set:{role:"admin"}})'
+```powershell
+Invoke-RestMethod -Method Get -Uri 'http://localhost:4001/auth/staff-only' `
+  -Headers @{ Authorization = "Bearer $token" }
 ```
 
-Then log in again so the new token contains the `admin` role.
+- Receptionist or admin token: `200 { "message": "staff ok" }`
 
 ## Lint and test (per service)
 
