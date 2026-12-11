@@ -1,11 +1,12 @@
 // Unit tests for JWT signing and verification.
 const jwt = require('jsonwebtoken');
 const { signToken, verifyToken } = require('../../src/utils/token');
+const { ROLES } = require('../../src/constants/roles');
 
-const testUser = { id: '64b000000000000000000001', role: 'guest' };
+const testUser = { id: '64b000000000000000000001', role: ROLES.RECEPTIONIST };
 
 describe('token helpers', () => {
-  it('R8: signs an HS256 token with sub and role', () => {
+  it('N8: signs an HS256 token with sub and role', () => {
     const token = signToken(testUser);
     const decoded = jwt.decode(token, { complete: true });
 
@@ -14,7 +15,7 @@ describe('token helpers', () => {
     expect(decoded.payload.role).toBe(testUser.role);
   });
 
-  it('R8: verifies a token created by signToken', () => {
+  it('N8: verifies a token created by signToken', () => {
     const token = signToken(testUser);
     const payload = verifyToken(token);
 
@@ -22,7 +23,7 @@ describe('token helpers', () => {
     expect(payload.role).toBe(testUser.role);
   });
 
-  it('R8: uses JWT_EXPIRES_IN and defaults to 1h', () => {
+  it('N8: uses JWT_EXPIRES_IN and defaults to 1h', () => {
     const token = signToken(testUser);
     const decoded = jwt.decode(token);
     expect(decoded.exp - decoded.iat).toBe(60 * 60);
@@ -39,7 +40,7 @@ describe('token helpers', () => {
     }
   });
 
-  it('R8: rejects an expired token', () => {
+  it('N8: rejects an expired token', () => {
     const expiredToken = jwt.sign(
       { sub: testUser.id, role: testUser.role },
       process.env.JWT_SECRET,
@@ -49,7 +50,7 @@ describe('token helpers', () => {
     expect(() => verifyToken(expiredToken)).toThrow(jwt.TokenExpiredError);
   });
 
-  it('R8: rejects a tampered token', () => {
+  it('N8: rejects a tampered token', () => {
     const token = signToken(testUser);
     const lastCharacter = token.slice(-1);
     const replacement = lastCharacter === 'a' ? 'b' : 'a';
@@ -58,7 +59,7 @@ describe('token helpers', () => {
     expect(() => verifyToken(tamperedToken)).toThrow(jwt.JsonWebTokenError);
   });
 
-  it('R8: rejects a token signed with another algorithm', () => {
+  it('N9: rejects a token signed with another algorithm', () => {
     const wrongAlgorithmToken = jwt.sign(
       { sub: testUser.id, role: testUser.role },
       process.env.JWT_SECRET,
@@ -68,7 +69,7 @@ describe('token helpers', () => {
     expect(() => verifyToken(wrongAlgorithmToken)).toThrow(jwt.JsonWebTokenError);
   });
 
-  it('R8: rejects a malformed token', () => {
+  it('N8: rejects a malformed token', () => {
     expect(() => verifyToken('not-a-token')).toThrow(jwt.JsonWebTokenError);
   });
 
@@ -79,13 +80,13 @@ describe('token helpers', () => {
       process.env.JWT_SECRET = originalSecret;
     });
 
-    it('R8: signToken throws a clear error', () => {
+    it('N8: signToken throws a clear error', () => {
       delete process.env.JWT_SECRET;
 
       expect(() => signToken(testUser)).toThrow(/JWT_SECRET/);
     });
 
-    it('R8: verifyToken throws a clear error', () => {
+    it('N8: verifyToken throws a clear error', () => {
       delete process.env.JWT_SECRET;
 
       expect(() => verifyToken('some-token')).toThrow(/JWT_SECRET/);

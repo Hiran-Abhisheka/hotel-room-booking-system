@@ -1,5 +1,6 @@
 // Unit tests for the authorize middleware (role checks).
 const authorize = require('../../src/middleware/authorize');
+const { ROLES } = require('../../src/constants/roles');
 
 function createResponse() {
   const response = {};
@@ -9,12 +10,12 @@ function createResponse() {
 }
 
 describe('authorize middleware', () => {
-  it('R10: returns 401 when req.user is missing', () => {
+  it('N10: returns 401 when req.user is missing', () => {
     const req = {};
     const res = createResponse();
     const next = jest.fn();
 
-    authorize('admin')(req, res, next);
+    authorize(ROLES.ADMIN)(req, res, next);
 
     expect(res.status).toHaveBeenCalledWith(401);
     expect(res.json).toHaveBeenCalledWith({
@@ -23,12 +24,12 @@ describe('authorize middleware', () => {
     expect(next).not.toHaveBeenCalled();
   });
 
-  it('R10: returns 403 when a guest tries an admin route', () => {
-    const req = { user: { id: 'user-id', role: 'guest' } };
+  it('N10: returns 403 when a receptionist tries an admin route', () => {
+    const req = { user: { id: 'user-id', role: ROLES.RECEPTIONIST } };
     const res = createResponse();
     const next = jest.fn();
 
-    authorize('admin')(req, res, next);
+    authorize(ROLES.ADMIN)(req, res, next);
 
     expect(res.status).toHaveBeenCalledWith(403);
     expect(res.json).toHaveBeenCalledWith({
@@ -37,24 +38,35 @@ describe('authorize middleware', () => {
     expect(next).not.toHaveBeenCalled();
   });
 
-  it('R10: lets an admin pass', () => {
-    const req = { user: { id: 'user-id', role: 'admin' } };
+  it('N10: lets an admin pass', () => {
+    const req = { user: { id: 'user-id', role: ROLES.ADMIN } };
     const res = createResponse();
     const next = jest.fn();
 
-    authorize('admin')(req, res, next);
+    authorize(ROLES.ADMIN)(req, res, next);
 
     expect(next).toHaveBeenCalledTimes(1);
     expect(res.status).not.toHaveBeenCalled();
   });
 
-  it('R10: lets any role in the allowed list pass', () => {
-    const req = { user: { id: 'user-id', role: 'receptionist' } };
+  it('N10: lets any role in the allowed list pass', () => {
+    const req = { user: { id: 'user-id', role: ROLES.RECEPTIONIST } };
     const res = createResponse();
     const next = jest.fn();
 
-    authorize('receptionist', 'admin')(req, res, next);
+    authorize(ROLES.RECEPTIONIST, ROLES.ADMIN)(req, res, next);
 
     expect(next).toHaveBeenCalledTimes(1);
+  });
+
+  it('N10: rejects a role outside ALL_ROLES', () => {
+    const req = { user: { id: 'user-id', role: 'guest' } };
+    const res = createResponse();
+    const next = jest.fn();
+
+    authorize(ROLES.RECEPTIONIST, ROLES.ADMIN)(req, res, next);
+
+    expect(res.status).toHaveBeenCalledWith(403);
+    expect(next).not.toHaveBeenCalled();
   });
 });
