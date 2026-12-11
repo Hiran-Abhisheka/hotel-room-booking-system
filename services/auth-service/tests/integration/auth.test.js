@@ -18,6 +18,7 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
+  jest.restoreAllMocks();
   await clearTestDatabase();
 });
 
@@ -266,5 +267,24 @@ describe('error handling', () => {
       expect(JSON.stringify(body)).not.toContain('passwordHash');
     }
     expect(JSON.stringify(badLogin.body)).not.toContain(loginResponse.body.token);
+  });
+
+  it('R13: returns 500 with the standard error shape for an unexpected error', async () => {
+    // Force the database call to fail so the central error handler is used.
+    const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    jest.spyOn(User, 'findOne').mockRejectedValueOnce(new Error('database exploded'));
+
+    const response = await register();
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({
+      error: {
+        code: 'INTERNAL_ERROR',
+        message: 'Internal server error',
+      },
+    });
+    // The real error message and stack stay on the server.
+    expect(JSON.stringify(response.body)).not.toContain('database exploded');
+    expect(consoleSpy).toHaveBeenCalled();
   });
 });
