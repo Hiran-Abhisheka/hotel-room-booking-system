@@ -5,14 +5,11 @@ const { MongoMemoryServer } = require('mongodb-memory-server');
 
 let mongoServer;
 
-// Pin the in-memory MongoDB version to the same major version as docker-compose.
-// MongoDB 8.3 rejects the metadata sent by the current Mongoose driver on Windows.
-const MONGODB_VERSION = '7.0.14';
-
 async function connectTestDatabase() {
-  mongoServer = await MongoMemoryServer.create({
-    binary: { version: MONGODB_VERSION },
-  });
+  // Jest runs CommonJS in a VM sandbox. The MongoDB driver loads Node's "os"
+  // module with a dynamic import(), so the npm test script adds
+  // --experimental-vm-modules. Without it, MongoDB rejects the handshake.
+  mongoServer = await MongoMemoryServer.create();
   await mongoose.connect(mongoServer.getUri(), { dbName: 'auth-service-test' });
 }
 
