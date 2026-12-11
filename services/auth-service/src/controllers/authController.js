@@ -1,0 +1,92 @@
+// Controller for the auth endpoints. Controllers stay thin: validation,
+// hashing and token work is done by the small helper modules.
+const User = require('../models/User');
+const { createHttpError } = require('../utils/httpError');
+const { DUMMY_PASSWORD_HASH, hashPassword, verifyPassword } = require('../utils/password');
+const { signToken } = require('../utils/token');
+const { validateLoginInput, validateRegisterInput } = require('../utils/validators');
+
+async function register(req, res, next) {
+  try {
+    const { name, email, password } = req.body || {};
+
+    const validationErrors = validateRegisterInput({ name, email, password });
+    if (validationErrors.length > 0) {
+      throw createHttpError(
+        400,
+        'VALIDATION_ERROR',
+        `Validation failed: ${validationErrors.join('; ')}`,
+      );
+    }
+
+    // Email is stored lowercase so duplicates are found regardless of case.
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = await User.findOne({ email: normalizedEmail });
+
+    if (existingUser) {
+      throw createHttpError(
+        409,
+        'EMAIL_ALREADY_EXISTS',
+        'An account with this email already exists',
+      );
+    }
+
+    const passwordHash = await hashPassword(password);
+
+    // Only these fields are copied from the request body.
+    // Any role or unknown field the client sends is ignored, so new users are guests.
+    const user = await User.create({
+      name: name.trim(),
+      email: normalizedEmail,
+      passwordHash,
+    });
+
+    res.status(201).json({ user: user.toJSON() });
+  } catch (error) {
+    // A duplicate can still happen if two requests race past the check above.
+    if (error.code === 11000) {
+      return next(
+        createHttpError(409, 'EMAIL_ALREADY_EXISTS', 'An account with this email already exists'),
+      );
+    }
+
+    next(error);
+  }
+}
+
+async function login(req, res, next) {
+  try {
+    const { email, password } = req.body || {};
+
+    const validationErrors = validateLoginInput({ email, password });
+    if (validationErrors.length > 0) {
+      throw createHttpError(
+        400,
+        'VALIDATION_ERROR',
+        `Validation failed: ${validationErrors.join('; ')}`,
+      );
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    // passwordHash is hidden by default, so login must ask for it explicitly.
+    const user = await User.findOne({ email: normalizedEmail }).select('+passwordHash');
+
+    // Always run one bcrypt compare, even for an unknown email, to keep timing similar.
+    const hashToCheck = user ? user.passwordHash : DUMMY_PASSWORD_HASH;
+    const passwordMatches = await verifyPassword(password, hashToCheck);
+
+    if (!user || !passwordMatches) {
+      // Same message and code for both cases so attackers cannot discover emails.
+      throw createHttpError(401, 'INVALID_CREDENTIALS', 'Invalid email or password');
+    }
+
+    const token = signToken(user);
+
+    res.status(200).json({ token, user: user.toJSON() });
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = { register, login };
