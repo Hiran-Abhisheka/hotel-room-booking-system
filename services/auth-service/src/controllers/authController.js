@@ -2,57 +2,9 @@
 // hashing and token work is done by the small helper modules.
 const User = require('../models/User');
 const { createHttpError } = require('../utils/httpError');
-const { DUMMY_PASSWORD_HASH, hashPassword, verifyPassword } = require('../utils/password');
+const { DUMMY_PASSWORD_HASH, verifyPassword } = require('../utils/password');
 const { signToken } = require('../utils/token');
-const { validateLoginInput, validateRegisterInput } = require('../utils/validators');
-
-async function register(req, res, next) {
-  try {
-    const { name, email, password } = req.body || {};
-
-    const validationErrors = validateRegisterInput({ name, email, password });
-    if (validationErrors.length > 0) {
-      throw createHttpError(
-        400,
-        'VALIDATION_ERROR',
-        `Validation failed: ${validationErrors.join('; ')}`,
-      );
-    }
-
-    // Email is stored lowercase so duplicates are found regardless of case.
-    const normalizedEmail = email.trim().toLowerCase();
-    const existingUser = await User.findOne({ email: normalizedEmail });
-
-    if (existingUser) {
-      throw createHttpError(
-        409,
-        'EMAIL_ALREADY_EXISTS',
-        'An account with this email already exists',
-      );
-    }
-
-    const passwordHash = await hashPassword(password);
-
-    // Only these fields are copied from the request body.
-    // Any role or unknown field the client sends is ignored, so new users are guests.
-    const user = await User.create({
-      name: name.trim(),
-      email: normalizedEmail,
-      passwordHash,
-    });
-
-    res.status(201).json({ user: user.toJSON() });
-  } catch (error) {
-    // A duplicate can still happen if two requests race past the check above.
-    if (error.code === 11000) {
-      return next(
-        createHttpError(409, 'EMAIL_ALREADY_EXISTS', 'An account with this email already exists'),
-      );
-    }
-
-    next(error);
-  }
-}
+const { validateLoginInput } = require('../utils/validators');
 
 async function login(req, res, next) {
   try {
@@ -112,4 +64,4 @@ function getAdminOnly(req, res) {
   res.status(200).json({ message: 'admin ok' });
 }
 
-module.exports = { register, login, getMe, getAdminOnly };
+module.exports = { login, getMe, getAdminOnly };
