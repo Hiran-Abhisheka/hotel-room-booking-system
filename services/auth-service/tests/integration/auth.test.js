@@ -590,7 +590,10 @@ describe('error handling', () => {
 
   it('N11: returns 500 with the standard error shape for an unexpected error', async () => {
     const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    jest.spyOn(User, 'findOne').mockRejectedValueOnce(new Error('database exploded'));
+    // login() chains .select() after findOne(), so the mock must support that chain.
+    jest.spyOn(User, 'findOne').mockImplementationOnce(() => ({
+      select: () => Promise.reject(new Error('database exploded')),
+    }));
 
     const response = await login();
 
