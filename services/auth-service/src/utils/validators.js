@@ -36,7 +36,8 @@ function validateEmail(email) {
 }
 
 function validatePassword(password) {
-  if (password === undefined || password === null || password === '') {
+  // Check the type first: Buffer.byteLength throws on objects and arrays.
+  if (typeof password !== 'string' || password.length === 0) {
     return ['password is required'];
   }
 
@@ -50,11 +51,14 @@ function validatePassword(password) {
 }
 
 function validateRole(role) {
+  // An omitted role is fine and defaults to receptionist.
   if (role === undefined) {
     return [];
   }
 
-  if (typeof role === 'string' && !ALL_ROLES.includes(role)) {
+  // Anything that is not one of the known role strings is rejected here,
+  // so an object role can never reach MongoDB as a query operator.
+  if (typeof role !== 'string' || !ALL_ROLES.includes(role)) {
     return [`role must be one of: ${ALL_ROLES.join(', ')}`];
   }
 
