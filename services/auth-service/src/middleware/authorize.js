@@ -1,4 +1,6 @@
 // Express middleware factory: allows only the roles passed to it.
+const { ALL_ROLES } = require('../constants/roles');
+
 function authorize(...roles) {
   return function authorizeRoles(req, res, next) {
     if (!req.user) {
@@ -10,7 +12,7 @@ function authorize(...roles) {
       });
     }
 
-    if (!roles.includes(req.user.role)) {
+    if (!ALL_ROLES.includes(req.user.role) || !roles.includes(req.user.role)) {
       return res.status(403).json({
         error: {
           code: 'FORBIDDEN',

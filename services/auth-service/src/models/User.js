@@ -1,6 +1,7 @@
 // Mongoose model for an application user.
 // The password is stored only as a bcrypt hash and is hidden from queries by default.
 const mongoose = require('mongoose');
+const { ALL_ROLES, ROLES } = require('../constants/roles');
 
 const userSchema = new mongoose.Schema(
   {
@@ -25,8 +26,8 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ['guest', 'receptionist', 'admin'],
-      default: 'guest',
+      enum: ALL_ROLES,
+      default: ROLES.RECEPTIONIST,
     },
     createdAt: {
       type: Date,

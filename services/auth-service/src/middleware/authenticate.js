@@ -1,4 +1,5 @@
 // Express middleware: checks the Bearer token and puts the user on req.user.
+const { ALL_ROLES } = require('../constants/roles');
 const { verifyToken } = require('../utils/token');
 
 function sendUnauthorized(res, message) {
@@ -26,8 +27,8 @@ function authenticate(req, res, next) {
   try {
     const payload = verifyToken(match[1]);
 
-    // A token must contain both fields before we trust it.
-    if (!payload.sub || !payload.role) {
+    // A token must contain both fields and a role the service still knows.
+    if (!payload.sub || !payload.role || !ALL_ROLES.includes(payload.role)) {
       return sendUnauthorized(res, 'Invalid or expired token');
     }
 
