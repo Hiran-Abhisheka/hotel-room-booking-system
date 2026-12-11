@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const healthRoutes = require('./routes/healthRoutes');
 const authRoutes = require('./routes/authRoutes');
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
@@ -23,5 +24,11 @@ app.use('/health', healthRoutes);
 
 // Authentication routes live under /auth.
 app.use('/auth', authRoutes);
+
+// Any unmatched route is a 404 in the standard error shape.
+app.use(notFoundHandler);
+
+// The error handler must be registered last.
+app.use(errorHandler);
 
 module.exports = app;
