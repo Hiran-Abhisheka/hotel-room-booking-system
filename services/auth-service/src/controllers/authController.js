@@ -114,4 +114,8 @@ function getAdminOnly(req, res) {
   res.status(200).json({ message: 'admin ok' });
 }
 
-module.exports = { createStaff, login, getMe, getAdminOnly };
+function getStaffOnly(req, res) {
+  res.status(200).json({ message: 'staff ok' });
+}
+
+module.exports = { createStaff, login, getMe, getAdminOnly, getStaffOnly };
