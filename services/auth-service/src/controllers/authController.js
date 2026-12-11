@@ -1,10 +1,60 @@
 // Controller for the auth endpoints. Controllers stay thin: validation,
 // hashing and token work is done by the small helper modules.
 const User = require('../models/User');
+const { ROLES } = require('../constants/roles');
 const { createHttpError } = require('../utils/httpError');
-const { DUMMY_PASSWORD_HASH, verifyPassword } = require('../utils/password');
+const { DUMMY_PASSWORD_HASH, hashPassword, verifyPassword } = require('../utils/password');
 const { signToken } = require('../utils/token');
-const { validateLoginInput } = require('../utils/validators');
+const { validateLoginInput, validateStaffInput } = require('../utils/validators');
+
+async function createStaff(req, res, next) {
+  try {
+    const { name, email, password, role } = req.body || {};
+
+    const validationErrors = validateStaffInput({ name, email, password, role });
+    if (validationErrors.length > 0) {
+      throw createHttpError(
+        400,
+        'VALIDATION_ERROR',
+        `Validation failed: ${validationErrors.join('; ')}`,
+      );
+    }
+
+    // Email is stored lowercase so duplicates are found regardless of case.
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = await User.findOne({ email: normalizedEmail });
+
+    if (existingUser) {
+      throw createHttpError(
+        409,
+        'EMAIL_ALREADY_EXISTS',
+        'An account with this email already exists',
+      );
+    }
+
+    const passwordHash = await hashPassword(password);
+
+    // Only these fields are copied from the request body.
+    // Unknown fields such as isAdmin are ignored, and role defaults to receptionist.
+    const user = await User.create({
+      name: name.trim(),
+      email: normalizedEmail,
+      passwordHash,
+      role: role === undefined ? ROLES.RECEPTIONIST : role,
+    });
+
+    res.status(201).json({ user: user.toJSON() });
+  } catch (error) {
+    // A duplicate can still happen if two requests race past the check above.
+    if (error.code === 11000) {
+      return next(
+        createHttpError(409, 'EMAIL_ALREADY_EXISTS', 'An account with this email already exists'),
+      );
+    }
+
+    next(error);
+  }
+}
 
 async function login(req, res, next) {
   try {
@@ -64,4 +114,4 @@ function getAdminOnly(req, res) {
   res.status(200).json({ message: 'admin ok' });
 }
 
-module.exports = { login, getMe, getAdminOnly };
+module.exports = { createStaff, login, getMe, getAdminOnly };

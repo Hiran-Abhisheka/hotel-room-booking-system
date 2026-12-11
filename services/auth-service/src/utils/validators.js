@@ -1,7 +1,75 @@
 // Hand-written input validation. Each function returns a list of error messages.
 // This avoids adding a validation package, as required by the project brief.
+const { ALL_ROLES } = require('../constants/roles');
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const NAME_MAX_LENGTH = 100;
+const PASSWORD_MIN_BYTES = 8;
+const PASSWORD_MAX_BYTES = 72;
+
 function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+function validateName(name) {
+  if (!isNonEmptyString(name)) {
+    return ['name is required'];
+  }
+
+  if (name.trim().length > NAME_MAX_LENGTH) {
+    return [`name must be at most ${NAME_MAX_LENGTH} characters`];
+  }
+
+  return [];
+}
+
+function validateEmail(email) {
+  if (!isNonEmptyString(email)) {
+    return ['email is required'];
+  }
+
+  if (!EMAIL_PATTERN.test(email.trim())) {
+    return ['email must be a valid email address'];
+  }
+
+  return [];
+}
+
+function validatePassword(password) {
+  if (password === undefined || password === null || password === '') {
+    return ['password is required'];
+  }
+
+  const passwordBytes = Buffer.byteLength(password, 'utf8');
+
+  if (passwordBytes < PASSWORD_MIN_BYTES || passwordBytes > PASSWORD_MAX_BYTES) {
+    return [`password must be between ${PASSWORD_MIN_BYTES} and ${PASSWORD_MAX_BYTES} bytes`];
+  }
+
+  return [];
+}
+
+function validateRole(role) {
+  if (role === undefined) {
+    return [];
+  }
+
+  if (typeof role === 'string' && !ALL_ROLES.includes(role)) {
+    return [`role must be one of: ${ALL_ROLES.join(', ')}`];
+  }
+
+  return [];
+}
+
+function validateStaffInput(input) {
+  const data = input || {};
+
+  return [
+    ...validateName(data.name),
+    ...validateEmail(data.email),
+    ...validatePassword(data.password),
+    ...validateRole(data.role),
+  ];
 }
 
 function validateLoginInput(input) {
@@ -20,5 +88,6 @@ function validateLoginInput(input) {
 }
 
 module.exports = {
+  validateStaffInput,
   validateLoginInput,
 };
