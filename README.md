@@ -29,8 +29,14 @@ Day 2 auth-service:
 - central JSON error handling and request validation
 - unit and integration tests
 
-Not built yet: Users CRUD, bookings and hotel data, real-time booking events, refresh tokens,
-password reset, email verification and GitHub Actions CI.
+Day 3 staff portal:
+
+- admin-only Users CRUD (`/users`) with search, filtering, pagination and safety rules
+- a React client with a public site and a staff portal
+- GitHub Actions CI for the services, the client and Docker Compose
+
+Not built yet: bookings and hotel data, real-time booking events, refresh tokens,
+password reset and email verification.
 
 ## Prerequisites
 
@@ -268,6 +274,97 @@ Invoke-RestMethod -Method Get -Uri 'http://localhost:4001/auth/staff-only' `
 ```
 
 - Receptionist or admin token: `200 { "message": "staff ok" }`
+
+## Users API (admin only)
+
+These routes are the template for future entities. Every `/users` route needs an **admin**
+bearer token: a receptionist gets `403 FORBIDDEN` and a missing or invalid token gets
+`401 UNAUTHORIZED`. Responses never include `passwordHash`.
+
+| Method | Path          | Auth        | Success | Error codes                                                     |
+| ------ | ------------- | ----------- | ------- | --------------------------------------------------------------- |
+| GET    | `/users`      | Admin token | 200     | 400 validation, 401/403 auth                                    |
+| GET    | `/users/:id`  | Admin token | 200     | 400 invalid id, 401/403 auth, 404 not found                     |
+| POST   | `/users`      | Admin token | 201     | 400 validation, 401/403 auth, 409 email already exists          |
+| PUT    | `/users/:id`  | Admin token | 200     | 400 validation, 401/403 auth, 404 not found, 409 safety rules   |
+| DELETE | `/users/:id`  | Admin token | 204     | 400 invalid id, 401/403 auth, 404 not found, 409 safety rules   |
+
+`GET /users` query parameters:
+
+- `page` (default `1`, integer >= 1) and `limit` (default `20`, integer 1 to 100).
+- `search` (optional, trimmed, max 100): matches `name` OR `email`, case-insensitive. Regex
+  special characters are escaped, so `search=.*` looks for a literal `.*`.
+- `role` (optional): must be `receptionist` or `admin`.
+
+The response envelope is
+`{ "data": [...], "page": 1, "limit": 20, "total": 0, "totalPages": 0 }`, sorted by
+`createdAt` descending and then `_id` descending.
+
+Safety rules (`409`): an admin cannot change their own role (`CANNOT_CHANGE_OWN_ROLE`),
+cannot delete themselves (`CANNOT_DELETE_SELF`), and the last remaining admin cannot be
+demoted or deleted (`LAST_ADMIN`). The last-admin check is not atomic; that is an accepted
+limitation for this project.
+
+`PUT /users/:id` accepts only `name`, `role` and `password`. `email` is immutable and unknown
+fields are ignored. Send at least one of those three fields.
+
+The examples below reuse `$token` from the login example above.
+
+### List users
+
+```powershell
+Invoke-RestMethod -Method Get `
+  -Uri 'http://localhost:4001/users?page=1&limit=20&search=front&role=receptionist' `
+  -Headers @{ Authorization = "Bearer $token" }
+```
+
+### Get one user
+
+```powershell
+$userId = '<the id returned by list or create>'
+
+Invoke-RestMethod -Method Get -Uri "http://localhost:4001/users/$userId" `
+  -Headers @{ Authorization = "Bearer $token" }
+```
+
+### Create a user
+
+`POST /users` behaves exactly like `POST /auth/staff` and reuses the same controller.
+
+```powershell
+$body = @{
+  name     = 'Front Desk'
+  email    = 'reception2@example.com'
+  password = 'ChangeMe123!'
+  role     = 'receptionist'
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post -Uri 'http://localhost:4001/users' `
+  -ContentType 'application/json' -Headers @{ Authorization = "Bearer $token" } -Body $body
+```
+
+### Update a user
+
+```powershell
+$body = @{
+  name = 'Front Desk Team'
+  role = 'receptionist'
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Put -Uri "http://localhost:4001/users/$userId" `
+  -ContentType 'application/json' -Headers @{ Authorization = "Bearer $token" } -Body $body
+```
+
+Leave `password` out to keep the current password, or include a new one (8 to 72 bytes).
+
+### Delete a user
+
+```powershell
+Invoke-RestMethod -Method Delete -Uri "http://localhost:4001/users/$userId" `
+  -Headers @{ Authorization = "Bearer $token" }
+```
+
+Success is `204 No Content` with an empty body.
 
 ## Lint and test (per service)
 
