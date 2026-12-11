@@ -1,0 +1,11 @@
+// Jest configuration for the client. Tests run in jsdom, use babel-jest for JSX
+// and swap the real Vite config module for the stub below.
+module.exports = {
+  testEnvironment: 'jsdom',
+  setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
+  moduleNameMapper: {
+    // Only the relative "../config" import is replaced. Nothing else is mapped.
+    '^\\.\\./config$': '<rootDir>/tests/__mocks__/config.js',
+  },
+  collectCoverageFrom: ['src/**/*.{js,jsx}', '!src/main.jsx'],
+};
