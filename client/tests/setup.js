@@ -1,6 +1,13 @@
 // Jest setup: adds friendly DOM assertions and a matchMedia mock that jsdom
 // does not ship with. Individual tests can replace matchMedia when needed.
 import '@testing-library/jest-dom';
+import { TextDecoder, TextEncoder } from 'node:util';
+
+// jsdom does not expose these globals, but the password byte counter needs them.
+if (!global.TextEncoder) {
+  global.TextEncoder = TextEncoder;
+  global.TextDecoder = TextDecoder;
+}
 
 if (!window.matchMedia) {
   window.matchMedia = (query) => ({
