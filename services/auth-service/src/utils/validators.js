@@ -76,6 +76,34 @@ function validateStaffInput(input) {
   ];
 }
 
+// Only these fields may be changed through PUT /users/:id.
+const EDITABLE_USER_FIELDS = ['name', 'role', 'password'];
+
+function validateUserUpdateInput(input) {
+  const data = input || {};
+  const providedFields = EDITABLE_USER_FIELDS.filter((field) => data[field] !== undefined);
+
+  if (providedFields.length === 0) {
+    return [`at least one of ${EDITABLE_USER_FIELDS.join(', ')} is required`];
+  }
+
+  const errors = [];
+
+  if (data.name !== undefined) {
+    errors.push(...validateName(data.name));
+  }
+
+  if (data.role !== undefined) {
+    errors.push(...validateRole(data.role));
+  }
+
+  if (data.password !== undefined) {
+    errors.push(...validatePassword(data.password));
+  }
+
+  return errors;
+}
+
 function validateLoginInput(input) {
   const data = input || {};
   const errors = [];
@@ -93,5 +121,6 @@ function validateLoginInput(input) {
 
 module.exports = {
   validateStaffInput,
+  validateUserUpdateInput,
   validateLoginInput,
 };
