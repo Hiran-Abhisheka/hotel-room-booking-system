@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const healthRoutes = require('./routes/healthRoutes');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -19,5 +20,8 @@ app.use(express.json());
 
 // All health-check routes live under /health.
 app.use('/health', healthRoutes);
+
+// Authentication routes live under /auth.
+app.use('/auth', authRoutes);
 
 module.exports = app;
