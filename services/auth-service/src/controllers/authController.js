@@ -89,4 +89,27 @@ async function login(req, res, next) {
   }
 }
 
-module.exports = { register, login };
+async function getMe(req, res, next) {
+  try {
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      throw createHttpError(401, 'UNAUTHORIZED', 'User no longer exists');
+    }
+
+    res.status(200).json({ user: user.toJSON() });
+  } catch (error) {
+    // A token with an invalid id is treated like a missing user.
+    if (error.name === 'CastError') {
+      return next(createHttpError(401, 'UNAUTHORIZED', 'User no longer exists'));
+    }
+
+    next(error);
+  }
+}
+
+function getAdminOnly(req, res) {
+  res.status(200).json({ message: 'admin ok' });
+}
+
+module.exports = { register, login, getMe, getAdminOnly };
