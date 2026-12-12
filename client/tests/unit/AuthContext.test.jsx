@@ -11,7 +11,11 @@ function base64Url(value) {
 }
 
 function makeToken(secondsFromNow) {
-  const payload = { sub: 'user-1', role: 'admin', exp: Math.floor(Date.now() / 1000) + secondsFromNow };
+  const payload = {
+    sub: 'user-1',
+    role: 'admin',
+    exp: Math.floor(Date.now() / 1000) + secondsFromNow,
+  };
   return `${base64Url(JSON.stringify({ alg: 'HS256' }))}.${base64Url(
     JSON.stringify(payload),
   )}.signature`;

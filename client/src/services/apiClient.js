@@ -54,13 +54,7 @@ async function readErrorBody(response) {
 }
 
 export async function request(path, options = {}) {
-  const {
-    method = 'GET',
-    body,
-    token,
-    baseUrl = '',
-    timeout = DEFAULT_TIMEOUT_MS,
-  } = options;
+  const { method = 'GET', body, token, baseUrl = '', timeout = DEFAULT_TIMEOUT_MS } = options;
 
   // AbortController gives every request a hard 10 second limit.
   const controller = new AbortController();
