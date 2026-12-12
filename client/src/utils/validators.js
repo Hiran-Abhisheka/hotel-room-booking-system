@@ -3,6 +3,8 @@
 import { ALL_ROLES } from '../constants/roles';
 import { getHotelToday, nightsBetween, parseISODate } from './dates';
 
+export { nightsBetween };
+
 const NAME_MAX_LENGTH = 100;
 const PASSWORD_MIN_BYTES = 8;
 const PASSWORD_MAX_BYTES = 72;

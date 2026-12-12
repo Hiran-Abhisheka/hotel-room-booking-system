@@ -2,27 +2,32 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: 50%;
   background: transparent;
   color: var(--color-ink-soft);
   transition:
     background var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .icon-btn svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .icon-btn:hover:not(:disabled) {
-  background: var(--color-surface-2);
+  background: var(--color-sand);
   color: var(--color-ink);
+}
+
+.icon-btn:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .icon-btn:disabled {

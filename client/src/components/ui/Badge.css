@@ -11,20 +11,21 @@
 }
 
 .badge__dot {
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.45rem;
+  height: 0.45rem;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--color-saffron);
 }
 
 .badge--neutral {
-  background: var(--color-surface-2);
+  background: var(--color-sand);
   color: var(--color-ink-soft);
 }
 
-.badge--gold {
-  background: var(--color-gold-soft);
-  color: var(--color-gold-strong);
+.badge--gold,
+.badge--saffron {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
 }
 
 .badge--success {
@@ -32,12 +33,30 @@
   color: var(--color-success);
 }
 
+.badge--success .badge__dot {
+  background: var(--color-success);
+}
+
 .badge--danger {
   background: var(--color-danger-soft);
   color: var(--color-danger);
 }
 
+.badge--danger .badge__dot {
+  background: var(--color-danger);
+}
+
 .badge--warning {
   background: var(--color-warning-soft);
   color: var(--color-warning);
+}
+
+.badge--warning .badge__dot {
+  background: var(--color-warning);
+}
+
+.badge--sample {
+  border: 1px dashed var(--color-border-strong);
+  background: var(--color-sand);
+  color: var(--color-ink-muted);
 }

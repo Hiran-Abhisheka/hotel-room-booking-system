@@ -1,0 +1,49 @@
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fbf8f2;
+  background: var(--color-primary);
+}
+
+.avatar--sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.avatar--lg {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: var(--text-sm);
+}
+
+/* Warm coastal palette tones hashed deterministically from the name. */
+.avatar--tone-0 {
+  background: #1e3a2f;
+}
+
+.avatar--tone-1 {
+  background: #8b5e3c;
+}
+
+.avatar--tone-2 {
+  background: #355b4b;
+}
+
+.avatar--tone-3 {
+  background: #7a4e32;
+}
+
+.avatar--tone-4 {
+  background: #4e6343;
+}
+
+.avatar--tone-5 {
+  background: #2b5046;
+}

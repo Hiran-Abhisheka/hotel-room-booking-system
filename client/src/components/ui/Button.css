@@ -1,27 +1,42 @@
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  min-height: 44px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
   transition:
-    background var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.btn:hover:not(:disabled) {
-  transform: translateY(-1px);
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.btn:hover:not(:disabled)::before,
+.arrow-action:hover .btn::before {
+  transform: scaleX(1);
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
 .btn:disabled {
@@ -36,12 +51,12 @@
 
 .btn--md {
   padding: var(--space-3) var(--space-6);
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
 }
 
 .btn--lg {
   padding: var(--space-4) var(--space-8);
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
 }
 
 .btn--full {
@@ -54,7 +69,26 @@
   box-shadow: var(--shadow-1);
 }
 
-.btn--primary:hover:not(:disabled) {
+.btn--primary::before {
+  background: var(--color-primary-hover);
+}
+
+.btn--sand {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-1);
+}
+
+.btn--sand::before {
+  background: var(--color-surface);
+}
+
+[data-theme='dark'] .btn--sand {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+[data-theme='dark'] .btn--sand::before {
   background: var(--color-primary-hover);
 }
 
@@ -64,37 +98,87 @@
   border-color: var(--color-border-strong);
 }
 
+.btn--secondary::before {
+  background: var(--color-sand);
+}
+
 .btn--secondary:hover:not(:disabled) {
-  border-color: var(--color-gold);
+  border-color: var(--color-accent);
 }
 
 .btn--ghost {
   background: transparent;
-  color: var(--color-ink-soft);
+  color: var(--color-ink);
 }
 
-.btn--ghost:hover:not(:disabled) {
-  background: var(--color-surface-2);
-  color: var(--color-ink);
+.btn--ghost::before {
+  background: var(--color-sand);
 }
 
 .btn--danger {
   background: var(--color-danger);
-  color: #fff8f8;
+  color: var(--color-surface);
 }
 
-.btn--danger:hover:not(:disabled) {
-  filter: brightness(0.92);
+.btn--danger::before {
+  background: color-mix(in srgb, var(--color-danger) 85%, var(--color-ink));
 }
 
-.btn--icon {
-  padding: var(--space-2);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-ink-soft);
+[data-theme='dark'] .btn--danger {
+  color: var(--color-bg);
 }
 
-.btn--icon:hover:not(:disabled) {
-  background: var(--color-surface-2);
+/* Primary pill paired with an adjacent 44px circle diagonal-arrow button. */
+.arrow-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: inherit;
+}
+
+.arrow-action__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-1);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.arrow-action--sand .arrow-action__circle {
+  background: var(--color-sand);
   color: var(--color-ink);
+}
+
+[data-theme='dark'] .arrow-action--sand .arrow-action__circle {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.arrow-action__circle svg {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.arrow-action:hover .arrow-action__circle {
+  background: var(--color-primary-hover);
+}
+
+.arrow-action--sand:hover .arrow-action__circle {
+  background: var(--color-surface);
+}
+
+.arrow-action:hover .arrow-action__circle svg {
+  transform: rotate(45deg);
+}
+
+.arrow-action:active .arrow-action__circle {
+  transform: scale(0.96);
 }

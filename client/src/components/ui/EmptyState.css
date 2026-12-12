@@ -6,19 +6,25 @@
   text-align: center;
 }
 
+.empty-state__ornament {
+  display: grid;
+  place-items: center;
+  color: var(--color-accent);
+}
+
 .empty-state__icon {
   display: grid;
   place-items: center;
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  background: var(--color-surface-2);
-  color: var(--color-gold-strong);
+  background: var(--color-sand);
+  color: var(--color-accent-strong);
 }
 
 .empty-state__icon svg {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .empty-state__title {

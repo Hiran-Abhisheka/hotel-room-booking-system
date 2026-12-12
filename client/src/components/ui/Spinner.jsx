@@ -1,10 +1,11 @@
-// Small inline spinner used inside buttons and async panels.
+// Moonstone spinner used for buttons and lazy route fallbacks.
+import { Moonstone } from '../ornaments/Ornaments';
 import './Spinner.css';
 
-export default function Spinner({ label = 'Loading' }) {
+export default function Spinner({ label = 'Loading', size = 'sm' }) {
   return (
-    <span className="spinner" role="status">
-      <span className="spinner__circle" aria-hidden="true" />
+    <span className={`spinner spinner--${size}`} role="status">
+      <Moonstone size={size === 'lg' ? 76 : 24} className="moonstone-spinner__ring" />
       <span className="sr-only">{label}</span>
     </span>
   );

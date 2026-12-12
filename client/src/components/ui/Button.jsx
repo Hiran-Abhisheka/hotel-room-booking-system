@@ -1,7 +1,8 @@
-// Button: one component for buttons and links, with variants, sizes and a
-// loading state. Use as="a" with href, or as={Link} with to, for navigation.
+// Button: shared pill action for buttons and links, plus ArrowAction which
+// pairs a pill with an adjacent 44px circle arrow button.
 import { forwardRef } from 'react';
 import Spinner from './Spinner';
+import { IconArrowUpRight } from './icons';
 import './Button.css';
 
 const Button = forwardRef(function Button(
@@ -45,5 +46,29 @@ const Button = forwardRef(function Button(
     </Tag>
   );
 });
+
+export function ArrowAction({
+  variant = 'primary',
+  size = 'md',
+  as: Tag = 'button',
+  className = '',
+  children,
+  ...props
+}) {
+  const isSand = variant === 'sand';
+  const classes = ['arrow-action', isSand ? 'arrow-action--sand' : '', className]
+    .filter(Boolean)
+    .join(' ');
+  const isButton = Tag === 'button';
+
+  return (
+    <Tag className={classes} type={isButton ? props.type || 'button' : undefined} {...props}>
+      <span className={`btn btn--${variant} btn--${size}`}>{children}</span>
+      <span className="arrow-action__circle" aria-hidden="true">
+        <IconArrowUpRight />
+      </span>
+    </Tag>
+  );
+}
 
 export default Button;

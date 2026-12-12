@@ -1,0 +1,131 @@
+.styleguide {
+  padding-block: clamp(var(--space-10), 5vw, var(--space-16)) var(--space-20);
+  display: grid;
+  gap: var(--space-12);
+}
+
+.styleguide__header {
+  display: grid;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-8);
+}
+
+.styleguide__section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.styleguide__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-4);
+}
+
+.styleguide__grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.swatch {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+}
+
+.swatch__chip {
+  height: 4.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.swatch__chip--bg {
+  background: var(--color-bg);
+}
+
+.swatch__chip--surface {
+  background: var(--color-surface);
+}
+
+.swatch__chip--sand {
+  background: var(--color-sand);
+}
+
+.swatch__chip--ink {
+  background: var(--color-ink);
+}
+
+.swatch__chip--muted {
+  background: var(--color-ink-muted);
+}
+
+.swatch__chip--primary {
+  background: var(--color-primary);
+}
+
+.swatch__chip--accent {
+  background: var(--color-accent);
+}
+
+.swatch__chip--saffron {
+  background: var(--color-saffron);
+}
+
+.swatch__chip--danger {
+  background: var(--color-danger);
+}
+
+.swatch__chip--success {
+  background: var(--color-success);
+}
+
+.swatch__meta {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+}
+
+.swatch__meta strong {
+  display: block;
+  font-size: var(--text-sm);
+}
+
+.styleguide__type-row {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.styleguide__type-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.styleguide__motif-box {
+  position: relative;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  display: grid;
+  place-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+  min-height: 11rem;
+}
+
+.styleguide__motif-box--forest {
+  background: var(--color-footer-bg);
+  color: var(--color-footer-ink);
+}
+
+.styleguide__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}

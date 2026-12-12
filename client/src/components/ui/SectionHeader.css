@@ -1,0 +1,23 @@
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: clamp(var(--space-6), 4vw, var(--space-10));
+}
+
+.section-header__copy {
+  max-width: 44rem;
+}
+
+.section-header__subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.section-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}

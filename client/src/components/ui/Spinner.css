@@ -2,20 +2,35 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
 }
 
-.spinner__circle {
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
-  border-top-color: currentColor;
-  border-radius: 50%;
-  animation: spin 700ms linear infinite;
+.moonstone-spinner__ring {
+  width: 1.35rem;
+  height: 0.85rem;
+  animation: pulse-soft 1.4s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .spinner__circle {
-    animation: none;
-    border-top-color: color-mix(in srgb, currentColor 70%, transparent);
+.spinner--lg .moonstone-spinner__ring {
+  width: 4.5rem;
+  height: 2.6rem;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
   }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.route-loader {
+  display: grid;
+  place-items: center;
+  min-height: 45vh;
+  padding: var(--space-12);
 }

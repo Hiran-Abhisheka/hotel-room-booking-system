@@ -2,9 +2,9 @@
   border-radius: var(--radius-sm);
   background: linear-gradient(
     90deg,
-    var(--color-surface-2) 25%,
-    var(--color-border) 37%,
-    var(--color-surface-2) 63%
+    var(--color-sand) 25%,
+    var(--color-surface-2) 37%,
+    var(--color-sand) 63%
   );
   background-size: 400% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
@@ -16,14 +16,15 @@
 }
 
 .skeleton--heading {
-  width: 45%;
+  width: 48%;
   height: 1.6rem;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
 .skeleton--block {
   height: 12rem;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-4);
 }
 
 .skeleton--row {
