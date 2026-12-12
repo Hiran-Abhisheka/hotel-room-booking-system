@@ -60,7 +60,8 @@ export default function RoomsPage() {
     () => (search.checkIn || search.checkOut ? validateBookingSearch(search) : {}),
     [search.checkIn, search.checkOut, search.guests],
   );
-  const searchValid = Object.keys(searchErrors).length === 0;
+  const hasDates = Boolean(search.checkIn && search.checkOut);
+  const searchValid = hasDates && Object.keys(searchErrors).length === 0;
   const guests = Number(search.guests) || 1;
   const nights = searchValid ? nightsBetween(search.checkIn, search.checkOut) : 0;
 
