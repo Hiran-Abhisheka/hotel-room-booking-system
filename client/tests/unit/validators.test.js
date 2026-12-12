@@ -49,7 +49,9 @@ describe('validateUserForm', () => {
   });
 
   it('still validates a provided password in edit mode', () => {
-    expect(validateUserForm({ ...valid, password: 'short' }, { requirePassword: false }).password).toBeTruthy();
+    expect(
+      validateUserForm({ ...valid, password: 'short' }, { requirePassword: false }).password,
+    ).toBeTruthy();
   });
 
   it('requires a known role', () => {
@@ -131,8 +133,8 @@ describe('validateBookingSearch', () => {
 
 describe('buildRoomsPath', () => {
   it('builds the rooms URL used by the landing search', () => {
-    expect(
-      buildRoomsPath({ checkIn: '2026-12-12', checkOut: '2026-12-14', guests: '2' }),
-    ).toBe('/rooms?checkIn=2026-12-12&checkOut=2026-12-14&guests=2');
+    expect(buildRoomsPath({ checkIn: '2026-12-12', checkOut: '2026-12-14', guests: '2' })).toBe(
+      '/rooms?checkIn=2026-12-12&checkOut=2026-12-14&guests=2',
+    );
   });
 });
