@@ -1,0 +1,41 @@
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: clamp(var(--space-10), 6vw, var(--space-16)) var(--space-6);
+  text-align: center;
+}
+
+.empty-state__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  color: var(--color-gold-strong);
+}
+
+.empty-state__icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.empty-state__title {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.empty-state__text {
+  max-width: 48ch;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.empty-state__text p {
+  margin: 0;
+}
+
+.empty-state__action {
+  margin-top: var(--space-2);
+}
