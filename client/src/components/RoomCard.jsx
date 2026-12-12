@@ -1,64 +1,62 @@
-// Reusable room card for the landing page and the rooms listing. The spotlight
-// only exists on hover-capable pointing devices; touch devices skip the JS.
+// Shared room card used in the landing carousel and rooms grid.
 import { Link } from 'react-router-dom';
-import { formatCurrency } from '../utils/format';
-import RoomArt from './RoomArt';
-import { IconBed, IconUsers } from './ui/icons';
+import { formatPrice } from '../utils/format';
+import Photo from './Photo';
+import { IconArrowUpRight, IconBed, IconUsers } from './ui/icons';
 import './RoomCard.css';
 
-export default function RoomCard({ room, query = '', bookingNote, children }) {
-  function handlePointerMove(event) {
-    if (typeof window.matchMedia !== 'function') {
-      return;
-    }
-
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      return;
-    }
-
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
-  }
-
+export default function RoomCard({ room, query = '', nights = 0, actionSlot }) {
   const to = `/rooms/${room.slug}${query ? `?${query}` : ''}`;
+  const total = nights > 0 ? nights * room.pricePerNight : 0;
 
   return (
-    <article className="room-card" onPointerMove={handlePointerMove}>
-      <RoomArt slug={room.slug} category={room.name} className="room-card__art" />
+    <article className="room-card">
+      <div className="room-card__media">
+        <Photo
+          name={room.photo}
+          alt={room.name}
+          ratio="4/3"
+          variant="room"
+          className="room-card__photo"
+          imgClassName="room-card__photo-img"
+        />
+        <span className="room-card__badge">From {formatPrice(room.pricePerNight)}</span>
+      </div>
 
       <div className="room-card__body">
-        <div className="room-card__heading">
-          <h3 className="room-card__name">
-            <Link to={to}>{room.name}</Link>
-          </h3>
-          <p className="room-card__price">
-            {formatCurrency(room.pricePerNight)}
-            <small> / night</small>
-          </p>
-        </div>
+        <h3 className="room-card__name">
+          <Link to={to}>{room.name}</Link>
+        </h3>
 
-        <p className="room-card__description">{room.description}</p>
+        <p className="room-card__tagline">{room.tagline || room.description}</p>
 
-        <ul className="room-card__meta">
+        <ul className="room-card__specs">
           <li>
             <IconUsers /> Up to {room.capacity} {room.capacity === 1 ? 'guest' : 'guests'}
           </li>
           <li>
-            <IconBed /> {room.size} m²
+            <IconBed /> {room.bedType}
           </li>
-          {room.amenities.slice(0, 2).map((amenity) => (
-            <li key={amenity}>{amenity}</li>
-          ))}
+          <li>{room.size} m²</li>
         </ul>
 
         <div className="room-card__footer">
-          {children || (
-            <Link className="btn btn--ghost btn--sm room-card__cta" to={to}>
-              View room <span aria-hidden="true">→</span>
+          <p className="room-card__price">
+            <strong>{formatPrice(room.pricePerNight)}</strong>{' '}
+            <span>/ night</span>
+            {total > 0 ? (
+              <small>
+                Est. {formatPrice(total)} for {nights} {nights === 1 ? 'night' : 'nights'}
+              </small>
+            ) : null}
+          </p>
+
+          <div className="room-card__actions">
+            {actionSlot}
+            <Link className="room-card__arrow" to={to} aria-label={`View ${room.name}`}>
+              <IconArrowUpRight />
             </Link>
-          )}
-          {bookingNote ? <p className="room-card__note">{bookingNote}</p> : null}
+          </div>
         </div>
       </div>
     </article>

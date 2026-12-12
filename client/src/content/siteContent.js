@@ -1,7 +1,7 @@
-// Editable public-site copy that is repeated in more than one place.
-// Keep prices, dates and contact details in config.js instead: this file is text.
-// TODO(Day 4-9): replace the placeholder contact details and sample notes with
-// values supplied by the hotel.
+// Editable placeholder copy for the public site.
+// Keep prices, dates, timezone, and contact env values in src/config.js.
+// TODO(Day 4-9): replace all placeholder copy and sample guest notes with data
+// supplied by the hotel.
 
 export const PRICE_NOTE = 'All prices are in US dollars (USD).';
 export const TAX_NOTE = 'Taxes and service charge are shown at checkout (placeholder).';
@@ -10,7 +10,7 @@ export const TIMEZONE_NOTE = 'Dates and times are in Sri Lanka time (UTC+5:30).'
 export const CHECK_TIMES = {
   checkIn: 'Check-in from 2:00 PM',
   checkOut: 'Check-out by 12:00 noon',
-  note: 'Sri Lanka time (placeholders)',
+  note: 'Sri Lanka time (placeholder)',
 };
 
 export const GREETING = {
@@ -28,22 +28,96 @@ export const CONTACT = {
   address: '[Your road], [Your town], Sri Lanka',
 };
 
-// TODO(Day 4-9): replace with the real Reviews entity (GET /reviews).
+export const HERO_COPY = {
+  lineOne: 'Wake up to the sound',
+  lineTwoPrefix: 'of the ',
+  lineTwoAccent: 'ocean',
+  subtitle:
+    'A small boutique hotel on the Sri Lankan coast with sunlit rooms, unhurried mornings, and direct booking.',
+};
+
+export const ABOUT_COPY = {
+  eyebrow: 'About the stay',
+  titlePrefix: 'More than just a ',
+  titleAccent: 'stay',
+  body: 'Set back from the coastal road among coconut palms and shaded verandahs, our rooms are built for quiet rest after long journeys.',
+  features: [
+    {
+      title: 'Book in a minute, no account needed',
+      body: 'Choose your dates and room with just your name and email address.',
+    },
+    {
+      title: 'Friendly front desk',
+      body: 'Someone at reception to welcome late arrivals and help with local plans.',
+    },
+    {
+      title: 'Local experiences',
+      body: 'Morning tea walks, coastal swims, and fresh Sri Lankan breakfasts.',
+    },
+  ],
+};
+
+export const AROUND_HOTEL = [
+  {
+    photo: 'exp-tea',
+    variant: 'tea-hills',
+    title: 'Morning in the tea hills',
+    caption: 'Day trips inland to misty hillsides and small family tea gardens (placeholder).',
+  },
+  {
+    photo: 'exp-food',
+    variant: 'food',
+    title: 'Sri Lankan breakfast',
+    caption: 'Fresh fruit, warm hoppers, and coastal coffee served on the verandah (placeholder).',
+  },
+  {
+    photo: 'exp-coast',
+    variant: 'sunset-coast',
+    title: 'Walks along the coast',
+    caption: 'Quiet sandy bays and warm water a short stroll from the garden gate (placeholder).',
+  },
+];
+
+export const BOOKING_STEPS = [
+  {
+    number: '01',
+    title: 'Pick your dates',
+    body: 'Choose your check-in and check-out dates in Sri Lanka time and your guest count.',
+  },
+  {
+    number: '02',
+    title: 'Compare rooms',
+    body: 'See the nightly rate in USD, room layout, and estimated total for your stay.',
+  },
+  {
+    number: '03',
+    title: 'Confirm in seconds',
+    body: 'No account needed, just your name and email when online booking opens.',
+  },
+];
+
+// TODO(Day 4-9): replace with real data from the Reviews entity (GET /reviews).
 export const GUEST_NOTES = [
   {
-    quote: 'Sample note: a quiet room, a good breakfast and a short walk to the water.',
+    quote:
+      'Sample note: a quiet room with shutters opening to the garden, a warm breakfast, and an easy walk to the beach.',
     name: 'Sample Guest',
     initials: 'SG',
+    rating: 5,
   },
   {
-    quote: 'Sample note: the front desk helped us plan a tea-country day trip.',
+    quote:
+      'Sample note: reception helped us arrange a calm morning visit to the tea hills without any rush.',
     name: 'Sample Guest',
     initials: 'SG',
+    rating: 5,
   },
   {
-    quote: 'Sample note: we would happily stay here again on our next visit.',
+    quote:
+      'Sample note: clean rooms, friendly staff, and straightforward check-in after a late flight.',
     name: 'Sample Guest',
     initials: 'SG',
+    rating: 5,
   },
 ];
 
@@ -66,7 +140,7 @@ export const FAQS = [
   },
   {
     question: 'Which languages does the staff speak?',
-    answer: 'English, Sinhala and Tamil.',
+    answer: 'English, සිංහල, தமிழ்',
     languages: { si: 'සිංහල', ta: 'தமிழ்' },
   },
 ];
