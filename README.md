@@ -6,7 +6,7 @@ Docker Compose. Day 2 adds the auth-service: staff accounts, login, JWT protecti
 
 ## What is inside
 
-- `client/`: React + Vite frontend that shows the health of the three backend services.
+- `client/`: React + Vite frontend with the public hotel site, the staff portal and the service status page.
 - `services/auth-service/`: Express service for staff accounts, login and JWT-protected routes (port 4001).
 - `services/hotel-api-service/`: Express service for future hotel and booking work (port 4002).
 - `services/realtime-service/`: Express + Socket.IO service for future real-time updates (port 4003).
@@ -34,6 +34,8 @@ Day 3 staff portal:
 - admin-only Users CRUD (`/users`) with search, filtering, pagination and safety rules
 - a React client with a public site and a staff portal
 - GitHub Actions CI for the services, the client and Docker Compose
+- `docs/ENTITY_TEMPLATE.md`, a step-by-step guide for turning `/users` into the next
+  admin-only resource
 
 Not built yet: bookings and hotel data, real-time booking events, refresh tokens,
 password reset and email verification.
@@ -366,6 +368,51 @@ Invoke-RestMethod -Method Delete -Uri "http://localhost:4001/users/$userId" `
 
 Success is `204 No Content` with an empty body.
 
+## Client
+
+The React client is a Vite app. It needs Node.js 20.19+ and the backend services for the
+staff sign-in and the status page; the public pages work on their own with sample room data.
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+| Script            | What it does                                                        |
+| ----------------- | ------------------------------------------------------------------- |
+| `npm run dev`     | Vite dev server at http://localhost:5173                            |
+| `npm run lint`    | ESLint over `src/` and `tests/`                                     |
+| `npm test`        | Jest + Testing Library suite (jsdom)                                |
+| `npm run build`   | Production build into `client/dist/`                                |
+| `npm run preview` | Serve the production build locally                                  |
+
+Client environment values (all optional, read only by `src/config.js`):
+
+| Variable            | Default                 | Used for                         |
+| ------------------- | ----------------------- | -------------------------------- |
+| `VITE_HOTEL_NAME`   | `The Meridian Hotel`    | Brand name in the header/footer  |
+| `VITE_CURRENCY`     | `USD`                   | `Intl.NumberFormat` currency     |
+| `VITE_AUTH_URL`     | `http://localhost:4001` | Staff login and `/users`         |
+| `VITE_API_URL`      | `http://localhost:4002` | Service status page              |
+| `VITE_REALTIME_URL` | `http://localhost:4003` | Service status page              |
+
+Routes:
+
+- `/` public landing page with a sample availability search
+- `/rooms` room listing with date, guest, price and sort filters
+- `/rooms/:slug` room detail with a local (non-persistent) booking preview
+- `/booking/confirmation` preview of the confirmation screen
+- `/status` live `/health` checks for the three services
+- `/staff/login` staff sign-in
+- `/staff`, `/staff/bookings`, `/staff/users` protected staff portal (Users is admin-only)
+
+The public site uses inline SVG icons, system font stacks, hand-written CSS with custom
+properties, and sample room data from `src/services/publicRooms.js`. Room and booking data are
+clearly labelled as samples until the hotel API and bookings service are built. Theme choice
+and the staff session live in `localStorage` and `sessionStorage` respectively; no token is
+written to `localStorage` and no secret is committed.
+
 ## Lint and test (per service)
 
 Run these inside a service folder, for example `services/auth-service`:
@@ -379,12 +426,30 @@ npm test
 For auth-service, `npm test -- --coverage` also prints a coverage report. The integration tests
 start an in-memory MongoDB with `mongodb-memory-server`, so they do not need the Docker stack.
 
-The same lint command works in:
+The client has the same lint plus a Jest suite and a production build:
 
-- `services/auth-service`
-- `services/hotel-api-service`
-- `services/realtime-service`
-- `client` (`npm run lint` only)
+```bash
+cd client
+npm run lint
+npm test
+npm run build
+```
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pushes to `main`, `develop` and `feature/**`, and on pull
+requests into `main` or `develop`. It has three jobs:
+
+1. **services** — a matrix over `auth-service`, `hotel-api-service` and `realtime-service`:
+   `npm ci`, `npm run lint`, `npm test`.
+2. **client** — `npm ci`, `npm run lint`, `npm test -- --ci`, `npm run build`.
+3. **compose** — copies `.env.example` to `.env` (placeholders only), runs
+   `docker compose config --quiet` and `docker compose build`.
+
+The workflow uses Node.js 20, read-only repository permissions, per-job timeouts and
+`concurrency` to cancel superseded runs. It never needs a real secret and never prints the
+contents of `.env`. Reproduce the jobs locally with the same commands in each folder. The
+Docker job needs Docker Desktop/Engine; the other jobs do not.
 
 ## Notes for the team
 
@@ -397,3 +462,5 @@ The same lint command works in:
 - `node --watch` is used for development so code changes reload without nodemon.
 - Socket.IO code is kept in one file (`services/realtime-service/src/socket.js`) so it can be
   swapped for the `ws` library later if needed.
+- `docs/ENTITY_TEMPLATE.md` shows how to repeat the `/users` slice for the next admin-only
+  resource: model, validators, controller, router, tests, client service, page and route.
