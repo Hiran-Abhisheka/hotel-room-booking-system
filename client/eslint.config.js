@@ -27,11 +27,13 @@ export default [
     },
   },
   {
-    // Test files run under Jest, so they need its globals (describe, expect...).
+    // Test files run under Jest, so they need its globals (describe, expect...)
+    // plus Node's `global`, which the fetch wrapper tests replace.
     files: ['tests/**/*.{js,jsx}', '**/*.test.{js,jsx}'],
     languageOptions: {
       globals: {
         ...globals.jest,
+        ...globals.node,
       },
     },
   },
