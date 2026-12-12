@@ -1,15 +1,18 @@
-// Booking confirmation. This is a preview of the flow only: no reservation is
-// sent anywhere, which the page states clearly rather than implying success.
+// Booking confirmation preview. No reservation or payment is sent anywhere;
+// the page explains this plainly.
 import { Link, useSearchParams } from 'react-router-dom';
-import { findRoomType } from '../../services/publicRooms';
+import { HOTEL_NAME } from '../../config.js';
+import { PRICE_NOTE, TAX_NOTE, TIMEZONE_NOTE } from '../../content/siteContent';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
-import { formatCurrency, formatDate } from '../../utils/format';
-import { nightsBetween } from '../../utils/validators';
+import { findRoomType } from '../../services/publicRooms';
+import { nightsBetween } from '../../utils/dates';
+import { formatDate, formatPrice } from '../../utils/format';
+import Photo from '../../components/Photo';
 import Alert from '../../components/ui/Alert';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
 import EmptyState from '../../components/ui/EmptyState';
-import RoomArt from '../../components/RoomArt';
+import Eyebrow from '../../components/ui/Eyebrow';
 import './BookingConfirmationPage.css';
 
 export default function BookingConfirmationPage() {
@@ -20,7 +23,7 @@ export default function BookingConfirmationPage() {
   const guests = params.get('guests') || '1';
   const nights = nightsBetween(checkIn, checkOut);
 
-  useDocumentTitle('Booking preview · The Meridian Hotel');
+  useDocumentTitle(`Booking preview · ${HOTEL_NAME}`);
 
   if (!room || nights <= 0) {
     return (
@@ -44,26 +47,34 @@ export default function BookingConfirmationPage() {
   return (
     <div className="container confirmation">
       <header className="confirmation__header">
-        <p className="eyebrow">Booking preview</p>
-        <h1>Your stay, at a glance</h1>
+        <Eyebrow>Booking preview</Eyebrow>
+        <h1>
+          Your stay, at a <em>glance</em>
+        </h1>
         <p className="lead">
-          Here is what the confirmation will look like. Nothing has been booked and no payment has
-          been taken.
+          Here is what the confirmation summary will look like. Nothing has been booked and no
+          payment has been taken.
         </p>
       </header>
 
       <Alert tone="info" title="Preview only">
         <p>
           Online booking and the reservations service are planned for a later day of the project.
-          This page confirms the flow, not a reservation.
+          This page previews the summary, not a live reservation.
         </p>
       </Alert>
 
       <Card className="confirmation__card">
         <div className="confirmation__room">
-          <RoomArt slug={room.slug} category={room.name} className="confirmation__art" />
+          <Photo
+            name={room.photo}
+            alt={room.name}
+            ratio="4/3"
+            variant="room"
+            className="confirmation__photo"
+          />
           <div>
-            <p className="eyebrow">Room</p>
+            <Eyebrow>Room</Eyebrow>
             <h2>{room.name}</h2>
             <p className="text-muted">{room.description}</p>
           </div>
@@ -71,11 +82,11 @@ export default function BookingConfirmationPage() {
 
         <dl className="confirmation__details">
           <div>
-            <dt>Check in</dt>
+            <dt>Check-in</dt>
             <dd>{formatDate(checkIn)}</dd>
           </div>
           <div>
-            <dt>Check out</dt>
+            <dt>Check-out</dt>
             <dd>{formatDate(checkOut)}</dd>
           </div>
           <div>
@@ -90,26 +101,32 @@ export default function BookingConfirmationPage() {
           </div>
           <div>
             <dt>Rate</dt>
-            <dd>{formatCurrency(room.pricePerNight)} / night</dd>
+            <dd>{formatPrice(room.pricePerNight)} / night</dd>
           </div>
           <div className="confirmation__total">
             <dt>Estimated total</dt>
-            <dd>{formatCurrency(total)}</dd>
+            <dd>{formatPrice(total)}</dd>
           </div>
         </dl>
+
+        <p className="confirmation__note">{PRICE_NOTE}</p>
+        <p className="confirmation__note">{TAX_NOTE}</p>
+        <p className="confirmation__note">{TIMEZONE_NOTE}</p>
 
         <div className="confirmation__actions">
           <Button as={Link} to="/rooms">
             Browse other rooms
           </Button>
-          <Link to="/">Return to the hotel</Link>
+          <Link className="ghost-link" to="/">
+            Return to the hotel
+          </Link>
         </div>
       </Card>
 
       <p className="confirmation__reference">
         Preview reference:{' '}
         <code>
-          MDN-{room.slug.slice(0, 3).toUpperCase()}-{checkIn.replaceAll('-', '')}
+          SB-{room.slug.slice(0, 3).toUpperCase()}-{checkIn.replaceAll('-', '')}
         </code>
       </p>
     </div>

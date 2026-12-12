@@ -1,11 +1,12 @@
 // Service status page, moved from the Day 1 scaffold. It calls each service's
 // /health endpoint with plain fetch and never requires a login.
 import { useCallback, useEffect, useState } from 'react';
-import { AUTH_URL, API_URL, REALTIME_URL } from '../../config';
+import { AUTH_URL, API_URL, HOTEL_NAME, REALTIME_URL } from '../../config.js';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
+import Eyebrow from '../../components/ui/Eyebrow';
 import Skeleton from '../../components/ui/Skeleton';
 import './StatusPage.css';
 
@@ -20,7 +21,7 @@ function initialState() {
 }
 
 export default function StatusPage() {
-  useDocumentTitle('Service status · The Meridian Hotel');
+  useDocumentTitle(`Service status · ${HOTEL_NAME}`);
   const [services, setServices] = useState(initialState);
   const [checkedAt, setCheckedAt] = useState(null);
 
@@ -65,8 +66,10 @@ export default function StatusPage() {
     <div className="container status-page">
       <header className="status-page__header">
         <div>
-          <p className="eyebrow">Operations</p>
-          <h1>Service status</h1>
+          <Eyebrow>Operations</Eyebrow>
+          <h1>
+            Service <em>status</em>
+          </h1>
           <p className="lead">
             A direct check of each backend service’s <code>/health</code> endpoint. This page is
             public on purpose.

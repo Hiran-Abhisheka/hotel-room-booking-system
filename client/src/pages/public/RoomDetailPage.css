@@ -18,20 +18,19 @@
 }
 
 .room-detail__breadcrumb a:hover {
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
   text-decoration: underline;
 }
 
 .room-detail__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.8fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.85fr);
   align-items: start;
   gap: clamp(var(--space-6), 4vw, var(--space-10));
 }
 
-.room-detail__art {
-  min-height: clamp(15rem, 34vw, 24rem);
-  border-radius: var(--radius-xl);
+.room-detail__photo {
+  border-radius: var(--radius-hero);
   box-shadow: var(--shadow-2);
 }
 
@@ -53,8 +52,9 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-2xl);
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .room-detail__price small {
@@ -87,7 +87,7 @@
 .room-detail__facts svg {
   width: 1rem;
   height: 1rem;
-  color: var(--color-gold);
+  color: var(--color-accent);
 }
 
 .room-detail__section {
@@ -122,12 +122,12 @@
   flex: none;
   width: 1rem;
   height: 1rem;
-  color: var(--color-gold);
+  color: var(--color-accent);
 }
 
 .room-detail__note {
-  margin-top: var(--space-8);
-  font-size: var(--text-sm);
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
   color: var(--color-ink-muted);
 }
 
@@ -136,7 +136,7 @@
   top: calc(var(--header-height) + var(--space-4));
   padding: var(--space-6);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
   box-shadow: var(--shadow-2);
 }
@@ -164,6 +164,7 @@
   padding: var(--space-4) 0 0;
   border-top: 1px solid var(--color-border);
   font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .room-detail__summary div {
@@ -191,7 +192,7 @@
 .room-detail__summary div:last-child dd {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
 }
 
 .room-detail__dates {
@@ -199,6 +200,7 @@
   font-size: var(--text-xs);
   color: var(--color-ink-muted);
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .room-detail__change {

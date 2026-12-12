@@ -33,7 +33,7 @@ export default function Photo({
             alt={alt}
             loading={priority ? 'eager' : 'lazy'}
             decoding={priority ? 'sync' : 'async'}
-            fetchPriority={priority ? 'high' : undefined}
+            fetchpriority={priority ? 'high' : undefined}
             onError={() => setFailed(true)}
           />
         </picture>

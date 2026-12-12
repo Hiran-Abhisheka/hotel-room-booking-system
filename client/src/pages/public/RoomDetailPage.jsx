@@ -1,27 +1,27 @@
-// Room detail page. The booking form is local only: it validates the dates and
-// carries them to the confirmation page, which plainly says that no reservation
-// has been created yet. The rooms API arrives on Day 4-9.
+// Room detail page. The booking form is local only: it validates the dates in
+// Sri Lanka time and carries them to the confirmation preview page.
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { findRoomType } from '../../services/publicRooms';
+import { HOTEL_NAME } from '../../config.js';
+import { CHECK_TIMES, PRICE_NOTE, TAX_NOTE, TIMEZONE_NOTE } from '../../content/siteContent';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import useReveal from '../../hooks/useReveal';
-import { formatCurrency, formatDate, toIsoDate } from '../../utils/format';
-import { buildRoomsPath, nightsBetween, validateBookingSearch } from '../../utils/validators';
+import { findRoomType } from '../../services/publicRooms';
+import { addDays, getHotelToday, nightsBetween } from '../../utils/dates';
+import { formatDate, formatPrice } from '../../utils/format';
+import { buildRoomsPath, validateBookingSearch } from '../../utils/validators';
+import Photo from '../../components/Photo';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
 import EmptyState from '../../components/ui/EmptyState';
+import Eyebrow from '../../components/ui/Eyebrow';
 import Field from '../../components/ui/Field';
-import RoomArt from '../../components/RoomArt';
 import { IconBed, IconCheck, IconUsers } from '../../components/ui/icons';
 import './RoomDetailPage.css';
 
 function defaultDates() {
-  const start = new Date();
-  start.setDate(start.getDate() + 1);
-  const end = new Date();
-  end.setDate(end.getDate() + 3);
-  return { checkIn: toIsoDate(start), checkOut: toIsoDate(end) };
+  const today = getHotelToday();
+  return { checkIn: addDays(today, 1), checkOut: addDays(today, 3) };
 }
 
 export default function RoomDetailPage() {
@@ -29,8 +29,9 @@ export default function RoomDetailPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const room = findRoomType(slug);
+  const today = getHotelToday();
 
-  useDocumentTitle(`${room ? room.name : 'Room not found'} · The Meridian Hotel`);
+  useDocumentTitle(`${room ? room.name : 'Room not found'} · ${HOTEL_NAME}`);
   useReveal();
 
   const [values, setValues] = useState(() => ({
@@ -62,7 +63,13 @@ export default function RoomDetailPage() {
 
   function update(field) {
     return (event) => {
-      setValues((current) => ({ ...current, [field]: event.target.value }));
+      const nextValue = event.target.value;
+      setValues((current) => {
+        if (field === 'checkIn' && nextValue && current.checkOut <= nextValue) {
+          return { ...current, checkIn: nextValue, checkOut: addDays(nextValue, 2) };
+        }
+        return { ...current, [field]: nextValue };
+      });
     };
   }
 
@@ -94,20 +101,27 @@ export default function RoomDetailPage() {
       </nav>
 
       <div className="room-detail__layout">
-        <div className="room-detail__main">
-          <RoomArt slug={room.slug} category={room.name} className="room-detail__art" />
+        <div>
+          <Photo
+            name={room.photo}
+            alt={room.name}
+            ratio="16/9"
+            variant="room"
+            className="room-detail__photo"
+          />
 
           <header className="room-detail__header" data-reveal>
             <div>
-              <p className="eyebrow">Room &amp; suite</p>
+              <Eyebrow>Room &amp; suite</Eyebrow>
               <h1>{room.name}</h1>
             </div>
             <p className="room-detail__price">
-              {formatCurrency(room.pricePerNight)}
+              {formatPrice(room.pricePerNight)}
               <small> / night</small>
             </p>
           </header>
 
+          <p className="room-detail__note">{PRICE_NOTE}</p>
           <p className="lead room-detail__lead">{room.description}</p>
 
           <ul className="room-detail__facts">
@@ -115,13 +129,10 @@ export default function RoomDetailPage() {
               <IconUsers /> Up to {room.capacity} {room.capacity === 1 ? 'guest' : 'guests'}
             </li>
             <li>
-              <IconBed /> {room.size} m²
+              <IconBed /> {room.bedType} · {room.size} m²
             </li>
             <li>
               <IconCheck /> Breakfast included
-            </li>
-            <li>
-              <IconCheck /> Free cancellation up to 48 hours
             </li>
           </ul>
 
@@ -137,11 +148,9 @@ export default function RoomDetailPage() {
           </section>
 
           <p className="room-detail__note">
-            <Badge tone="warning" dot>
-              Sample data
-            </Badge>{' '}
-            Room details are illustrative until the hotel API is connected. The form below does not
-            create a real reservation.
+            <Badge tone="sample">Sample</Badge>{' '}
+            Room details are illustrative until the hotel API is connected. The form beside this does
+            not create a real reservation.
           </p>
         </div>
 
@@ -152,24 +161,26 @@ export default function RoomDetailPage() {
           </p>
 
           <form className="room-detail__form" onSubmit={handleSubmit} noValidate>
-            <Field label="Check in" error={errors.checkIn}>
+            <Field label="Check-in" error={errors.checkIn}>
               {(props) => (
                 <input
                   {...props}
                   className="input"
                   type="date"
                   value={values.checkIn}
+                  min={today}
                   onChange={update('checkIn')}
                 />
               )}
             </Field>
-            <Field label="Check out" error={errors.checkOut}>
+            <Field label="Check-out" error={errors.checkOut}>
               {(props) => (
                 <input
                   {...props}
                   className="input"
                   type="date"
                   value={values.checkOut}
+                  min={values.checkIn ? addDays(values.checkIn, 1) : today}
                   onChange={update('checkOut')}
                 />
               )}
@@ -194,16 +205,22 @@ export default function RoomDetailPage() {
             <dl className="room-detail__summary">
               <div>
                 <dt>
-                  {formatCurrency(room.pricePerNight)} × {nights}{' '}
+                  {formatPrice(room.pricePerNight)} × {nights}{' '}
                   {nights === 1 ? 'night' : 'nights'}
                 </dt>
-                <dd>{formatCurrency(total)}</dd>
+                <dd>{formatPrice(total)}</dd>
               </div>
               <div>
                 <dt>Estimated total</dt>
-                <dd>{formatCurrency(total)}</dd>
+                <dd>{formatPrice(total)}</dd>
               </div>
             </dl>
+
+            <p className="room-detail__note">{TIMEZONE_NOTE}</p>
+            <p className="room-detail__note">{TAX_NOTE}</p>
+            <p className="room-detail__note">
+              {CHECK_TIMES.checkIn}, {CHECK_TIMES.checkOut.toLowerCase()} ({CHECK_TIMES.note}).
+            </p>
 
             <Button type="submit" fullWidth>
               Continue

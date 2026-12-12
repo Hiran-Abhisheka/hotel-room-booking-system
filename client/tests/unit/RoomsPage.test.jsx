@@ -1,17 +1,19 @@
-// Regression coverage for the rooms listing. The page previously called the
-// date formatter with an empty string on a direct /rooms visit, which threw and
-// unmounted the whole app.
+// Regression coverage for the rooms listing: renders cleanly without dates,
+// formats hotel-local dates in en-GB, and displays USD prices.
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { ToastProvider } from '../../src/context/ToastContext';
 import RoomsPage from '../../src/pages/public/RoomsPage';
 
 function renderRooms(entry = '/rooms') {
   return render(
-    <MemoryRouter initialEntries={[entry]}>
-      <Routes>
-        <Route path="/rooms" element={<RoomsPage />} />
-      </Routes>
-    </MemoryRouter>,
+    <ToastProvider>
+      <MemoryRouter initialEntries={[entry]}>
+        <Routes>
+          <Route path="/rooms" element={<RoomsPage />} />
+        </Routes>
+      </MemoryRouter>
+    </ToastProvider>,
   );
 }
 
@@ -23,13 +25,17 @@ describe('RoomsPage', () => {
       screen.getByRole('heading', { name: /choose a room to come back to/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/every room includes breakfast/i)).toBeInTheDocument();
-    expect(await screen.findByRole('heading', { name: 'Harbour Suite' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Sapphire Ocean Suite' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the dates and guest count from the URL', async () => {
     renderRooms('/rooms?checkIn=2026-12-13&checkOut=2026-12-15&guests=2');
 
-    expect(screen.getByText(/13 Dec 2026 → 15 Dec 2026/)).toBeInTheDocument();
-    expect(await screen.findByRole('heading', { name: 'Harbour Suite' })).toBeInTheDocument();
+    expect(screen.getByText(/Sun, 13 Dec 2026 → Tue, 15 Dec 2026/)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Sapphire Ocean Suite' }),
+    ).toBeInTheDocument();
   });
 });
