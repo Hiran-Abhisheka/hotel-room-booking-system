@@ -1,0 +1,40 @@
+.bookings-page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.bookings-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.bookings-page__header h1 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-3xl);
+}
+
+.bookings-page__header p {
+  margin: 0;
+  max-width: 56ch;
+}
+
+.bookings-page__filters {
+  padding: var(--space-5);
+}
+
+.bookings-page__filters .select {
+  max-width: 20rem;
+}
+
+.bookings-page__table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.bookings-page__note {
+  margin: 0;
+  font-size: var(--text-sm);
+}

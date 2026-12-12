@@ -17,7 +17,13 @@ const toast = { success: jest.fn(), error: jest.fn(), info: jest.fn() };
 const admin = { id: 'u1', name: 'Ada Admin', role: 'admin' };
 
 const users = [
-  { id: 'u1', name: 'Ada Admin', email: 'ada@example.com', role: 'admin', createdAt: '2026-01-01T00:00:00.000Z' },
+  {
+    id: 'u1',
+    name: 'Ada Admin',
+    email: 'ada@example.com',
+    role: 'admin',
+    createdAt: '2026-01-01T00:00:00.000Z',
+  },
   {
     id: 'u2',
     name: 'Rita Reception',
@@ -45,7 +51,13 @@ beforeEach(() => {
   toast.info.mockReset();
   useAuth.mockReturnValue({ user: admin, token: 'test-token', status: 'authenticated' });
   useToast.mockReturnValue(toast);
-  usersApi.listUsers.mockResolvedValue({ data: users, page: 1, limit: 10, total: 2, totalPages: 1 });
+  usersApi.listUsers.mockResolvedValue({
+    data: users,
+    page: 1,
+    limit: 10,
+    total: 2,
+    totalPages: 1,
+  });
 });
 
 describe('UsersPage', () => {
