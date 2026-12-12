@@ -3,11 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23047857%22/%3E%3C/svg%3E"
+    <meta
+      name="description"
+      content="The Meridian Hotel: a harbour hotel with quiet rooms, warm service and direct booking."
     />
-    <title>Hotel Booking System</title>
+    <meta name="theme-color" content="#f6f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>The Meridian Hotel</title>
+    <script>
+      // Apply the stored (or system) theme before paint to avoid a flash.
+      (function () {
+        try {
+          var stored = localStorage.getItem('hotel.theme') || 'system';
+          var dark =
+            stored === 'dark' ||
+            (stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
