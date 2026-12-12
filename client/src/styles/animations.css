@@ -1,24 +1,5 @@
-/* Shared keyframes and animation utility classes (D4, D5, D6).
-   Loops only run when the visitor has not asked for reduced motion. */
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(5%, -4%, 0) scale(1.1);
-  }
-}
-
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
+/* Shared keyframes, scroll reveals, and CSS scroll-driven parallax.
+   Every animation uses only transform, opacity, clip-path or stroke-dashoffset. */
 
 @keyframes shimmer {
   from {
@@ -32,7 +13,62 @@
 @keyframes fade-up {
   from {
     opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-photo-wipe {
+  from {
+    clip-path: inset(6% 6% 6% 6% round var(--radius-hero));
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0% round var(--radius-hero));
+    opacity: 1;
+  }
+}
+
+@keyframes hero-slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes line-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: none;
+  }
+}
+
+@keyframes pill-rise {
+  from {
+    opacity: 0;
     transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -51,6 +87,15 @@
   }
 }
 
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes modal-in {
   from {
     opacity: 0;
@@ -62,10 +107,10 @@
   }
 }
 
-@keyframes route-in {
+@keyframes sheet-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -73,12 +118,13 @@
   }
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+@keyframes leaf-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg) translateY(0);
   }
-  to {
-    transform: translateX(-50%);
+  50% {
+    transform: rotate(1.5deg) translateY(-4px);
   }
 }
 
@@ -88,57 +134,138 @@
   }
 }
 
-/* Scroll reveal: start hidden and slide up once, staggered by index. */
+@keyframes path-draw {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes number-pop {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes parallax-shift {
+  from {
+    transform: translateY(-4%) scale(1.06);
+  }
+  to {
+    transform: translateY(4%) scale(1.06);
+  }
+}
+
+/* Scroll reveals via IntersectionObserver (once only, staggered by --i). */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(18px);
   transition:
     opacity var(--duration-reveal) var(--ease-out),
     transform var(--duration-reveal) var(--ease-out);
-  transition-delay: calc(var(--stagger, 0) * 70ms);
+  transition-delay: calc(var(--i, var(--stagger, 0)) * 75ms);
+}
+
+[data-reveal='fade-scale'] {
+  transform: scale(0.97) translateY(12px);
+}
+
+[data-reveal='mask-wipe'] {
+  transform: none;
+  clip-path: inset(0 0 12% 0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    clip-path var(--duration-slow) var(--ease-out);
 }
 
 [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
+  clip-path: inset(0 0 0% 0);
 }
 
 .route-frame {
-  animation: route-in var(--duration-base) var(--ease-out) both;
+  animation: route-in var(--duration-route) var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero__blob {
-    animation: drift 18s var(--ease-in-out) infinite;
+  .hero-animate-photo {
+    animation: hero-photo-wipe var(--duration-slow) var(--ease-out) both;
   }
 
-  .hero__card {
-    animation: floaty 6s var(--ease-in-out) infinite;
+  .hero-animate-zoom {
+    animation: hero-slow-zoom 20s ease-in-out infinite alternate;
   }
 
-  .marquee__track {
-    animation: marquee 32s linear infinite;
+  .hero-animate-eyebrow {
+    animation: fade-up 520ms var(--ease-out) both;
   }
 
-  .marquee:hover .marquee__track {
-    animation-play-state: paused;
+  .hero-animate-line {
+    display: block;
+    animation: line-reveal 720ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 120ms + 120ms);
+  }
+
+  .hero-animate-pill {
+    animation: pill-rise 700ms var(--ease-out) 260ms both;
+  }
+
+  .leaf-sway {
+    transform-origin: center bottom;
+    animation: leaf-sway 9s ease-in-out infinite;
+  }
+
+  .steps-connector-path.is-revealed {
+    stroke-dasharray: 8 8;
+    animation: path-draw 900ms var(--ease-out) both;
+  }
+
+  .tabular-change {
+    animation: number-pop 220ms var(--ease-out) both;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-photo {
+      animation: parallax-shift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
+  [data-reveal],
+  [data-reveal='fade-scale'],
+  [data-reveal='mask-wipe'] {
     opacity: 1;
     transform: none;
+    clip-path: none;
     transition: none;
   }
 
   .route-frame,
   .toast,
+  .toast::after,
   .modal__dialog,
-  .hero__blob,
-  .hero__card,
-  .marquee__track,
-  .spinner {
+  .hero-animate-photo,
+  .hero-animate-zoom,
+  .hero-animate-eyebrow,
+  .hero-animate-line,
+  .hero-animate-pill,
+  .leaf-sway,
+  .parallax-photo,
+  .moonstone-spinner__ring,
+  .tabular-change {
     animation: none;
   }
 }

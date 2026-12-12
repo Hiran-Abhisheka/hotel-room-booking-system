@@ -1,6 +1,7 @@
 // Client-side validation that mirrors the auth-service rules. These checks make
 // the forms friendly; the server still validates everything again.
 import { ALL_ROLES } from '../constants/roles';
+import { getHotelToday, nightsBetween, parseISODate } from './dates';
 
 const NAME_MAX_LENGTH = 100;
 const PASSWORD_MIN_BYTES = 8;
@@ -63,47 +64,15 @@ export function validateUserForm(values, { requirePassword = true } = {}) {
   return errors;
 }
 
-function parseDateOnly(value) {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    return null;
-  }
-
-  const [year, month, day] = value.split('-').map(Number);
-  const date = new Date(year, month - 1, day);
-
-  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
-    return null;
-  }
-
-  date.setHours(0, 0, 0, 0);
-  return date;
-}
-
-function startOfToday() {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return today;
-}
-
-export function nightsBetween(checkIn, checkOut) {
-  const start = parseDateOnly(checkIn);
-  const end = parseDateOnly(checkOut);
-
-  if (!start || !end) {
-    return 0;
-  }
-
-  return Math.round((end - start) / (1000 * 60 * 60 * 24));
-}
-
 export function validateBookingSearch({ checkIn, checkOut, guests }) {
   const errors = {};
-  const start = parseDateOnly(checkIn);
-  const end = parseDateOnly(checkOut);
+  const start = parseISODate(checkIn);
+  const end = parseISODate(checkOut);
+  const today = parseISODate(getHotelToday());
 
   if (!start) {
     errors.checkIn = 'Choose a check-in date.';
-  } else if (start < startOfToday()) {
+  } else if (start < today) {
     errors.checkIn = 'Check-in cannot be in the past.';
   }
 

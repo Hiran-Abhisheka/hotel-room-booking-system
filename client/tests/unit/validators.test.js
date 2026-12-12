@@ -5,16 +5,7 @@ import {
   validateBookingSearch,
   validateUserForm,
 } from '../../src/utils/validators';
-
-function isoDaysFromToday(days) {
-  const date = new Date();
-  date.setHours(0, 0, 0, 0);
-  date.setDate(date.getDate() + days);
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
+import { addDays, getHotelToday } from '../../src/utils/dates';
 
 describe('validateUserForm', () => {
   const valid = {
@@ -67,20 +58,33 @@ describe('passwordByteLength', () => {
 });
 
 describe('validateBookingSearch', () => {
-  it('accepts a sensible future stay', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    // Freeze at 2026-12-12 10:00 UTC -> 2026-12-12 in Asia/Colombo.
+    jest.setSystemTime(new Date('2026-12-12T10:00:00Z'));
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('accepts a sensible future stay in hotel-local time', () => {
+    const today = getHotelToday();
     expect(
       validateBookingSearch({
-        checkIn: isoDaysFromToday(1),
-        checkOut: isoDaysFromToday(3),
+        checkIn: addDays(today, 1),
+        checkOut: addDays(today, 3),
         guests: '2',
       }),
     ).toEqual({});
   });
 
-  it('rejects a check-in in the past', () => {
+  it('rejects a check-in in the past using hotel-local today', () => {
+    // At 2026-12-31T20:00:00Z, Colombo is already 2027-01-01, so 2026-12-31 is in the past.
+    jest.setSystemTime(new Date('2026-12-31T20:00:00Z'));
     const errors = validateBookingSearch({
-      checkIn: isoDaysFromToday(-1),
-      checkOut: isoDaysFromToday(2),
+      checkIn: '2026-12-31',
+      checkOut: '2027-01-02',
       guests: '2',
     });
 
@@ -88,14 +92,15 @@ describe('validateBookingSearch', () => {
   });
 
   it('rejects a check-out that is not after check-in', () => {
+    const today = getHotelToday();
     const sameDay = validateBookingSearch({
-      checkIn: isoDaysFromToday(2),
-      checkOut: isoDaysFromToday(2),
+      checkIn: addDays(today, 2),
+      checkOut: addDays(today, 2),
       guests: '2',
     });
     const earlier = validateBookingSearch({
-      checkIn: isoDaysFromToday(3),
-      checkOut: isoDaysFromToday(2),
+      checkIn: addDays(today, 3),
+      checkOut: addDays(today, 2),
       guests: '2',
     });
 
@@ -104,9 +109,10 @@ describe('validateBookingSearch', () => {
   });
 
   it('rejects a stay longer than 30 nights', () => {
+    const today = getHotelToday();
     const errors = validateBookingSearch({
-      checkIn: isoDaysFromToday(1),
-      checkOut: isoDaysFromToday(32),
+      checkIn: addDays(today, 1),
+      checkOut: addDays(today, 32),
       guests: '2',
     });
 
@@ -114,17 +120,18 @@ describe('validateBookingSearch', () => {
   });
 
   it('requires 1 to 6 guests', () => {
+    const today = getHotelToday();
     expect(
       validateBookingSearch({
-        checkIn: isoDaysFromToday(1),
-        checkOut: isoDaysFromToday(2),
+        checkIn: addDays(today, 1),
+        checkOut: addDays(today, 2),
         guests: '0',
       }).guests,
     ).toBeTruthy();
     expect(
       validateBookingSearch({
-        checkIn: isoDaysFromToday(1),
-        checkOut: isoDaysFromToday(2),
+        checkIn: addDays(today, 1),
+        checkOut: addDays(today, 2),
         guests: '7',
       }).guests,
     ).toBeTruthy();

@@ -37,7 +37,7 @@ describe('getHotelToday', () => {
 describe('parseISODate', () => {
   it('parses a real date at UTC midnight', () => {
     const date = parseISODate('2026-12-12');
-    expect(date.toISOString()).toBe('2026-12-12T00:00:00.000Z');
+    expect(date.getTime()).toBe(Date.UTC(2026, 11, 12));
   });
 
   it('rejects a date that does not exist', () => {

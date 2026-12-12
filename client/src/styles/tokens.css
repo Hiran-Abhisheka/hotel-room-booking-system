@@ -1,38 +1,55 @@
-/* Design tokens: every visual value used by the app lives here.
-   Light is the default; [data-theme="dark"] is a separately designed theme. */
+/* Design tokens: warm cream paper in light mode, deep forest night in dark mode.
+   Pure white (#ffffff) and pure black (#000000) are avoided everywhere. */
 :root {
   color-scheme: light;
 
-  --font-display: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Playfair Display', 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia,
+    serif;
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-si: 'Noto Sans Sinhala', 'Iskoola Pota', 'Nirmala UI', sans-serif;
+  --font-ta: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', sans-serif;
 
-  /* Semantic colours: light theme. */
-  --color-bg: #f6f2ea;
-  --color-bg-alt: #efe8da;
-  --color-surface: #fffdf8;
-  --color-surface-2: #f2ebdd;
-  --color-ink: #111a2b;
-  --color-ink-soft: #394356;
-  --color-ink-muted: #566072;
-  --color-border: #e2d9c9;
-  --color-border-strong: #cec2ab;
-  --color-gold: #8a6420;
-  --color-gold-strong: #6f4f14;
-  --color-gold-soft: #f1e2c0;
-  --color-navy: #10203a;
-  --color-navy-soft: #1b2f4f;
-  --color-primary: #10203a;
-  --color-primary-hover: #1b3155;
-  --color-on-primary: #fdfaf2;
-  --color-danger: #9d1c2e;
-  --color-danger-soft: #fae4e7;
-  --color-success: #1d6a46;
-  --color-success-soft: #e2f3e9;
+  /* Light theme palette */
+  --color-bg: #f4efe6;
+  --color-surface: #fbf8f2;
+  --color-sand: #eadfcb;
+  --color-bg-alt: #eadfcb;
+  --color-surface-2: #efe6d6;
+  --color-ink: #1c2a24;
+  --color-ink-soft: #314139;
+  /* Tuned slightly darker from #5b6860 so muted labels pass 4.5:1 on sand (#eadfcb). */
+  --color-ink-muted: #4f5c54;
+  --color-border: #ded3bf;
+  --color-border-strong: #c8baa2;
+
+  --color-primary: #1e3a2f;
+  --color-primary-hover: #2a4d3e;
+  --color-on-primary: #fbf8f2;
+
+  --color-accent: #8b5e3c;
+  --color-accent-strong: #7a5031;
+  --color-accent-soft: #f2e4d5;
+
+  --color-saffron: #e2a33b;
+  --color-saffron-soft: #f6e7c6;
+
+  --color-danger: #8c2434;
+  --color-danger-soft: #f6e2e5;
+  /* Tuned from #2f7d4f so success text passes 4.5:1 on cream (#f4efe6). */
+  --color-success: #256941;
+  --color-success-soft: #dfefe5;
   --color-warning: #7a5200;
-  --color-warning-soft: #faeecf;
-  --color-focus: #6f4f14;
+  --color-warning-soft: #f6e8c4;
 
-  /* Spacing scale: multiples of 4px. */
+  --color-focus: #8b5e3c;
+  --color-footer-bg: #1e3a2f;
+  --color-footer-ink: #f1ead9;
+  --color-footer-muted: #cbd6ce;
+  --color-footer-border: rgba(241, 234, 217, 0.18);
+  --color-scrim-strong: rgba(15, 29, 24, 0.72);
+  --color-scrim-soft: rgba(15, 29, 24, 0.28);
+
+  /* Spacing scale (4px rhythm) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -46,20 +63,23 @@
   --space-20: 80px;
   --space-24: 96px;
 
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 12px;
+  /* Shapes & radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
   --radius-lg: 18px;
   --radius-xl: 24px;
+  --radius-hero: 32px;
+  --radius-organic: 120px 40px 120px 40px;
   --radius-pill: 999px;
 
-  /* Layered soft shadows */
-  --shadow-1: 0 1px 2px rgba(16, 26, 43, 0.05), 0 6px 18px rgba(16, 26, 43, 0.06);
-  --shadow-2: 0 10px 30px rgba(16, 26, 43, 0.1), 0 2px 6px rgba(16, 26, 43, 0.05);
-  --shadow-3: 0 24px 60px rgba(16, 26, 43, 0.16);
+  /* Layered warm tinted shadows */
+  --shadow-1: 0 1px 2px rgba(28, 42, 36, 0.06), 0 8px 22px rgba(28, 42, 36, 0.07);
+  --shadow-2: 0 12px 32px rgba(28, 42, 36, 0.1), 0 2px 8px rgba(28, 42, 36, 0.06);
+  --shadow-3: 0 24px 60px rgba(15, 29, 24, 0.18);
 
-  /* Z-index scale */
+  /* Z-index layers */
   --z-base: 0;
+  --z-sticky: 35;
   --z-header: 50;
   --z-overlay: 60;
   --z-modal: 70;
@@ -67,70 +87,79 @@
 
   /* Motion */
   --duration-fast: 160ms;
-  --duration-base: 220ms;
-  --duration-reveal: 600ms;
-  --duration-slow: 700ms;
+  --duration-base: 240ms;
+  --duration-route: 300ms;
+  --duration-reveal: 650ms;
+  --duration-slow: 850ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Fluid type */
+  /* Fluid typography */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: clamp(1.0625rem, 0.4vw + 0.95rem, 1.15rem);
+  --text-base: clamp(1.0625rem, 0.25vw + 1rem, 1.125rem);
+  --text-lg: clamp(1.125rem, 0.45vw + 1rem, 1.25rem);
   --text-xl: clamp(1.25rem, 0.8vw + 1rem, 1.5rem);
-  --text-2xl: clamp(1.5rem, 1.6vw + 1rem, 2rem);
-  --text-3xl: clamp(1.9rem, 3vw + 1rem, 2.75rem);
-  --text-display: clamp(2.5rem, 6vw + 0.5rem, 5rem);
+  --text-2xl: clamp(1.5rem, 1.6vw + 1rem, 2.05rem);
+  --text-3xl: clamp(1.9rem, 2.8vw + 1rem, 2.85rem);
+  --text-display: clamp(2.45rem, 5.8vw + 0.65rem, 5.25rem);
 
   /* Layout */
-  --content-max: 1200px;
+  --content-max: 1240px;
+  --gutter: clamp(16px, 3vw, 28px);
   --header-height: 4.5rem;
-
-  /* Subtle inline-SVG noise overlay. */
-  --noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* Dark is a designed theme: warm ivory text on deep ink, not an inversion. */
-  --color-bg: #0a1120;
-  --color-bg-alt: #0e1728;
-  --color-surface: #121d31;
-  --color-surface-2: #17243a;
-  --color-ink: #f2eee4;
-  --color-ink-soft: #d2d8e3;
-  --color-ink-muted: #a4adbe;
-  --color-border: #25324a;
-  --color-border-strong: #35455f;
-  --color-gold: #e7c483;
-  --color-gold-strong: #f2d79f;
-  --color-gold-soft: #2e2718;
-  --color-navy: #e7c483;
-  --color-navy-soft: #f2d79f;
-  --color-primary: #e7c483;
-  --color-primary-hover: #f2d79f;
-  --color-on-primary: #101a2b;
-  --color-danger: #ff91a0;
-  --color-danger-soft: #3a1c24;
-  --color-success: #7bdcac;
-  --color-success-soft: #123126;
-  --color-warning: #f2c96e;
-  --color-warning-soft: #33290f;
-  --color-focus: #f2d79f;
+  --color-bg: #0f1d18;
+  --color-surface: #17302a;
+  --color-sand: #21392f;
+  --color-bg-alt: #21392f;
+  --color-surface-2: #1d362d;
+  --color-ink: #f1ead9;
+  --color-ink-soft: #d5dfd7;
+  --color-ink-muted: #b9c5bc;
+  --color-border: #27453c;
+  --color-border-strong: #375c50;
 
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.28);
-  --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.3);
-  --shadow-3: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --color-primary: #e9ddc2;
+  --color-primary-hover: #f3ead2;
+  --color-on-primary: #0f1d18;
+
+  --color-accent: #e0a877;
+  --color-accent-strong: #eec097;
+  --color-accent-soft: #31271e;
+
+  --color-saffron: #f0be5e;
+  --color-saffron-soft: #332a17;
+
+  --color-danger: #e58a94;
+  --color-danger-soft: #381b21;
+  --color-success: #6ccb8c;
+  --color-success-soft: #153325;
+  --color-warning: #f0be5e;
+  --color-warning-soft: #332a17;
+
+  --color-focus: #f0be5e;
+  --color-footer-bg: #17302a;
+  --color-footer-ink: #f1ead9;
+  --color-footer-muted: #b9c5bc;
+  --color-footer-border: rgba(241, 234, 217, 0.16);
+  --color-scrim-strong: rgba(15, 29, 24, 0.78);
+  --color-scrim-soft: rgba(15, 29, 24, 0.34);
+
+  --shadow-1: 0 2px 6px rgba(8, 16, 13, 0.36), 0 10px 24px rgba(8, 16, 13, 0.32);
+  --shadow-2: 0 14px 34px rgba(8, 16, 13, 0.45), 0 3px 10px rgba(8, 16, 13, 0.34);
+  --shadow-3: 0 24px 60px rgba(8, 16, 13, 0.56);
 }
 
-/* Reduced motion: shrink every token-driven transition to about 1 ms and
-   reveal everything immediately. Loops are disabled in their own files. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 1ms;
     --duration-base: 1ms;
+    --duration-route: 1ms;
     --duration-reveal: 1ms;
     --duration-slow: 1ms;
   }

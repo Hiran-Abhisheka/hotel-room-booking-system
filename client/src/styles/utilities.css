@@ -1,6 +1,6 @@
-/* Small layout and text utilities used by more than one page. */
+/* Shared layout, typography, and surface utilities. */
 .container {
-  width: min(100% - var(--space-8), var(--content-max));
+  width: min(100% - (var(--gutter) * 2), var(--content-max));
   margin-inline: auto;
 }
 
@@ -23,13 +23,34 @@
   text-align: center;
 }
 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sand eyebrow pill with saffron dot above section titles. */
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0 0 var(--space-3);
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-sand);
+  color: var(--color-ink);
+  font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-gold);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-saffron);
+  flex: none;
 }
 
 .lead {
@@ -39,32 +60,55 @@
 }
 
 .section {
-  padding-block: clamp(var(--space-12), 8vw, var(--space-24));
+  position: relative;
+  padding-block: clamp(var(--space-12), 7vw, var(--space-24));
 }
 
 .section__heading {
-  max-width: 42ch;
+  max-width: 24ch;
   font-size: var(--text-3xl);
+  margin-bottom: var(--space-3);
 }
 
-.glass {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+.section__note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
 }
 
-@supports (backdrop-filter: blur(1px)) {
-  .glass {
-    background: color-mix(in srgb, var(--color-surface) 76%, transparent);
-    backdrop-filter: blur(14px) saturate(120%);
-  }
+/* Ghost link with a growing underline from the left. */
+.ghost-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding-block: var(--space-2);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.full-bleed {
-  width: 100%;
+.ghost-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.ghost-link:hover::after,
+.ghost-link:focus-visible::after {
+  transform: scaleX(1);
 }
 
 @media (max-width: 480px) {
   .container {
-    width: min(100% - var(--space-5), var(--content-max));
+    width: min(100% - var(--space-8), var(--content-max));
   }
 }

@@ -1,5 +1,4 @@
-/* Base reset and element styles. Component-specific rules live with their
-   components; this file only sets the document defaults. */
+/* Base reset and element defaults. Component rules live alongside each component. */
 *,
 *::before,
 *::after {
@@ -11,13 +10,20 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--color-ink);
   background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
@@ -25,19 +31,9 @@ body {
   overflow-wrap: break-word;
 }
 
-/* A very subtle grain over the whole page. It never intercepts pointer events. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: var(--noise-image);
-}
-
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 h1,
@@ -48,22 +44,43 @@ h5 {
   margin: 0 0 var(--space-4);
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+/* Two-tone serif headline pattern: key word set in warm cinnamon accent. */
+h1 em,
+h2 em,
+.two-tone-accent {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-accent);
 }
 
 p {
   margin: 0 0 var(--space-4);
+  max-width: 65ch;
+}
+
+:lang(si) {
+  font-family: var(--font-si);
+  line-height: 1.8;
+}
+
+:lang(ta) {
+  font-family: var(--font-ta);
+  line-height: 1.8;
 }
 
 a {
-  color: var(--color-gold-strong);
+  color: var(--color-accent-strong);
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 
 a:hover {
-  color: var(--color-gold);
+  color: var(--color-accent);
 }
 
 button,
@@ -90,11 +107,11 @@ svg {
 }
 
 ::selection {
-  background: var(--color-gold-soft);
+  background: var(--color-sand);
   color: var(--color-ink);
 }
 
-/* Visible only when focused, for keyboard users. */
+/* Visible only when focused, for keyboard navigation. */
 .skip-link {
   position: fixed;
   top: var(--space-3);
@@ -104,8 +121,9 @@ svg {
   border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
+  font-weight: 600;
   text-decoration: none;
-  transform: translateY(-160%);
+  transform: translateY(-180%);
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
@@ -120,7 +138,7 @@ svg {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }

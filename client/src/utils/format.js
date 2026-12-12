@@ -1,19 +1,35 @@
-// Formatting helpers that use the browser's Intl APIs, so no date library is
-// needed. The currency code comes from config.js.
-import { CURRENCY } from '../config.js';
+// Formatting helpers built on the browser's Intl APIs, so no date or currency
+// library is needed. The currency and locale come from config.js.
+import { CURRENCY, CURRENCY_LOCALE } from '../config.js';
+import { parseISODate } from './dates.js';
 
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+// "Sat, 12 Dec 2026". ISO date-only strings are formatted in UTC so the day
+// never shifts for a visitor in another time zone.
 export function formatDate(value) {
-  const date = value instanceof Date ? value : new Date(value);
+  const isDateOnly = typeof value === 'string' && ISO_DATE_PATTERN.test(value);
+  const date = isDateOnly ? parseISODate(value) : value instanceof Date ? value : new Date(value);
+
+  if (!date || Number.isNaN(date.getTime())) {
+    return '—';
+  }
 
   return new Intl.DateTimeFormat('en-GB', {
+    weekday: 'short',
     day: 'numeric',
     month: 'short',
     year: 'numeric',
+    ...(isDateOnly ? { timeZone: 'UTC' } : {}),
   }).format(date);
 }
 
 export function formatDateTime(value) {
   const date = value instanceof Date ? value : new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return '—';
+  }
 
   return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
@@ -24,23 +40,12 @@ export function formatDateTime(value) {
   }).format(date);
 }
 
-export function formatCurrency(value) {
-  return new Intl.NumberFormat('en-US', {
+// All public prices are in US dollars. The locale decides the symbol and the
+// thousands separator, so changing CURRENCY in config.js is enough.
+export function formatPrice(value) {
+  return new Intl.NumberFormat(CURRENCY_LOCALE, {
     style: 'currency',
     currency: CURRENCY,
     maximumFractionDigits: 0,
   }).format(Number(value) || 0);
-}
-
-export function toIsoDate(date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-export function nightsBetween(checkIn, checkOut) {
-  const start = new Date(`${checkIn}T00:00:00`);
-  const end = new Date(`${checkOut}T00:00:00`);
-  return Math.max(0, Math.round((end - start) / (1000 * 60 * 60 * 24)));
 }
