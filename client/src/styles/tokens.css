@@ -10,45 +10,83 @@
   --font-si: 'Noto Sans Sinhala', 'Iskoola Pota', 'Nirmala UI', sans-serif;
   --font-ta: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', sans-serif;
 
-  /* Light theme palette */
-  --color-bg: #f4efe6;
-  --color-surface: #fbf8f2;
-  --color-sand: #eadfcb;
-  --color-bg-alt: #eadfcb;
-  --color-surface-2: #efe6d6;
-  --color-ink: #1c2a24;
-  --color-ink-soft: #314139;
-  /* Tuned slightly darker from #5b6860 so muted labels pass 4.5:1 on sand (#eadfcb). */
-  --color-ink-muted: #4f5c54;
-  --color-border: #ded3bf;
-  --color-border-strong: #c8baa2;
+  /* ---- Palette: the only colour literals in the client ------------------- */
+  /* Base surfaces and text */
+  --bg: #f8f6f1; /* warm ivory page */
+  --surface: #ffffff; /* cards, fields, modals, hero frame, header tabs */
+  --secondary: #eae4d9; /* chips, alternate bands, skeletons */
+  --text: #292b28;
+  --text-muted: #5e625b;
 
-  --color-primary: #1e3a2f;
-  --color-primary-hover: #2a4d3e;
-  --color-on-primary: #fbf8f2;
+  /* Actions */
+  --primary: #355c4b; /* buttons, links, footer, staff sidebar */
+  --primary-hover: #2a4a3c;
+  --on-primary: var(--surface);
+  --on-primary-muted: #d5ddd7;
 
-  --color-accent: #8b5e3c;
-  --color-accent-strong: #7a5031;
-  --color-accent-soft: #f2e4d5;
+  /* Accent is decorative only: never text, never the sole carrier of meaning */
+  --accent: #c49a6c;
+  --accent-strong: #7a5430; /* the warm tone allowed for actual text */
+  --hero-accent: var(--accent-strong);
 
-  --color-saffron: #e2a33b;
-  --color-saffron-soft: #f6e7c6;
+  /* Lines, feedback and state */
+  --border: #ddd5c6;
+  --border-input: #8a8d84;
+  --error: #9b2c2c;
+  --error-bg: #f6e3e1;
+  --success: var(--primary);
+  --success-bg: #e3ece7;
 
-  --color-danger: #8c2434;
-  --color-danger-soft: #f6e2e5;
-  /* Tuned from #2f7d4f so success text passes 4.5:1 on cream (#f4efe6). */
-  --color-success: #256941;
-  --color-success-soft: #dfefe5;
-  --color-warning: #7a5200;
-  --color-warning-soft: #f6e8c4;
+  /* The hero frame and the header tabs must be exactly the same colour. */
+  --frame: var(--surface);
 
-  --color-focus: #8b5e3c;
-  --color-footer-bg: #1e3a2f;
-  --color-footer-ink: #f1ead9;
-  --color-footer-muted: #cbd6ce;
-  --color-footer-border: rgba(241, 234, 217, 0.18);
-  --color-scrim-strong: rgba(15, 29, 24, 0.72);
-  --color-scrim-soft: rgba(15, 29, 24, 0.28);
+  /* RGB triplets so shadows, scrims and fills can use tinted alpha:
+     rgb(var(--text-rgb) / 0.12). Never pure black. */
+  --bg-rgb: 248 246 241;
+  --text-rgb: 41 43 40;
+  --primary-rgb: 53 92 75;
+
+  /* ---- Legacy token bridge (temporary, removed in phase T4/T5) -----------
+     Component CSS still uses the old --color-* names. Each one now points at
+     its new-palette equivalent, so the whole site re-colours immediately. */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sand: var(--secondary);
+  --color-bg-alt: var(--secondary);
+  --color-surface-2: var(--secondary);
+  --color-ink: var(--text);
+  --color-ink-soft: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-input);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+
+  /* Old --color-accent was often used for text and icons, so it points at the
+     accessible darker tan. Purely decorative spots move to --accent in T4. */
+  --color-accent: var(--accent-strong);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--secondary);
+
+  --color-saffron: var(--accent);
+  --color-saffron-soft: var(--secondary);
+
+  --color-danger: var(--error);
+  --color-danger-soft: var(--error-bg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-bg);
+  --color-warning: var(--accent-strong);
+  --color-warning-soft: var(--secondary);
+
+  --color-focus: var(--primary);
+  --color-footer-bg: var(--primary);
+  --color-footer-ink: var(--on-primary);
+  --color-footer-muted: var(--on-primary-muted);
+  --color-footer-border: rgb(var(--bg-rgb) / 0.18);
+  --color-scrim-strong: rgb(var(--text-rgb) / 0.72);
+  --color-scrim-soft: rgb(var(--text-rgb) / 0.28);
 
   /* Spacing scale (4px rhythm) */
   --space-1: 4px;
@@ -73,10 +111,10 @@
   --radius-organic: 120px 40px 120px 40px;
   --radius-pill: 999px;
 
-  /* Layered warm tinted shadows */
-  --shadow-1: 0 1px 2px rgba(28, 42, 36, 0.06), 0 8px 22px rgba(28, 42, 36, 0.07);
-  --shadow-2: 0 12px 32px rgba(28, 42, 36, 0.1), 0 2px 8px rgba(28, 42, 36, 0.06);
-  --shadow-3: 0 24px 60px rgba(15, 29, 24, 0.18);
+  /* Layered tinted shadows (tinted with the text colour, never black) */
+  --shadow-1: 0 1px 2px rgb(var(--text-rgb) / 0.06), 0 8px 22px rgb(var(--text-rgb) / 0.07);
+  --shadow-2: 0 12px 32px rgb(var(--text-rgb) / 0.1), 0 2px 8px rgb(var(--text-rgb) / 0.06);
+  --shadow-3: 0 24px 60px rgb(var(--text-rgb) / 0.18);
 
   /* Z-index layers */
   --z-base: 0;
