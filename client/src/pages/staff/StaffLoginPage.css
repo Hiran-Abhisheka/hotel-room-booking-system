@@ -1,42 +1,103 @@
 .staff-login {
-  display: grid;
-  place-items: center;
   min-height: 100vh;
-  padding: var(--space-6);
-  background:
-    radial-gradient(60% 50% at 15% 10%, var(--color-gold-soft), transparent 70%),
-    radial-gradient(50% 40% at 90% 90%, var(--color-surface-2), transparent 70%), var(--color-bg);
+  min-height: 100dvh;
+  padding: clamp(var(--space-4), 3vw, var(--space-6));
+  background: var(--color-bg);
+  display: grid;
+  align-items: center;
 }
 
-.staff-login__panel {
-  width: min(100%, 26rem);
-  padding: var(--space-8);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
+.staff-login__shell {
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.staff-login__visual {
+  position: relative;
+  border-radius: var(--radius-hero);
+  overflow: hidden;
+  min-height: 36rem;
+  display: grid;
+  align-items: end;
+  background: var(--color-footer-bg);
   box-shadow: var(--shadow-2);
 }
 
-.staff-login__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin-bottom: var(--space-4);
+.staff-login__visual-media {
+  position: absolute;
+  inset: 0;
 }
 
-.staff-login__mark {
+.staff-login__photo {
+  height: 100%;
+  border-radius: 0;
+}
+
+.staff-login__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 29, 24, 0.25) 0%,
+    rgba(15, 29, 24, 0.82) 100%
+  );
+}
+
+.staff-login__visual-body {
+  position: relative;
+  z-index: 1;
+  padding: clamp(var(--space-6), 4vw, var(--space-10));
+  color: #fbf8f2;
   display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-md);
-  background: var(--color-gold-soft);
-  color: var(--color-gold-strong);
+  gap: var(--space-4);
 }
 
-.staff-login__mark svg {
-  width: 1.6rem;
-  height: 1.6rem;
+.staff-login__brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.staff-login__visual-title {
+  margin: 0;
+  color: #fbf8f2;
+  font-size: var(--text-3xl);
+}
+
+.staff-login__visual-title em {
+  color: #f0be5e;
+}
+
+.staff-login__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(var(--space-6), 5vw, var(--space-10));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-hero);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+}
+
+.staff-login__mobile-brand {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.staff-login__header {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
 }
 
 .staff-login__title {
@@ -44,25 +105,41 @@
   font-size: var(--text-2xl);
 }
 
-.staff-login__error {
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-danger);
-  border-radius: var(--radius-md);
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
+.staff-login__note {
+  margin: 0;
   font-size: var(--text-sm);
-  font-weight: 600;
+  color: var(--color-ink-muted);
 }
 
 .staff-login__form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  margin-top: var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
 }
 
 .staff-login__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
   margin: var(--space-6) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
   font-size: var(--text-sm);
-  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .staff-login__shell {
+    grid-template-columns: 1fr;
+    max-width: 30rem;
+  }
+
+  .staff-login__visual {
+    display: none;
+  }
+
+  .staff-login__mobile-brand {
+    display: inline-flex;
+  }
 }

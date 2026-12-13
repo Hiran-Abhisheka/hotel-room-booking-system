@@ -1,18 +1,23 @@
 // Users management (admin only): list, search, filter, create, edit, delete.
-// Every destructive action asks for confirmation and server errors surface as
-// toasts instead of being swallowed.
+// Renders initials avatars, staggered rows, Moonstone empty state, responsive
+// labelled cards below 768px, and bottom-sheet modals on mobile.
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { HOTEL_NAME } from '../../config.js';
+import { ALL_ROLES, ROLE_LABELS } from '../../constants/roles';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import useDebouncedValue from '../../hooks/useDebouncedValue';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
-import { ALL_ROLES, ROLE_LABELS } from '../../constants/roles';
-import { validateUserForm } from '../../utils/validators';
-import { formatDate } from '../../utils/format';
 import { createUser, listUsers, removeUser, updateUser } from '../../services/usersApi';
+import { formatDate } from '../../utils/format';
+import { validateUserForm } from '../../utils/validators';
+import Alert from '../../components/ui/Alert';
+import Avatar from '../../components/ui/Avatar';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
+import EmptyState from '../../components/ui/EmptyState';
+import Eyebrow from '../../components/ui/Eyebrow';
 import Field from '../../components/ui/Field';
 import IconButton from '../../components/ui/IconButton';
 import Modal from '../../components/ui/Modal';
@@ -26,7 +31,7 @@ const PAGE_SIZE = 10;
 const EMPTY_FORM = { name: '', email: '', password: '', role: 'receptionist' };
 
 export default function UsersPage() {
-  useDocumentTitle('Staff accounts · The Meridian Hotel');
+  useDocumentTitle(`Staff accounts · ${HOTEL_NAME}`);
   const { user: currentUser, token } = useAuth();
   const toast = useToast();
 
@@ -163,7 +168,6 @@ export default function UsersPage() {
       setEditing(null);
       await load();
     } catch (error) {
-      // The server enforces rules the client cannot know (last admin, email).
       toast.error(error.message || 'Could not save the staff account.');
     } finally {
       setSaving(false);
@@ -179,7 +183,6 @@ export default function UsersPage() {
       toast.success('Staff account deleted.');
       setPendingDelete(null);
 
-      // If the last row on the page was removed, step back a page.
       if (rows.length === 1 && page > 1) {
         setPage((current) => current - 1);
       } else {
@@ -196,7 +199,7 @@ export default function UsersPage() {
     <section className="users-page" aria-labelledby="users-title">
       <header className="users-page__header">
         <div>
-          <p className="eyebrow">Administration</p>
+          <Eyebrow>Administration</Eyebrow>
           <h1 id="users-title">Staff accounts</h1>
           <p className="text-muted">
             Create accounts, change roles and remove staff who have left.
@@ -247,29 +250,30 @@ export default function UsersPage() {
       </Card>
 
       {loadError ? (
-        <div className="users-page__error" role="alert">
+        <Alert tone="error" title="Could not load staff accounts">
           <p>{loadError}</p>
           <Button variant="secondary" size="sm" onClick={load}>
             Try again
           </Button>
-        </div>
+        </Alert>
       ) : null}
 
       <Card className="users-page__table-card">
         {loading ? (
-          <Skeleton variant="table" label="Loading staff accounts" lines={5} />
+          <div className="card__body">
+            <Skeleton variant="table" label="Loading staff accounts" lines={5} />
+          </div>
         ) : rows.length === 0 ? (
-          <div className="users-page__empty">
-            <h2>No staff accounts found</h2>
-            <p className="text-muted">
+          <EmptyState title="No staff accounts found">
+            <p>
               {debouncedSearch || role
                 ? 'Try a different search or role filter.'
                 : 'Add the first staff account to get started.'}
             </p>
-          </div>
+          </EmptyState>
         ) : (
           <div className="table-scroll">
-            <table className="table">
+            <table className="table table--cards">
               <caption className="sr-only">
                 Staff accounts. Showing {range}. Page {meta.page} of {Math.max(meta.totalPages, 1)}.
               </caption>
@@ -285,22 +289,33 @@ export default function UsersPage() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => (
-                  <tr key={row.id}>
-                    <td>
-                      <span className="users-page__name">{row.name}</span>
-                      {isSelf(row) ? <Badge tone="gold">You</Badge> : null}
+                {rows.map((row, index) => (
+                  <tr
+                    key={row.id}
+                    className="users-page__row"
+                    style={{ '--i': index }}
+                  >
+                    <td data-label="Name">
+                      <div className="users-page__person">
+                        <Avatar name={row.name} size="sm" />
+                        <span className="users-page__name">
+                          {row.name}
+                          {isSelf(row) ? <Badge tone="saffron">You</Badge> : null}
+                        </span>
+                      </div>
                     </td>
-                    <td className="text-muted">{row.email}</td>
-                    <td>
-                      <Badge tone={row.role === 'admin' ? 'gold' : 'neutral'}>
+                    <td data-label="Email" className="text-muted">
+                      {row.email}
+                    </td>
+                    <td data-label="Role">
+                      <Badge tone={row.role === 'admin' ? 'saffron' : 'neutral'}>
                         {ROLE_LABELS[row.role] || row.role}
                       </Badge>
                     </td>
-                    <td className="text-muted">
+                    <td data-label="Joined" className="text-muted tabular-nums">
                       {row.createdAt ? formatDate(row.createdAt) : '—'}
                     </td>
-                    <td>
+                    <td data-label="Actions">
                       <div className="users-page__row-actions">
                         <IconButton label={`Edit ${row.name}`} onClick={() => openEdit(row)}>
                           <IconEdit />
@@ -325,7 +340,7 @@ export default function UsersPage() {
 
         {!loading && rows.length > 0 ? (
           <footer className="users-page__pager">
-            <span className="text-muted" aria-live="polite">
+            <span className="text-muted tabular-nums" aria-live="polite">
               {range}
             </span>
             <div className="users-page__pager-buttons">

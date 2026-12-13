@@ -1,47 +1,67 @@
-// Staff dashboard. The numbers are placeholders until bookings are built, and
-// the page says so rather than presenting sample numbers as live data.
+// Staff dashboard: time-of-day greeting in the hotel's time zone, honest
+// dotted-outline "not available yet" stat cards (no invented figures), and
+// quick links to portal tools.
 import { Link } from 'react-router-dom';
+import { HOTEL_TIMEZONE } from '../../config.js';
 import { useAuth } from '../../context/AuthContext';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import Badge from '../../components/ui/Badge';
 import Card from '../../components/ui/Card';
-import { IconArrowRight, IconTicket, IconUsers } from '../../components/ui/icons';
+import Eyebrow from '../../components/ui/Eyebrow';
+import { IconArrowRight, IconDashboard, IconTicket, IconUsers } from '../../components/ui/icons';
 import './StaffDashboardPage.css';
 
-const SAMPLE_STATS = [
-  { label: 'Arrivals today', value: '12', note: 'sample' },
-  { label: 'Departures today', value: '8', note: 'sample' },
-  { label: 'Rooms occupied', value: '76%', note: 'sample' },
-  { label: 'Open requests', value: '3', note: 'sample' },
+const PENDING_STATS = [
+  { label: 'Arrivals today', note: 'Connects to the Bookings service' },
+  { label: 'Departures today', note: 'Connects to the Bookings service' },
+  { label: 'Rooms available', note: 'Connects to the Hotel API service' },
+  { label: 'Live updates', note: 'Connects to the Realtime service' },
 ];
+
+function getTimeGreeting() {
+  try {
+    const hourText = new Intl.DateTimeFormat('en-GB', {
+      timeZone: HOTEL_TIMEZONE,
+      hour: 'numeric',
+      hour12: false,
+    }).format(new Date());
+    const hour = Number(hourText);
+    if (hour < 12) return 'Good morning';
+    if (hour < 17) return 'Good afternoon';
+    return 'Good evening';
+  } catch {
+    return 'Good to see you';
+  }
+}
 
 export default function StaffDashboardPage() {
   useDocumentTitle('Dashboard · Staff portal');
   const { user } = useAuth();
+  const firstName = user?.name?.split(' ')[0] || 'team';
 
   return (
     <section className="staff-dashboard" aria-labelledby="dashboard-title">
       <header className="staff-dashboard__header">
         <div>
-          <p className="eyebrow">Front desk</p>
-          <h1 id="dashboard-title">Good to see you, {user?.name?.split(' ')[0]}.</h1>
+          <Eyebrow>Front desk</Eyebrow>
+          <h1 id="dashboard-title">
+            {getTimeGreeting()}, <em>{firstName}</em>.
+          </h1>
           <p className="text-muted">
-            A quick view of the day. Booking figures will become live once the hotel API and
-            bookings service are connected.
+            Live hotel metrics are not available yet. They will populate once the rooms and
+            bookings services are connected.
           </p>
         </div>
-        <Badge tone="warning" dot>
-          Sample figures
-        </Badge>
+        <Badge tone="sample">Not available yet</Badge>
       </header>
 
       <div className="staff-stats">
-        {SAMPLE_STATS.map((stat) => (
-          <Card key={stat.label} className="staff-stat">
+        {PENDING_STATS.map((stat) => (
+          <div key={stat.label} className="staff-stat--pending">
             <p className="staff-stat__label">{stat.label}</p>
-            <p className="staff-stat__value">{stat.value}</p>
-            <p className="staff-stat__note">{stat.note} data</p>
-          </Card>
+            <p className="staff-stat__value">Not available yet</p>
+            <p className="staff-stat__note">{stat.note}</p>
+          </div>
         ))}
       </div>
 
@@ -54,8 +74,8 @@ export default function StaffDashboardPage() {
                   <IconTicket />
                 </span>
                 <span>
-                  <strong>View bookings</strong>
-                  <small>Arrivals, departures and in-house guests</small>
+                  <strong>View bookings preview</strong>
+                  <small>Arrivals, departures and sample stay schedule</small>
                 </span>
                 <IconArrowRight />
               </Link>
@@ -67,7 +87,7 @@ export default function StaffDashboardPage() {
                     <IconUsers />
                   </span>
                   <span>
-                    <strong>Manage staff accounts</strong>
+                    <strong>Manage staff users</strong>
                     <small>Create accounts, change roles, remove access</small>
                   </span>
                   <IconArrowRight />
@@ -77,11 +97,11 @@ export default function StaffDashboardPage() {
             <li>
               <Link to="/status">
                 <span className="quick-actions__icon" aria-hidden="true">
-                  <IconTicket />
+                  <IconDashboard />
                 </span>
                 <span>
                   <strong>Check service status</strong>
-                  <small>See whether each backend service is reachable</small>
+                  <small>Verify each backend service health endpoint</small>
                 </span>
                 <IconArrowRight />
               </Link>
@@ -89,11 +109,11 @@ export default function StaffDashboardPage() {
           </ul>
         </Card>
 
-        <Card title="What is next">
+        <Card title="Upcoming modules">
           <ol className="staff-timeline">
             <li>
               <strong>Bookings</strong>
-              <p>Search, create and manage reservations from this portal.</p>
+              <p>Search, create and manage guest reservations from this portal.</p>
             </li>
             <li>
               <strong>Room availability</strong>
@@ -101,7 +121,7 @@ export default function StaffDashboardPage() {
             </li>
             <li>
               <strong>Real-time updates</strong>
-              <p>New bookings appear without refreshing the page.</p>
+              <p>New reservations appear automatically without refreshing.</p>
             </li>
           </ol>
         </Card>

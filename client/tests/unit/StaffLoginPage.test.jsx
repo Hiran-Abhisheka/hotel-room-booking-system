@@ -31,7 +31,7 @@ describe('StaffLoginPage', () => {
     renderLogin();
 
     await user.type(screen.getByLabelText(/email/i), 'admin@example.com');
-    await user.type(screen.getByLabelText(/password/i), 'wrong-password');
+    await user.type(screen.getByLabelText(/^password/i), 'wrong-password');
     await user.click(screen.getByRole('button', { name: /sign in/i }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/invalid email or password/i);
@@ -45,7 +45,7 @@ describe('StaffLoginPage', () => {
     renderLogin({ pathname: '/staff/login', state: { from: { pathname: '/staff/users' } } });
 
     await user.type(screen.getByLabelText(/email/i), 'admin@example.com');
-    await user.type(screen.getByLabelText(/password/i), 'password123');
+    await user.type(screen.getByLabelText(/^password/i), 'password123');
     await user.click(screen.getByRole('button', { name: /sign in/i }));
 
     expect(await screen.findByText('Users destination')).toBeInTheDocument();

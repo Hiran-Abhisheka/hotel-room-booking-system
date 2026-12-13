@@ -1,64 +1,69 @@
 // Staff bookings view. There is no bookings service yet, so this page is an
-// honest preview: it shows the table the real data will populate and says so.
+// honest preview using the shared Card, Badge, Avatar, EmptyState and responsive
+// labelled-cards table pattern.
 import { useMemo, useState } from 'react';
+import { PRICE_NOTE } from '../../content/siteContent';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
+import { parseISODate } from '../../utils/dates';
+import { formatPrice } from '../../utils/format';
+import Avatar from '../../components/ui/Avatar';
 import Badge from '../../components/ui/Badge';
 import Card from '../../components/ui/Card';
 import EmptyState from '../../components/ui/EmptyState';
+import Eyebrow from '../../components/ui/Eyebrow';
 import Field from '../../components/ui/Field';
-import { IconTicket } from '../../components/ui/icons';
 import './StaffBookingsPage.css';
 
 const SAMPLE_BOOKINGS = [
   {
     id: 'BK-1042',
     guest: 'Amelia Hart',
-    room: 'Harbour Suite',
+    room: 'Sapphire Ocean Suite',
     checkIn: '2026-12-14',
     checkOut: '2026-12-17',
     guests: 2,
     status: 'arriving',
-    total: 1260,
+    total: 480,
   },
   {
     id: 'BK-1043',
     guest: 'Noah Lindqvist',
-    room: 'Garden Deluxe',
+    room: 'Cinnamon Deluxe',
     checkIn: '2026-12-12',
     checkOut: '2026-12-15',
     guests: 2,
     status: 'in-house',
-    total: 780,
+    total: 270,
   },
   {
     id: 'BK-1044',
     guest: 'Priya Raman',
-    room: 'Skyline Studio',
+    room: 'Monsoon Loft',
     checkIn: '2026-12-12',
     checkOut: '2026-12-13',
     guests: 1,
     status: 'departing',
-    total: 310,
+    total: 105,
   },
   {
     id: 'BK-1045',
     guest: 'Tomas Weber',
-    room: 'Atrium Double',
+    room: 'Verandah Twin',
     checkIn: '2026-12-18',
     checkOut: '2026-12-21',
     guests: 2,
     status: 'confirmed',
-    total: 555,
+    total: 225,
   },
   {
     id: 'BK-1046',
     guest: 'Grace Okafor',
-    room: 'Family Loft',
+    room: 'Tea Estate Family Room',
     checkIn: '2026-12-20',
     checkOut: '2026-12-27',
     guests: 5,
     status: 'confirmed',
-    total: 2660,
+    total: 875,
   },
 ];
 
@@ -71,7 +76,7 @@ const FILTERS = [
 ];
 
 const TONES = {
-  arriving: 'gold',
+  arriving: 'saffron',
   'in-house': 'success',
   departing: 'warning',
   confirmed: 'neutral',
@@ -85,9 +90,14 @@ const LABELS = {
 };
 
 function formatDay(value) {
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(
-    new Date(`${value}T00:00:00`),
-  );
+  const date = parseISODate(value);
+  if (!date) return '—';
+
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  }).format(date);
 }
 
 export default function StaffBookingsPage() {
@@ -103,16 +113,14 @@ export default function StaffBookingsPage() {
     <section className="bookings-page" aria-labelledby="bookings-title">
       <header className="bookings-page__header">
         <div>
-          <p className="eyebrow">Front desk</p>
+          <Eyebrow>Front desk</Eyebrow>
           <h1 id="bookings-title">Bookings</h1>
           <p className="text-muted">
             A preview of the reservations table. Live bookings arrive when the bookings service is
             built.
           </p>
         </div>
-        <Badge tone="warning" dot>
-          Sample data
-        </Badge>
+        <Badge tone="sample">Sample data</Badge>
       </header>
 
       <Card className="bookings-page__filters" title="Filter">
@@ -136,12 +144,12 @@ export default function StaffBookingsPage() {
 
       <Card className="bookings-page__table-card">
         {rows.length === 0 ? (
-          <EmptyState icon={IconTicket} title="No bookings in this view">
-            <p>Try a different filter.</p>
+          <EmptyState title="No bookings in this view">
+            <p>Try a different status filter.</p>
           </EmptyState>
         ) : (
           <div className="table-scroll">
-            <table className="table">
+            <table className="table table--cards">
               <caption className="sr-only">
                 Sample bookings. {rows.length} shown. This is illustrative data.
               </caption>
@@ -159,19 +167,30 @@ export default function StaffBookingsPage() {
               <tbody>
                 {rows.map((booking) => (
                   <tr key={booking.id}>
-                    <td>
+                    <td data-label="Reference">
                       <code>{booking.id}</code>
                     </td>
-                    <td>{booking.guest}</td>
-                    <td className="text-muted">{booking.room}</td>
-                    <td>
+                    <td data-label="Guest">
+                      <span className="bookings-page__guest">
+                        <Avatar name={booking.guest} size="sm" />
+                        <span>{booking.guest}</span>
+                      </span>
+                    </td>
+                    <td data-label="Room" className="text-muted">
+                      {booking.room}
+                    </td>
+                    <td data-label="Stay" className="tabular-nums">
                       {formatDay(booking.checkIn)} → {formatDay(booking.checkOut)}
                     </td>
-                    <td>{booking.guests}</td>
-                    <td>
+                    <td data-label="Guests" className="tabular-nums">
+                      {booking.guests}
+                    </td>
+                    <td data-label="Status">
                       <Badge tone={TONES[booking.status]}>{LABELS[booking.status]}</Badge>
                     </td>
-                    <td>${booking.total.toLocaleString('en-US')}</td>
+                    <td data-label="Total" className="tabular-nums">
+                      {formatPrice(booking.total)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -181,8 +200,7 @@ export default function StaffBookingsPage() {
       </Card>
 
       <p className="bookings-page__note text-muted">
-        Booking management (create, move, cancel) is planned for a later day. Nothing on this page
-        changes real data.
+        {PRICE_NOTE} Booking management (create, move, cancel) is planned for a later day.
       </p>
     </section>
   );
