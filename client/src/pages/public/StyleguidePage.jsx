@@ -69,8 +69,8 @@ export default function StyleguidePage() {
           Warm cream, <em>forest green</em>, and coastal light.
         </h1>
         <p className="lead">
-          Internal token and component reference for {HOTEL_NAME}. Switch the theme toggle in the
-          header to verify both light and dark themes.
+          Internal token and component reference for {HOTEL_NAME}. The site uses a single light
+          theme; every colour token below is the live value.
         </p>
       </header>
 

@@ -6,7 +6,6 @@ import { HOTEL_NAME } from '../../config.js';
 import { BrandMark } from '../ornaments/Ornaments';
 import { ArrowAction } from '../ui/Button';
 import { IconClose, IconLock, IconMenu } from '../ui/icons';
-import ThemeToggle from './ThemeToggle';
 import './SiteHeader.css';
 
 const LINKS = [
@@ -57,7 +56,6 @@ export default function SiteHeader() {
           </Link>
 
           <div className="site-header__mobile-controls">
-            <ThemeToggle />
             <button
               type="button"
               className="site-header__menu"
@@ -113,9 +111,6 @@ export default function SiteHeader() {
               <ArrowAction as={Link} to="/rooms" size="sm">
                 Book now
               </ArrowAction>
-              <div className="site-header__desktop-toggle">
-                <ThemeToggle />
-              </div>
             </div>
           </nav>
         </div>

@@ -1,5 +1,5 @@
 // Staff portal workspace shell: deep forest sidebar (drawer below 1024px),
-// cream content area, topbar with page title, theme toggle, user menu and logout.
+// cream content area, topbar with page title, user menu and logout.
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { HOTEL_NAME } from '../../config.js';
@@ -17,7 +17,6 @@ import {
   IconTicket,
   IconUsers,
 } from '../ui/icons';
-import ThemeToggle from './ThemeToggle';
 import './StaffLayout.css';
 
 const LINKS = [
@@ -121,7 +120,6 @@ export default function StaffLayout() {
           </div>
 
           <div className="staff-topbar__right">
-            <ThemeToggle />
             <div className="staff-topbar__user">
               <Avatar name={user?.name} size="sm" />
               <div className="staff-topbar__user-meta">

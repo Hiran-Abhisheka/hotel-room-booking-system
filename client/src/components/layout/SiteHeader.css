@@ -163,10 +163,6 @@
     display: flex;
   }
 
-  .site-header__desktop-toggle {
-    display: none;
-  }
-
   .site-header__mobile-only {
     display: flex;
   }

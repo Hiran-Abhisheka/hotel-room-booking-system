@@ -83,15 +83,6 @@
   background: var(--color-surface);
 }
 
-[data-theme='dark'] .btn--sand {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-[data-theme='dark'] .btn--sand::before {
-  background: var(--color-primary-hover);
-}
-
 .btn--secondary {
   background: var(--color-surface);
   color: var(--color-ink);
@@ -124,10 +115,6 @@
   background: color-mix(in srgb, var(--color-danger) 85%, var(--color-ink));
 }
 
-[data-theme='dark'] .btn--danger {
-  color: var(--color-bg);
-}
-
 /* Primary pill paired with an adjacent 44px circle diagonal-arrow button. */
 .arrow-action {
   display: inline-flex;
@@ -156,11 +143,6 @@
 .arrow-action--sand .arrow-action__circle {
   background: var(--color-sand);
   color: var(--color-ink);
-}
-
-[data-theme='dark'] .arrow-action--sand .arrow-action__circle {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
 }
 
 .arrow-action__circle svg {

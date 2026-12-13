@@ -3,7 +3,6 @@
 import { Suspense, lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { ROLES } from './constants/roles';
 import PublicLayout from './components/layout/PublicLayout';
@@ -35,49 +34,47 @@ function RouteLoader() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <ToastProvider>
-        <AuthProvider>
-          <ScrollToTop />
-          <Suspense fallback={<RouteLoader />}>
-            <Routes>
-              <Route element={<PublicLayout />}>
-                <Route index element={<LandingPage />} />
-                <Route path="/rooms" element={<RoomsPage />} />
-                <Route path="/rooms/:slug" element={<RoomDetailPage />} />
-                <Route path="/booking/confirmation" element={<BookingConfirmationPage />} />
-                <Route path="/status" element={<StatusPage />} />
-                <Route path="/styleguide" element={<StyleguidePage />} />
-              </Route>
+    <ToastProvider>
+      <AuthProvider>
+        <ScrollToTop />
+        <Suspense fallback={<RouteLoader />}>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route index element={<LandingPage />} />
+              <Route path="/rooms" element={<RoomsPage />} />
+              <Route path="/rooms/:slug" element={<RoomDetailPage />} />
+              <Route path="/booking/confirmation" element={<BookingConfirmationPage />} />
+              <Route path="/status" element={<StatusPage />} />
+              <Route path="/styleguide" element={<StyleguidePage />} />
+            </Route>
 
-              <Route path="/staff/login" element={<StaffLoginPage />} />
+            <Route path="/staff/login" element={<StaffLoginPage />} />
 
+            <Route
+              path="/staff"
+              element={
+                <ProtectedRoute>
+                  <StaffLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<StaffDashboardPage />} />
+              <Route path="bookings" element={<StaffBookingsPage />} />
               <Route
-                path="/staff"
+                path="users"
                 element={
-                  <ProtectedRoute>
-                    <StaffLayout />
+                  <ProtectedRoute roles={[ROLES.ADMIN]}>
+                    <UsersPage />
                   </ProtectedRoute>
                 }
-              >
-                <Route index element={<StaffDashboardPage />} />
-                <Route path="bookings" element={<StaffBookingsPage />} />
-                <Route
-                  path="users"
-                  element={
-                    <ProtectedRoute roles={[ROLES.ADMIN]}>
-                      <UsersPage />
-                    </ProtectedRoute>
-                  }
-                />
-              </Route>
+              />
+            </Route>
 
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Suspense>
-          <ToastViewport />
-        </AuthProvider>
-      </ToastProvider>
-    </ThemeProvider>
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+        <ToastViewport />
+      </AuthProvider>
+    </ToastProvider>
   );
 }

@@ -420,8 +420,8 @@ Routes:
 
 The public site uses inline SVG icons, local `@font-face` stacks with system fallbacks, hand-written CSS with custom
 properties, and sample room data from `src/services/publicRooms.js`. Room and booking data are
-clearly labelled as samples until the hotel API and bookings service are built. Theme choice
-and the staff session live in `localStorage` and `sessionStorage` respectively; no token is
+clearly labelled as samples until the hotel API and bookings service are built. The site is
+light-theme only and the staff session lives in `sessionStorage`; no token or theme preference is
 written to `localStorage` and no secret is committed.
 
 ## Lint and test (per service)

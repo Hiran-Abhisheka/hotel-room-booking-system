@@ -16,26 +16,26 @@ This document defines the visual language, colour tokens, typography, motion rul
 
 ## 2. Colour Palette & WCAG AA Contrast
 
-Both light (warm cream paper) and dark (deep forest night) are independently designed themes toggled via `[data-theme="dark"]`. Pure white (`#FFFFFF`), pure black (`#000000`), and purple/violet/indigo hues are avoided.
+Light theme only (warm ivory page, forest green primary). There is no dark theme, no theme toggle and no stored theme preference. Pure white (`#FFFFFF`), pure black (`#000000`), and purple/violet/indigo hues are avoided.
 
 ### 2.1 Token Table
 
-| Role | CSS Token | Light Hex | Dark Hex | Usage |
-|---|---|---|---|---|
-| Page background | `--color-bg` | `#F4EFE6` | `#0F1D18` | Base canvas |
-| Raised surface | `--color-surface` | `#FBF8F2` | `#17302A` | Cards, modals, booking bar |
-| Sand / alt surface | `--color-sand` (`--color-bg-alt`) | `#EADFCB` | `#21392F` | Chips, eyebrow pills, alternate bands |
-| Primary text | `--color-ink` | `#1C2A24` | `#F1EAD9` | Headings and body copy |
-| Muted text | `--color-ink-muted` | `#4F5C54` *(tuned from `#5B6860` for >=4.5:1 on sand)* | `#B9C5BC` | Secondary descriptions, captions |
-| Primary action / footer | `--color-primary` | `#1E3A2F` | `#E9DDC2` | Primary pills, light-mode footer |
-| Primary hover | `--color-primary-hover` | `#2A4D3E` | `#F3EAD2` | Button hover state |
-| Text on primary | `--color-on-primary` | `#FBF8F2` | `#0F1D18` | Text inside primary buttons |
-| Accent | `--color-accent` | `#8B5E3C` | `#E0A877` | Two-tone headline words, links |
-| Accent strong | `--color-accent-strong` | `#7A5031` | `#F0C298` | Links and small accent text on sand |
-| Saffron / highlight | `--color-saffron` | `#E2A33B` | `#F0BE5E` | Star ratings, eyebrow dot |
-| Border | `--color-border` | `#DED3BF` | `#27453C` | 1px card & divider hairlines |
-| Error | `--color-danger` | `#8C2434` | `#E58A94` | Validation errors, destructive states |
-| Success | `--color-success` | `#256941` *(tuned from `#2F7D4F` for >=4.5:1 on cream)* | `#6CCB8C` | Available badges, success toasts |
+| Role | CSS Token | Light Hex | Usage |
+|---|---|---|---|
+| Page background | `--color-bg` | `#F4EFE6` | Base canvas |
+| Raised surface | `--color-surface` | `#FBF8F2` | Cards, modals, booking bar |
+| Sand / alt surface | `--color-sand` (`--color-bg-alt`) | `#EADFCB` | Chips, eyebrow pills, alternate bands |
+| Primary text | `--color-ink` | `#1C2A24` | Headings and body copy |
+| Muted text | `--color-ink-muted` | `#4F5C54` *(tuned from `#5B6860` for >=4.5:1 on sand)* | Secondary descriptions, captions |
+| Primary action / footer | `--color-primary` | `#1E3A2F` | Primary pills, light-mode footer |
+| Primary hover | `--color-primary-hover` | `#2A4D3E` | Button hover state |
+| Text on primary | `--color-on-primary` | `#FBF8F2` | Text inside primary buttons |
+| Accent | `--color-accent` | `#8B5E3C` | Two-tone headline words, links |
+| Accent strong | `--color-accent-strong` | `#7A5031` | Links and small accent text on sand |
+| Saffron / highlight | `--color-saffron` | `#E2A33B` | Star ratings, eyebrow dot |
+| Border | `--color-border` | `#DED3BF` | 1px card & divider hairlines |
+| Error | `--color-danger` | `#8C2434` | Validation errors, destructive states |
+| Success | `--color-success` | `#256941` *(tuned from `#2F7D4F` for >=4.5:1 on cream)* | Available badges, success toasts |
 
 ### 2.2 Verified Contrast Ratios
 
@@ -50,11 +50,6 @@ Both light (warm cream paper) and dark (deep forest night) are independently des
 | Light primary button label | `#FBF8F2` | `#1E3A2F` | **11.64 : 1** | >= 4.5:1 (AAA) |
 | Light danger on cream bg | `#8C2434` | `#F4EFE6` | **7.59 : 1** | >= 4.5:1 (AAA) |
 | Light success on cream bg | `#256941` | `#F4EFE6` | **5.77 : 1** | >= 4.5:1 (AA) |
-| Dark body text on page bg | `#F1EAD9` | `#0F1D18` | **14.48 : 1** | >= 4.5:1 (AAA) |
-| Dark body text on raised surface | `#F1EAD9` | `#17302A` | **11.73 : 1** | >= 4.5:1 (AAA) |
-| Dark muted text on sand | `#B9C5BC` | `#21392F` | **6.96 : 1** | >= 4.5:1 (AA) |
-| Dark primary button label | `#0F1D18` | `#E9DDC2` | **12.89 : 1** | >= 4.5:1 (AAA) |
-| Dark accent on page bg | `#E0A877` | `#0F1D18` | **8.30 : 1** | >= 4.5:1 (AAA) |
 | Hero cream text on warm scrim (`rgba(15,29,24,0.68)` worst-case over light photo) | `#FBF8F2` | `#59605E` | **6.08 : 1** | >= 4.5:1 (AA) |
 | Footer cream text on forest green | `#F1EAD9` | `#1E3A2F` | **10.29 : 1** | >= 4.5:1 (AAA) |
 | Footer muted text on forest green | `#CBD6CE` | `#1E3A2F` | **8.26 : 1** | >= 4.5:1 (AAA) |
@@ -123,7 +118,7 @@ All animations restrict themselves to `transform`, `opacity`, `clip-path`, and `
 
 ## 7. Component Inventory
 
-- **Layout**: `PublicLayout`, `SiteHeader`, `SiteFooter`, `StaffLayout`, `ThemeToggle`, `ScrollToTop`
+- **Layout**: `PublicLayout`, `SiteHeader`, `SiteFooter`, `StaffLayout`, `ScrollToTop`
 - **Media & Ornaments**: `Photo`, `ArtFallback`, `Moonstone`, `ContourLines`, `BotanicalLeaf`, `FooterWave`, inline SVG `icons.jsx`
 - **UI Primitives**: `Button` (+ `ArrowButton` pill + 44px circle arrow), `Eyebrow`, `SectionHeader`, `Chip`, `Card`, `Field`, `Select`, `Stepper`, `Modal` (bottom sheet on mobile), `ConfirmDialog`, `ToastViewport` (with progress hairline), `Badge`, `Skeleton`, `Spinner` (Moonstone), `EmptyState` (Moonstone), `Alert`, `Avatar` (deterministic palette hash), `CarouselControls`
 - **Domain & Pages**: `RoomCard`, `BookingPill`, `FeaturedRooms`, `AboutSection`, `ExperienceSection`, `HowItWorks`, `GuestNotes`, `FaqContact`, `StyleguidePage` (`/styleguide`, `noindex`)

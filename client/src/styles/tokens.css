@@ -1,5 +1,6 @@
-/* Design tokens: warm cream paper in light mode, deep forest night in dark mode.
-   Pure white (#ffffff) and pure black (#000000) are avoided everywhere. */
+/* Design tokens: one light theme only (warm ivory page, forest primary).
+   This file is the single home for every colour in the client except the
+   theme-color meta tag in index.html and the favicon. */
 :root {
   color-scheme: light;
 
@@ -110,50 +111,6 @@
   --header-height: 4.5rem;
 }
 
-[data-theme='dark'] {
-  color-scheme: dark;
-
-  --color-bg: #0f1d18;
-  --color-surface: #17302a;
-  --color-sand: #21392f;
-  --color-bg-alt: #21392f;
-  --color-surface-2: #1d362d;
-  --color-ink: #f1ead9;
-  --color-ink-soft: #d5dfd7;
-  --color-ink-muted: #b9c5bc;
-  --color-border: #27453c;
-  --color-border-strong: #375c50;
-
-  --color-primary: #e9ddc2;
-  --color-primary-hover: #f3ead2;
-  --color-on-primary: #0f1d18;
-
-  --color-accent: #e0a877;
-  --color-accent-strong: #eec097;
-  --color-accent-soft: #31271e;
-
-  --color-saffron: #f0be5e;
-  --color-saffron-soft: #332a17;
-
-  --color-danger: #e58a94;
-  --color-danger-soft: #381b21;
-  --color-success: #6ccb8c;
-  --color-success-soft: #153325;
-  --color-warning: #f0be5e;
-  --color-warning-soft: #332a17;
-
-  --color-focus: #f0be5e;
-  --color-footer-bg: #17302a;
-  --color-footer-ink: #f1ead9;
-  --color-footer-muted: #b9c5bc;
-  --color-footer-border: rgba(241, 234, 217, 0.16);
-  --color-scrim-strong: rgba(15, 29, 24, 0.78);
-  --color-scrim-soft: rgba(15, 29, 24, 0.34);
-
-  --shadow-1: 0 2px 6px rgba(8, 16, 13, 0.36), 0 10px 24px rgba(8, 16, 13, 0.32);
-  --shadow-2: 0 14px 34px rgba(8, 16, 13, 0.45), 0 3px 10px rgba(8, 16, 13, 0.34);
-  --shadow-3: 0 24px 60px rgba(8, 16, 13, 0.56);
-}
 
 @media (prefers-reduced-motion: reduce) {
   :root {
