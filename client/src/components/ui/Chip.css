@@ -5,10 +5,10 @@
   gap: var(--space-2);
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--border-input);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-ink-soft);
+  background: var(--surface);
+  color: var(--text);
   font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
@@ -20,9 +20,9 @@
 }
 
 .chip:hover {
-  border-color: var(--color-accent);
-  background: var(--color-sand);
-  color: var(--color-ink);
+  border-color: var(--accent-strong);
+  background: var(--secondary);
+  color: var(--text);
 }
 
 .chip:active {
@@ -30,8 +30,8 @@
 }
 
 .chip.is-active {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
   font-weight: 600;
 }

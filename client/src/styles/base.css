@@ -24,8 +24,8 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.65;
-  color: var(--color-ink);
-  background: var(--color-bg);
+  color: var(--text);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-wrap: break-word;
@@ -46,7 +46,7 @@ h5 {
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.015em;
-  color: var(--color-ink);
+  color: var(--text);
 }
 
 /* Two-tone serif headline pattern: key word set in warm cinnamon accent. */
@@ -55,7 +55,7 @@ h2 em,
 .two-tone-accent {
   font-style: italic;
   font-weight: 500;
-  color: var(--color-accent);
+  color: var(--accent-strong);
 }
 
 p {
@@ -74,13 +74,13 @@ p {
 }
 
 a {
-  color: var(--color-accent-strong);
+  color: var(--primary);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
 a:hover {
-  color: var(--color-accent);
+  color: var(--primary-hover);
 }
 
 button,
@@ -102,13 +102,13 @@ svg {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--primary);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--color-sand);
-  color: var(--color-ink);
+  background: var(--secondary);
+  color: var(--text);
 }
 
 /* Visible only when focused, for keyboard navigation. */
@@ -119,8 +119,8 @@ svg {
   z-index: var(--z-toast);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--primary);
+  color: var(--on-primary);
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-180%);

@@ -64,55 +64,55 @@
 }
 
 .btn--primary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--primary);
+  color: var(--on-primary);
   box-shadow: var(--shadow-1);
 }
 
 .btn--primary::before {
-  background: var(--color-primary-hover);
+  background: var(--primary-hover);
 }
 
 .btn--sand {
-  background: var(--color-sand);
-  color: var(--color-ink);
+  background: var(--secondary);
+  color: var(--text);
   box-shadow: var(--shadow-1);
 }
 
 .btn--sand::before {
-  background: var(--color-surface);
+  background: var(--surface);
 }
 
 .btn--secondary {
-  background: var(--color-surface);
-  color: var(--color-ink);
-  border-color: var(--color-border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-input);
 }
 
 .btn--secondary::before {
-  background: var(--color-sand);
+  background: var(--secondary);
 }
 
 .btn--secondary:hover:not(:disabled) {
-  border-color: var(--color-accent);
+  border-color: var(--accent-strong);
 }
 
 .btn--ghost {
   background: transparent;
-  color: var(--color-ink);
+  color: var(--text);
 }
 
 .btn--ghost::before {
-  background: var(--color-sand);
+  background: var(--secondary);
 }
 
 .btn--danger {
-  background: var(--color-danger);
-  color: var(--color-surface);
+  background: var(--error);
+  color: var(--surface);
 }
 
 .btn--danger::before {
-  background: color-mix(in srgb, var(--color-danger) 85%, var(--color-ink));
+  background: color-mix(in srgb, var(--error) 85%, var(--text));
 }
 
 /* Primary pill paired with an adjacent 44px circle diagonal-arrow button. */
@@ -132,8 +132,8 @@
   height: 44px;
   flex: none;
   border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--primary);
+  color: var(--on-primary);
   box-shadow: var(--shadow-1);
   transition:
     background var(--duration-fast) var(--ease-out),
@@ -141,8 +141,8 @@
 }
 
 .arrow-action--sand .arrow-action__circle {
-  background: var(--color-sand);
-  color: var(--color-ink);
+  background: var(--secondary);
+  color: var(--text);
 }
 
 .arrow-action__circle svg {
@@ -150,11 +150,11 @@
 }
 
 .arrow-action:hover .arrow-action__circle {
-  background: var(--color-primary-hover);
+  background: var(--primary-hover);
 }
 
 .arrow-action--sand:hover .arrow-action__circle {
-  background: var(--color-surface);
+  background: var(--surface);
 }
 
 .arrow-action:hover .arrow-action__circle svg {

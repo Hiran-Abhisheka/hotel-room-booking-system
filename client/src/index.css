@@ -31,7 +31,7 @@
 .table td {
   padding: var(--space-4) var(--space-5);
   text-align: left;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
 
@@ -40,8 +40,8 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-ink-muted);
-  background: var(--color-sand);
+  color: var(--text-muted);
+  background: var(--secondary);
 }
 
 .table tbody tr:last-child td {
@@ -49,7 +49,7 @@
 }
 
 .table tbody tr:hover {
-  background: color-mix(in srgb, var(--color-sand) 45%, transparent);
+  background: color-mix(in srgb, var(--secondary) 45%, transparent);
 }
 
 .table__actions-head {
@@ -71,9 +71,9 @@
     display: grid;
     gap: var(--space-2);
     padding: var(--space-4);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--border);
     border-radius: var(--radius-xl);
-    background: var(--color-surface);
+    background: var(--surface);
   }
 
   .table--cards td {
@@ -82,7 +82,7 @@
     justify-content: space-between;
     gap: var(--space-3);
     padding: var(--space-1) 0;
-    border-bottom: 1px dashed var(--color-border);
+    border-bottom: 1px dashed var(--border);
     white-space: normal;
     text-align: right;
   }
@@ -98,7 +98,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-ink-muted);
+    color: var(--text-muted);
     text-align: left;
   }
 }
@@ -108,9 +108,9 @@
   width: min(100% - var(--space-8), 40rem);
   margin: var(--space-16) auto;
   padding: var(--space-8);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: var(--color-surface);
+  background: var(--surface);
   box-shadow: var(--shadow-1);
   text-align: center;
   display: grid;

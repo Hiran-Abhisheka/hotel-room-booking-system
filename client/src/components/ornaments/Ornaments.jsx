@@ -69,7 +69,7 @@ export function BrandMark({ size = 32, className = '' }) {
       />
       <path
         d="M12 24a6 6 0 0 1 12 0"
-        stroke="var(--color-saffron)"
+        stroke="var(--accent)"
         strokeWidth="1.8"
         strokeLinecap="round"
       />

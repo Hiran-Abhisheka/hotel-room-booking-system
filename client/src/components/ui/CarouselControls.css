@@ -11,10 +11,10 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--border-input);
   border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: var(--surface);
+  color: var(--text);
   transition:
     background var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
@@ -22,9 +22,9 @@
 }
 
 .carousel-controls__btn:hover:not(:disabled) {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
 }
 
 .carousel-controls__btn:active:not(:disabled) {

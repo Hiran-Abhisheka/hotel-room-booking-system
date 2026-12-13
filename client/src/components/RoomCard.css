@@ -3,9 +3,9 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: var(--color-surface);
+  background: var(--surface);
   box-shadow: var(--shadow-1);
   overflow: hidden;
   transition:
@@ -18,7 +18,7 @@
   .room-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-2);
-    border-color: var(--color-border-strong);
+    border-color: var(--border-input);
   }
 
   .room-card:hover .room-card__photo-img {
@@ -26,9 +26,9 @@
   }
 
   .room-card:hover .room-card__arrow {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: var(--color-on-primary);
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
   }
 
   .room-card:hover .room-card__arrow svg {
@@ -59,8 +59,8 @@
   left: var(--space-5);
   padding: 5px var(--space-3);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: var(--surface);
+  color: var(--text);
   font-size: var(--text-xs);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -86,13 +86,13 @@
 }
 
 .room-card__name a:hover {
-  color: var(--color-accent);
+  color: var(--accent-strong);
 }
 
 .room-card__tagline {
   margin: 0;
   font-size: var(--text-sm);
-  color: var(--color-ink-muted);
+  color: var(--text-muted);
   flex: 1;
 }
 
@@ -104,7 +104,7 @@
   padding: 0;
   list-style: none;
   font-size: var(--text-xs);
-  color: var(--color-ink-soft);
+  color: var(--text);
 }
 
 .room-card__specs li {
@@ -116,7 +116,7 @@
 .room-card__specs svg {
   width: 0.95rem;
   height: 0.95rem;
-  color: var(--color-accent);
+  color: var(--accent-strong);
 }
 
 .room-card__footer {
@@ -125,7 +125,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--border);
 }
 
 .room-card__price {
@@ -140,7 +140,7 @@
 .room-card__price small {
   display: block;
   font-size: var(--text-xs);
-  color: var(--color-ink-muted);
+  color: var(--text-muted);
 }
 
 .room-card__actions {
@@ -155,10 +155,10 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--border-input);
   border-radius: 50%;
-  background: var(--color-bg);
-  color: var(--color-ink);
+  background: var(--bg);
+  color: var(--text);
   transition:
     background var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),

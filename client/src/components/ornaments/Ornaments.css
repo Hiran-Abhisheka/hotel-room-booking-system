@@ -10,7 +10,7 @@
   height: 100%;
   pointer-events: none;
   opacity: 0.065;
-  color: var(--color-primary);
+  color: var(--primary);
   overflow: hidden;
 }
 
@@ -28,6 +28,6 @@
   display: block;
   width: 100%;
   height: clamp(28px, 4vw, 56px);
-  color: var(--color-footer-bg);
+  color: var(--primary);
   transform: translateY(1px);
 }

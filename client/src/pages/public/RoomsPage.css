@@ -1,7 +1,7 @@
 .rooms-hero {
   padding-block: clamp(var(--space-8), 4vw, var(--space-12));
-  background: var(--color-sand);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--secondary);
+  border-bottom: 1px solid var(--border);
 }
 
 .rooms-hero h1 {
@@ -15,8 +15,8 @@
   position: sticky;
   top: calc(var(--header-height) + var(--space-2));
   z-index: var(--z-sticky);
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   padding-block: var(--space-3);
 }
 
@@ -39,7 +39,7 @@
 
 .rooms-summary-bar__note {
   font-size: var(--text-xs);
-  color: var(--color-ink-muted);
+  color: var(--text-muted);
 }
 
 .rooms-page__layout {
@@ -56,9 +56,9 @@
   display: grid;
   gap: var(--space-5);
   padding: var(--space-5);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: var(--color-surface);
+  background: var(--surface);
   box-shadow: var(--shadow-1);
 }
 
@@ -69,7 +69,7 @@
 
 .rooms-filters__group + .rooms-filters__group {
   padding-top: var(--space-5);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--border);
 }
 
 .rooms-filters__title {
@@ -79,7 +79,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-ink-muted);
+  color: var(--text-muted);
 }
 
 .rooms-filters__chips-scroll {
@@ -90,14 +90,14 @@
 
 .range {
   width: 100%;
-  accent-color: var(--color-primary);
+  accent-color: var(--primary);
 }
 
 .rooms-filters__price,
 .rooms-filters__note {
   margin: 0;
   font-size: var(--text-xs);
-  color: var(--color-ink-muted);
+  color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -125,7 +125,7 @@
 .rooms-toolbar__warning {
   margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
-  color: var(--color-warning);
+  color: var(--accent-strong);
 }
 
 .rooms-chip-strip {
@@ -143,15 +143,15 @@
 
 .rooms-skeleton {
   padding: var(--space-4);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: var(--color-surface);
+  background: var(--surface);
 }
 
 .rooms-empty-card {
-  border: 1px dashed var(--color-border-strong);
+  border: 1px dashed var(--border-input);
   border-radius: var(--radius-xl);
-  background: var(--color-surface);
+  background: var(--surface);
 }
 
 .rooms-footer-notes {
@@ -159,9 +159,9 @@
   gap: var(--space-2);
   margin-top: var(--space-8);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--border);
   font-size: var(--text-sm);
-  color: var(--color-ink-muted);
+  color: var(--text-muted);
 }
 
 .rooms-footer-notes p {

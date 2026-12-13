@@ -8,7 +8,7 @@
   border: 1px solid transparent;
   border-radius: 50%;
   background: transparent;
-  color: var(--color-ink-soft);
+  color: var(--text);
   transition:
     background var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
@@ -22,8 +22,8 @@
 }
 
 .icon-btn:hover:not(:disabled) {
-  background: var(--color-sand);
-  color: var(--color-ink);
+  background: var(--secondary);
+  color: var(--text);
 }
 
 .icon-btn:active:not(:disabled) {
@@ -36,6 +36,6 @@
 }
 
 .icon-btn--danger:hover:not(:disabled) {
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
+  background: var(--error-bg);
+  color: var(--error);
 }

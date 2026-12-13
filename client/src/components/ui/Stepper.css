@@ -11,10 +11,10 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--border-input);
   border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: var(--surface);
+  color: var(--text);
   transition:
     background var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
@@ -22,8 +22,8 @@
 }
 
 .stepper__btn:hover:not(:disabled) {
-  background: var(--color-sand);
-  border-color: var(--color-accent);
+  background: var(--secondary);
+  border-color: var(--accent-strong);
 }
 
 .stepper__btn:active:not(:disabled) {

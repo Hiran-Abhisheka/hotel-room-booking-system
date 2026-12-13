@@ -76,7 +76,7 @@ export default function LandingPage() {
             </h1>
             <p className="lead hero-card__lead">{HERO_COPY.subtitle}</p>
             <div className="hero-card__actions">
-              <ArrowAction as={Link} to="/rooms" variant="sand" size="md">
+              <ArrowAction as={Link} to="/rooms" size="md">
                 Explore rooms
               </ArrowAction>
               <a className="ghost-link" href="#how-booking-works">

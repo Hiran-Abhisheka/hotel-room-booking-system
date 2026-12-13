@@ -14,49 +14,49 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--color-saffron);
+  background: var(--accent);
 }
 
 .badge--neutral {
-  background: var(--color-sand);
-  color: var(--color-ink-soft);
+  background: var(--secondary);
+  color: var(--text);
 }
 
 .badge--gold,
 .badge--saffron {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-strong);
+  background: var(--secondary);
+  color: var(--accent-strong);
 }
 
 .badge--success {
-  background: var(--color-success-soft);
-  color: var(--color-success);
+  background: var(--success-bg);
+  color: var(--success);
 }
 
 .badge--success .badge__dot {
-  background: var(--color-success);
+  background: var(--success);
 }
 
 .badge--danger {
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
+  background: var(--error-bg);
+  color: var(--error);
 }
 
 .badge--danger .badge__dot {
-  background: var(--color-danger);
+  background: var(--error);
 }
 
 .badge--warning {
-  background: var(--color-warning-soft);
-  color: var(--color-warning);
+  background: var(--secondary);
+  color: var(--accent-strong);
 }
 
 .badge--warning .badge__dot {
-  background: var(--color-warning);
+  background: var(--accent-strong);
 }
 
 .badge--sample {
-  border: 1px dashed var(--color-border-strong);
-  background: var(--color-sand);
-  color: var(--color-ink-muted);
+  border: 1px dashed var(--border-input);
+  background: var(--secondary);
+  color: var(--text-muted);
 }

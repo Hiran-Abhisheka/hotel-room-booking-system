@@ -13,7 +13,7 @@
 
 .section-header__subtitle {
   margin: var(--space-2) 0 0;
-  color: var(--color-ink-muted);
+  color: var(--text-muted);
 }
 
 .section-header__actions {

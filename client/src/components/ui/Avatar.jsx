@@ -18,7 +18,7 @@ function hashName(name) {
   for (let i = 0; i < text.length; i += 1) {
     hash = (hash * 31 + text.charCodeAt(i)) % 997;
   }
-  return hash % 6;
+  return hash % 4;
 }
 
 export default function Avatar({ name, initials, size = 'md', className = '' }) {
