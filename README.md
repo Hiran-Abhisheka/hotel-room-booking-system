@@ -389,13 +389,23 @@ npm run dev
 
 Client environment values (all optional, read only by `src/config.js`):
 
-| Variable            | Default                 | Used for                         |
-| ------------------- | ----------------------- | -------------------------------- |
-| `VITE_HOTEL_NAME`   | `The Meridian Hotel`    | Brand name in the header/footer  |
-| `VITE_CURRENCY`     | `USD`                   | `Intl.NumberFormat` currency     |
-| `VITE_AUTH_URL`     | `http://localhost:4001` | Staff login and `/users`         |
-| `VITE_API_URL`      | `http://localhost:4002` | Service status page              |
-| `VITE_REALTIME_URL` | `http://localhost:4003` | Service status page              |
+| Variable                | Default                 | Used for                            |
+| ----------------------- | ----------------------- | ----------------------------------- |
+| `VITE_HOTEL_NAME`       | `Serendib Bay`          | Brand name in the header/footer     |
+| `VITE_CURRENCY`         | `USD`                   | `Intl.NumberFormat` currency        |
+| `VITE_CURRENCY_LOCALE`  | `en-US`                 | Currency symbol and grouping        |
+| `VITE_HOTEL_TIMEZONE`   | `Asia/Colombo`          | Hotel-local "today" and validation  |
+| `VITE_PHONE`            | _(empty)_               | Optional telephone link in footer   |
+| `VITE_WHATSAPP_NUMBER`  | _(empty)_               | Optional WhatsApp link in footer    |
+| `VITE_AUTH_URL`         | `http://localhost:4001` | Staff login and `/users`            |
+| `VITE_API_URL`          | `http://localhost:4002` | Service status page                 |
+| `VITE_REALTIME_URL`     | `http://localhost:4003` | Service status page                 |
+
+All public prices are in US dollars (USD) and every page shows a short note to say so.
+Booking dates are compared in the hotel's time zone (`Asia/Colombo`, UTC+5:30), so a guest
+booking from another country sees the same minimum check-in date as the front desk. The date
+helpers in `src/utils/dates.js` use UTC day arithmetic and never read the device time zone.
+See `docs/DESIGN.md` for the colour tokens, type scale and component inventory.
 
 Routes:
 
@@ -404,10 +414,11 @@ Routes:
 - `/rooms/:slug` room detail with a local (non-persistent) booking preview
 - `/booking/confirmation` preview of the confirmation screen
 - `/status` live `/health` checks for the three services
+- `/styleguide` lazy, noindex design-system reference (tokens, components, motifs)
 - `/staff/login` staff sign-in
 - `/staff`, `/staff/bookings`, `/staff/users` protected staff portal (Users is admin-only)
 
-The public site uses inline SVG icons, system font stacks, hand-written CSS with custom
+The public site uses inline SVG icons, local `@font-face` stacks with system fallbacks, hand-written CSS with custom
 properties, and sample room data from `src/services/publicRooms.js`. Room and booking data are
 clearly labelled as samples until the hotel API and bookings service are built. Theme choice
 and the staff session live in `localStorage` and `sessionStorage` respectively; no token is
