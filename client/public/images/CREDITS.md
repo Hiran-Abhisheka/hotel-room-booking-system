@@ -2,34 +2,33 @@
 
 These images are AI-generated illustrations of a fictional hotel and are used for a university prototype only.
 
-Every image below was generated with an AI image tool and is not a real photograph of a real hotel, guest, or location.
+Every image below was generated with an AI image tool. It is not a real photograph of a real
+hotel, guest or location.
 
-## Status of the supplied files (read this first)
+## How the photos were added
 
-The image files supplied with the project are **JPEG** files named `Hero.jpeg`, `About.jpeg`,
-`Rooom2.jpeg`, `Room1.jpeg` … and they are currently stored in the repository folder `images/`
-(not in `client/public/images/`). This task is not allowed to convert, rename or move image
-files, so nothing has been wired into the site yet: `<Photo>` still shows the inline SVG
-`<ArtFallback>` for every slot. The site only loads `.webp` files from `client/public/images/`,
-so each file must be converted to `.webp` and saved under its target name before it appears.
+The photos were supplied as JPEG files in the repository folder `images/`. A one-off conversion
+with Python + Pillow (already installed, no project dependency) resized each one to 1200 px on
+the long edge and wrote a `.webp` copy into this folder, plus an `-800.webp` variant for the
+`srcset` in `<Photo>`. The supplied JPEGs were not edited, moved or deleted; they are kept in
+`images/` as the source files.
 
-| Supplied file (`images/`) | Target file (`client/public/images/`) | Pixel size | Size |
+| Site file | Pixels | Size | Source JPEG |
 | --- | --- | --- | --- |
-| `Hero.jpeg` | `hero.webp` | 1344 × 756 | 763.1 KB |
-| `About.jpeg` | `about.webp` | 1152 × 864 | 840.5 KB |
-| `Room1.jpeg` | `room-1.webp` | 1152 × 864 | 792.7 KB |
-| `Rooom2.jpeg` (note the spelling) | `room-2.webp` | 1152 × 864 | 646.7 KB |
-| `Room3.jpeg` | `room-3.webp` | 1152 × 864 | 652.0 KB |
-| `Room4.jpeg` | `room-4.webp` | 1152 × 864 | 736.0 KB |
-| `Room5.jpeg` | `room-5.webp` | 1152 × 864 | 721.4 KB |
-| `Room6.jpeg` | `room-6.webp` | 1152 × 864 | 650.6 KB |
-| `exp-tea.jpeg` | `exp-tea.webp` | 1248 × 832 | 1097.9 KB |
-| `exp-food.jpeg` | `exp-food.webp` | 1248 × 832 | 794.0 KB |
-| `exp-coast.jpeg` | `exp-coast.webp` | 1248 × 832 | 747.2 KB |
-| `cta.jpeg` | `cta.webp` | 1344 × 756 | 559.2 KB |
+| `hero.webp` | 1200 × 675 | 111 KB | `images/Hero.jpeg` |
+| `about.webp` | 1152 × 864 | 168 KB | `images/About.jpeg` |
+| `room-1.webp` | 1152 × 864 | 146 KB | `images/Room1.jpeg` |
+| `room-2.webp` | 1152 × 864 | 91 KB | `images/Rooom2.jpeg` |
+| `room-3.webp` | 1152 × 864 | 89 KB | `images/Room3.jpeg` |
+| `room-4.webp` | 1152 × 864 | 114 KB | `images/Room4.jpeg` |
+| `room-5.webp` | 1152 × 864 | 114 KB | `images/Room5.jpeg` |
+| `room-6.webp` | 1152 × 864 | 92 KB | `images/Room6.jpeg` |
+| `exp-tea.webp` | 1200 × 800 | 240 KB | `images/exp-tea.jpeg` |
+| `exp-food.webp` | 1200 × 800 | 126 KB | `images/exp-food.jpeg` |
+| `exp-coast.webp` | 1200 × 800 | 114 KB | `images/exp-coast.jpeg` |
+| `cta.webp` | 1200 × 675 | 34 KB | `images/cta.jpeg` |
 
-Every JPEG above is larger than the 300 KB budget in `README.md`, so compress each one when you
-convert it to `.webp`.
+Every file is under the 300 KB budget, and each also has an `-800.webp` variant (16–120 KB).
 
 ## Credits
 
