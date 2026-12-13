@@ -61,18 +61,21 @@ export const AROUND_HOTEL = [
   {
     photo: 'exp-tea',
     variant: 'tea-hills',
+    photoAlt: 'Terraced tea plantation in the Sri Lankan hills at sunrise',
     title: 'Morning in the tea hills',
     caption: 'Day trips inland to misty hillsides and small family tea gardens (placeholder).',
   },
   {
     photo: 'exp-food',
     variant: 'food',
+    photoAlt: 'Sri Lankan breakfast with egg hoppers, sambol and Ceylon tea',
     title: 'Sri Lankan breakfast',
     caption: 'Fresh fruit, warm hoppers, and coastal coffee served on the verandah (placeholder).',
   },
   {
     photo: 'exp-coast',
     variant: 'sunset-coast',
+    photoAlt: 'Wooden fishing boat on a quiet beach at sunrise',
     title: 'Walks along the coast',
     caption: 'Quiet sandy bays and warm water a short stroll from the garden gate (placeholder).',
   },

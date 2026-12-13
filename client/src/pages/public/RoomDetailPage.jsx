@@ -104,7 +104,7 @@ export default function RoomDetailPage() {
         <div>
           <Photo
             name={room.photo}
-            alt={room.name}
+            alt={room.photoAlt}
             ratio="16/9"
             variant="room"
             className="room-detail__photo"

@@ -32,7 +32,7 @@ export default function ExperienceSection() {
               <div className="experience-tile__media">
                 <Photo
                   name={tile.photo}
-                  alt={tile.title}
+                  alt={tile.photoAlt}
                   ratio="3/2"
                   variant={tile.variant}
                   className="experience-tile__photo"

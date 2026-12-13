@@ -50,7 +50,7 @@ export default function LandingPage() {
           <div className="hero-card__media hero-animate-photo">
             <Photo
               name="hero"
-              alt="Sri Lankan coastal horizon and palms at golden hour"
+              alt="Teak verandah and infinity pool facing the Indian Ocean at golden hour"
               ratio="16/9"
               priority
               variant="sunset-coast"

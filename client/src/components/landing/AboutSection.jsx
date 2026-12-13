@@ -15,7 +15,7 @@ export default function AboutSection() {
         <div className="about-media" data-reveal="mask-wipe">
           <Photo
             name="about"
-            alt="Shaded verandah and coastal garden courtyard"
+            alt="Hotel lounge with arched windows, teak beams and rattan seating"
             ratio="4/3"
             variant="tea-hills"
             className="about-photo"

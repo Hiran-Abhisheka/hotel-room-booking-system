@@ -21,6 +21,14 @@ The site uses `<Photo>` with `<picture>` for local `.webp` files in this folder 
 
 Optional responsive variants (`{name}-800.webp`) are also supported automatically in `<Photo>` if provided.
 
+## Photos that are waiting to be converted
+
+The AI-generated photos supplied for this prototype are **JPEG** files kept in the repository
+folder `images/` (see `CREDITS.md`). `<Photo>` only loads `.webp`, so each one must be converted
+and saved in this folder under its target name before the site shows it. Until then the inline
+SVG `<ArtFallback>` is shown instead, and nothing breaks. Aim for 1200 px on the long edge and
+under 300 KB per file.
+
 ## Licence reminder
 
-Only add photos you took yourself or downloaded with a verified permissive licence (for example Unsplash Licence or CC0 / CC BY with attribution), and record every photo in [`CREDITS.md`](./CREDITS.md).
+Only add photos you took yourself or downloaded with a verified permissive licence (for example Unsplash Licence or CC0 / CC BY with attribution), and record every photo in [`CREDITS.md`](./CREDITS.md). For AI-generated images, record the tool, the date and the prompt file instead.

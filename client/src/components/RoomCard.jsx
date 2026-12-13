@@ -14,7 +14,7 @@ export default function RoomCard({ room, query = '', nights = 0, actionSlot }) {
       <div className="room-card__media">
         <Photo
           name={room.photo}
-          alt={room.name}
+          alt={room.photoAlt}
           ratio="4/3"
           variant="room"
           className="room-card__photo"

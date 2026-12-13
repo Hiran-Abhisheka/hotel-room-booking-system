@@ -68,7 +68,7 @@ export default function BookingConfirmationPage() {
         <div className="confirmation__room">
           <Photo
             name={room.photo}
-            alt={room.name}
+            alt={room.photoAlt}
             ratio="4/3"
             variant="room"
             className="confirmation__photo"

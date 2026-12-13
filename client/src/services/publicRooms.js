@@ -7,6 +7,8 @@ const SAMPLE_ROOM_TYPES = [
     name: 'Lagoon Garden Room',
     tagline: 'Ground-floor calm beside the coastal garden',
     photo: 'room-1',
+    photoAlt:
+      'Garden room with a white-linen bed and a patio opening to tropical plants',
     description:
       'A calm ground-floor room opening onto the garden, with a wide window and a quiet corner to read.',
     pricePerNight: 65,
@@ -20,6 +22,7 @@ const SAMPLE_ROOM_TYPES = [
     name: 'Verandah Twin',
     tagline: 'Shaded verandah made for friends travelling together',
     photo: 'room-2',
+    photoAlt: 'Twin room with two single beds and a private teak verandah',
     description:
       'Two single beds and a shaded verandah, a practical choice for friends travelling together.',
     pricePerNight: 75,
@@ -33,6 +36,8 @@ const SAMPLE_ROOM_TYPES = [
     name: 'Cinnamon Deluxe',
     tagline: 'Warm timber shutters and a quiet sitting corner',
     photo: 'room-3',
+    photoAlt:
+      'Deluxe bedroom with a teak headboard and a cinnamon-coloured throw',
     description:
       'Warm timber, soft linen and a small sitting area, with the garden just beyond the shutters.',
     pricePerNight: 90,
@@ -46,6 +51,8 @@ const SAMPLE_ROOM_TYPES = [
     name: 'Monsoon Loft',
     tagline: 'Top-floor light with a wide cushioned window seat',
     photo: 'room-4',
+    photoAlt:
+      'Loft room with timber beams, a mezzanine reading nook and a green forest view',
     description:
       'A top-floor loft with a low lounge, a wide window seat and a view over the rooftops.',
     pricePerNight: 105,
@@ -59,6 +66,7 @@ const SAMPLE_ROOM_TYPES = [
     name: 'Tea Estate Family Room',
     tagline: 'Connected sleeping rooms for families or longer stays',
     photo: 'room-5',
+    photoAlt: 'Family room with a double bed, a daybed and a view of tea hills',
     description:
       'Two connected sleeping areas and a shared living space, made for families or a longer stay.',
     pricePerNight: 125,
@@ -72,6 +80,8 @@ const SAMPLE_ROOM_TYPES = [
     name: 'Sapphire Ocean Suite',
     tagline: 'Corner suite with wide windows facing the bay',
     photo: 'room-6',
+    photoAlt:
+      'Ocean suite with a king bed, a stone bathtub and a balcony facing the sea',
     description:
       'A corner suite with a separate sitting room and wide windows towards the water.',
     pricePerNight: 160,
