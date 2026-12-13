@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PRICE_NOTE } from '../../content/siteContent';
+import useReveal from '../../hooks/useReveal';
 import { listRoomTypes } from '../../services/publicRooms';
 import RoomCard from '../RoomCard';
 import Alert from '../ui/Alert';
@@ -18,6 +19,11 @@ export default function FeaturedRooms() {
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const trackRef = useRef(null);
+
+  // The cards mount only after listRoomTypes() resolves, so re-run the reveal
+  // observer once the status changes. Without the dependency the slides stay at
+  // opacity 0 and the section looks empty.
+  useReveal(status);
 
   const load = useCallback(async () => {
     setStatus('loading');
