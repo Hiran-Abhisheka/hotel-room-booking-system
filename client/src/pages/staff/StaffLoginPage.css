@@ -2,7 +2,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   padding: clamp(var(--space-4), 3vw, var(--space-6));
-  background: var(--color-bg);
+  background: var(--bg);
   display: grid;
   align-items: center;
 }
@@ -23,7 +23,7 @@
   min-height: 36rem;
   display: grid;
   align-items: end;
-  background: var(--color-footer-bg);
+  background: var(--primary);
   box-shadow: var(--shadow-2);
 }
 
@@ -40,10 +40,11 @@
 .staff-login__scrim {
   position: absolute;
   inset: 0;
+  /* Text-tinted scrim; the lower half holds cream text at >= 0.70 alpha. */
   background: linear-gradient(
     180deg,
-    rgba(15, 29, 24, 0.25) 0%,
-    rgba(15, 29, 24, 0.82) 100%
+    rgb(var(--text-rgb) / 0.25) 0%,
+    rgb(var(--text-rgb) / 0.82) 100%
   );
 }
 
@@ -51,7 +52,7 @@
   position: relative;
   z-index: 1;
   padding: clamp(var(--space-6), 4vw, var(--space-10));
-  color: #fbf8f2;
+  color: var(--on-primary);
   display: grid;
   gap: var(--space-4);
 }
@@ -66,12 +67,12 @@
 
 .staff-login__visual-title {
   margin: 0;
-  color: #fbf8f2;
+  color: var(--on-primary);
   font-size: var(--text-3xl);
 }
 
 .staff-login__visual-title em {
-  color: #f0be5e;
+  color: var(--on-primary);
 }
 
 .staff-login__panel {
@@ -79,9 +80,9 @@
   flex-direction: column;
   justify-content: center;
   padding: clamp(var(--space-6), 5vw, var(--space-10));
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-hero);
-  background: var(--color-surface);
+  background: var(--surface);
   box-shadow: var(--shadow-1);
 }
 
@@ -108,7 +109,7 @@
 .staff-login__note {
   margin: 0;
   font-size: var(--text-sm);
-  color: var(--color-ink-muted);
+  color: var(--text-muted);
 }
 
 .staff-login__form {
@@ -125,7 +126,7 @@
   gap: var(--space-3);
   margin: var(--space-6) 0 0;
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--border);
   font-size: var(--text-sm);
 }
 

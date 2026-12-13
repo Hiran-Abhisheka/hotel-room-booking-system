@@ -308,7 +308,7 @@ export default function UsersPage() {
                       {row.email}
                     </td>
                     <td data-label="Role">
-                      <Badge tone={row.role === 'admin' ? 'saffron' : 'neutral'}>
+                      <Badge tone={row.role === 'admin' ? 'primary' : 'neutral'}>
                         {ROLE_LABELS[row.role] || row.role}
                       </Badge>
                     </td>

@@ -7,7 +7,7 @@
 }
 
 .not-found__ornament {
-  color: var(--color-accent);
+  color: var(--accent);
 }
 
 .not-found__code {
@@ -15,7 +15,7 @@
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 11vw, 7rem);
   line-height: 1;
-  color: var(--color-border-strong);
+  color: var(--border-input);
 }
 
 .not-found h1 {

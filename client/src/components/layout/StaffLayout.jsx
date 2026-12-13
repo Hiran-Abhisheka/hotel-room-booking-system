@@ -124,7 +124,7 @@ export default function StaffLayout() {
               <Avatar name={user?.name} size="sm" />
               <div className="staff-topbar__user-meta">
                 <strong>{user?.name}</strong>
-                <Badge tone={user?.role === 'admin' ? 'saffron' : 'neutral'}>
+                <Badge tone={user?.role === 'admin' ? 'primary' : 'neutral'}>
                   {ROLE_LABELS[user?.role] || user?.role}
                 </Badge>
               </div>

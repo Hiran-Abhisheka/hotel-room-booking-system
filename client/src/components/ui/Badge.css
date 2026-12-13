@@ -22,10 +22,20 @@
   color: var(--text);
 }
 
+.badge--primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
 .badge--gold,
 .badge--saffron {
-  background: var(--secondary);
-  color: var(--accent-strong);
+  background: var(--accent);
+  color: var(--text);
+}
+
+.badge--gold .badge__dot,
+.badge--saffron .badge__dot {
+  background: var(--text);
 }
 
 .badge--success {

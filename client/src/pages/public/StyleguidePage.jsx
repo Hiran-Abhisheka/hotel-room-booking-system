@@ -31,16 +31,23 @@ import Stepper from '../../components/ui/Stepper';
 import './StyleguidePage.css';
 
 const SWATCHES = [
-  { name: 'Cream Background', token: '--color-bg', cls: 'bg' },
-  { name: 'Raised Surface', token: '--color-surface', cls: 'surface' },
-  { name: 'Sand', token: '--color-sand', cls: 'sand' },
-  { name: 'Primary Ink', token: '--color-ink', cls: 'ink' },
-  { name: 'Muted Ink', token: '--color-ink-muted', cls: 'muted' },
-  { name: 'Forest Primary', token: '--color-primary', cls: 'primary' },
-  { name: 'Warm Cinnamon', token: '--color-accent', cls: 'accent' },
-  { name: 'Saffron', token: '--color-saffron', cls: 'saffron' },
-  { name: 'Error', token: '--color-danger', cls: 'danger' },
-  { name: 'Success', token: '--color-success', cls: 'success' },
+  { name: 'Ivory page', token: '--bg', cls: 'bg', ratio: 'text 13.2:1' },
+  { name: 'Surface', token: '--surface', cls: 'surface', ratio: 'text 14.3:1' },
+  { name: 'Secondary', token: '--secondary', cls: 'secondary', ratio: 'text 11.3:1' },
+  { name: 'Text', token: '--text', cls: 'text', ratio: '13.2:1 on ivory' },
+  { name: 'Muted text', token: '--text-muted', cls: 'muted', ratio: '5.8:1 on ivory' },
+  { name: 'Forest primary', token: '--primary', cls: 'primary', ratio: '7.0:1 on ivory' },
+  { name: 'Accent (decorative)', token: '--accent', cls: 'accent', ratio: 'decorative only' },
+  {
+    name: 'Accent strong',
+    token: '--accent-strong',
+    cls: 'accent-strong',
+    ratio: '6.2:1 on ivory',
+  },
+  { name: 'Hairline border', token: '--border', cls: 'border', ratio: 'decorative' },
+  { name: 'Field border', token: '--border-input', cls: 'border-input', ratio: '3:1+ UI' },
+  { name: 'Error', token: '--error', cls: 'error', ratio: '7.0:1 on ivory' },
+  { name: 'Success', token: '--success', cls: 'success', ratio: '7.0:1 on ivory' },
 ];
 
 export default function StyleguidePage() {
@@ -51,6 +58,17 @@ export default function StyleguidePage() {
   const [chip, setChip] = useState('ocean');
   const [modalOpen, setModalOpen] = useState(false);
   const [sampleField, setSampleField] = useState('');
+  // Read the real hex values from CSS so no colour literal lives in JSX.
+  const [hexes, setHexes] = useState({});
+
+  useEffect(() => {
+    const styles = getComputedStyle(document.documentElement);
+    const next = {};
+    SWATCHES.forEach((swatch) => {
+      next[swatch.token] = styles.getPropertyValue(swatch.token).trim().toUpperCase();
+    });
+    setHexes(next);
+  }, []);
 
   // Keep search engines out of the internal design reference route.
   useEffect(() => {
@@ -92,6 +110,8 @@ export default function StyleguidePage() {
               <div className="swatch__meta">
                 <strong>{swatch.name}</strong>
                 <code>{swatch.token}</code>
+                <span className="swatch__hex">{hexes[swatch.token] || '—'}</span>
+                <span className="swatch__badge">{swatch.ratio}</span>
               </div>
             </div>
           ))}
