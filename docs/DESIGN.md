@@ -10,49 +10,101 @@ This document defines the visual language, colour tokens, typography, motion rul
 - **Audience**: International travellers browsing mostly on mobile phones and mobile data, alongside hotel receptionists and administrators in the staff portal.
 - **Tone**: Calm, warm, photo-led, and honest. Copy is plain international English, free of marketing jargon or invented claims.
 - **Currency & Time**: All prices are displayed in **US dollars (`USD`)** via `Intl.NumberFormat('en-US', ...)` with explicit currency notes (`"All prices are in US dollars (USD)."`). All booking dates use the hotel's local time zone (`Asia/Colombo`, UTC+5:30) and format with `en-GB` (`"Sat, 12 Dec 2026"`) so month/day order is unambiguous.
-- **Subtle Sri Lankan identity**: Warm cream paper, forest green, cinnamon, and saffron tones; the greeting `"Ayubowan · ආයුබෝවන්"` in the hero; `"ස්තූතියි · நன்றி"` in the footer; an inline SVG **Moonstone** ornament (inspired by Sri Lankan *sandakada pahana* concentric half-circles); and low-opacity tea-hill contour lines.
+- **Subtle Sri Lankan identity**: Warm ivory paper, forest green, and a tan accent; the greeting `"Ayubowan · ආයුබෝවන්"` in the hero; `"ස්තූතියි · நன்றி"` in the footer; an inline SVG **Moonstone** ornament (inspired by Sri Lankan *sandakada pahana* concentric half-circles); and low-opacity tea-hill contour lines.
 
 ---
 
 ## 2. Colour Palette & WCAG AA Contrast
 
-Light theme only (warm ivory page, forest green primary). There is no dark theme, no theme toggle and no stored theme preference. Pure white (`#FFFFFF`), pure black (`#000000`), and purple/violet/indigo hues are avoided.
+Light theme only. There is no dark theme, no theme toggle and no stored theme preference. Every colour literal lives in `src/styles/tokens.css`; the only other palette colours are the `theme-color` meta tag in `index.html` and `public/favicon.svg`.
 
-### 2.1 Token Table
+Pure white (`#FFFFFF`) appears exactly once, as `--surface`. Pure black is never used: shadows and scrims are tinted with `rgb(var(--text-rgb) / a)` or `rgb(var(--bg-rgb) / a)`. No purple, violet, indigo or blue hue appears anywhere.
 
-| Role | CSS Token | Light Hex | Usage |
-|---|---|---|---|
-| Page background | `--color-bg` | `#F4EFE6` | Base canvas |
-| Raised surface | `--color-surface` | `#FBF8F2` | Cards, modals, booking bar |
-| Sand / alt surface | `--color-sand` (`--color-bg-alt`) | `#EADFCB` | Chips, eyebrow pills, alternate bands |
-| Primary text | `--color-ink` | `#1C2A24` | Headings and body copy |
-| Muted text | `--color-ink-muted` | `#4F5C54` *(tuned from `#5B6860` for >=4.5:1 on sand)* | Secondary descriptions, captions |
-| Primary action / footer | `--color-primary` | `#1E3A2F` | Primary pills, light-mode footer |
-| Primary hover | `--color-primary-hover` | `#2A4D3E` | Button hover state |
-| Text on primary | `--color-on-primary` | `#FBF8F2` | Text inside primary buttons |
-| Accent | `--color-accent` | `#8B5E3C` | Two-tone headline words, links |
-| Accent strong | `--color-accent-strong` | `#7A5031` | Links and small accent text on sand |
-| Saffron / highlight | `--color-saffron` | `#E2A33B` | Star ratings, eyebrow dot |
-| Border | `--color-border` | `#DED3BF` | 1px card & divider hairlines |
-| Error | `--color-danger` | `#8C2434` | Validation errors, destructive states |
-| Success | `--color-success` | `#256941` *(tuned from `#2F7D4F` for >=4.5:1 on cream)* | Available badges, success toasts |
+### 2.1 Core palette (from the designer)
 
-### 2.2 Verified Contrast Ratios
+| Token | Hex | Role |
+|---|---|---|
+| `--bg` | `#F8F6F1` | Warm ivory page background |
+| `--surface` | `#FFFFFF` | Cards, form fields, modals, hero frame, header tabs |
+| `--secondary` | `#EAE4D9` | Chips, alternate sections, skeletons, disabled fills |
+| `--primary` | `#355C4B` | Buttons, links, footer, staff sidebar |
+| `--accent` | `#C49A6C` | Warm tan, **decorative only** |
+| `--text` | `#292B28` | Main text |
+
+### 2.2 Derived tokens (starting values verified, none needed adjusting)
+
+| Token | Value | Why it exists |
+|---|---|---|
+| `--text-muted` | `#5E625B` | Secondary text that still clears 4.5:1 on ivory and secondary |
+| `--accent-strong` | `#7A5430` | The same warm family, dark enough to be used **as text** |
+| `--primary-hover` | `#2A4A3C` | Hover and pressed primary |
+| `--on-primary` | `var(--surface)` | Text and icons on primary |
+| `--on-primary-muted` | `#D5DDD7` | Secondary text/links on primary |
+| `--border` | `#DDD5C6` | Decorative hairlines and dividers |
+| `--border-input` | `#8A8D84` | Field and control borders, which need 3:1 |
+| `--error` / `--error-bg` | `#9B2C2C` / `#F6E3E1` | Error text / error alert background |
+| `--success` / `--success-bg` | `var(--primary)` / `#E3ECE7` | Success text / success background |
+| `--hero-accent` | `var(--accent-strong)` | Second hero headline line; one place to switch it to primary |
+| `--frame` | `var(--surface)` | Hero frame and header tabs (must be the same colour) |
+| `--bg-rgb` / `--text-rgb` / `--primary-rgb` | `248 246 241` / `41 43 40` / `53 92 75` | Tinted alpha: `rgb(var(--text-rgb) / 0.12)` |
+
+The values above are the starting suggestions. The contrast test passes with all of them unchanged, so there were **no adjustments**.
+
+### 2.3 The accent rule
+
+`--accent` reaches only about 2.4:1 on ivory/white and 2.9:1 on primary. It is therefore **never a text colour and never the only carrier of meaning**. It is allowed for: hairlines, the eyebrow dot, star icons next to a numeric rating, quote marks, ornaments, decorative strokes, `::selection` background, and badge fills that hold `--text` text (5.57:1). On primary it may only be a decorative mark. Meaningful text and icons use `--on-primary`, `--text`, `--primary` or `--accent-strong`.
+
+### 2.4 Verified contrast ratios
+
+Every pair below is asserted by `client/tests/unit/tokens.contrast.test.js`, which reads `tokens.css` directly.
 
 | Pair | Foreground | Background | Ratio | Requirement |
 |---|---|---|---|---|
-| Light body text on page bg | `#1C2A24` | `#F4EFE6` | **13.04 : 1** | >= 4.5:1 (AAA) |
-| Light body text on raised surface | `#1C2A24` | `#FBF8F2` | **14.09 : 1** | >= 4.5:1 (AAA) |
-| Light body text on sand | `#1C2A24` | `#EADFCB` | **11.32 : 1** | >= 4.5:1 (AAA) |
-| Light muted text on sand | `#4F5C54` | `#EADFCB` | **5.32 : 1** | >= 4.5:1 (AA) |
-| Light accent on cream bg | `#8B5E3C` | `#F4EFE6` | **4.87 : 1** | >= 4.5:1 (AA) |
-| Light accent strong on sand | `#7A5031` | `#EADFCB` | **5.27 : 1** | >= 4.5:1 (AA) |
-| Light primary button label | `#FBF8F2` | `#1E3A2F` | **11.64 : 1** | >= 4.5:1 (AAA) |
-| Light danger on cream bg | `#8C2434` | `#F4EFE6` | **7.59 : 1** | >= 4.5:1 (AAA) |
-| Light success on cream bg | `#256941` | `#F4EFE6` | **5.77 : 1** | >= 4.5:1 (AA) |
-| Hero cream text on warm scrim (`rgba(15,29,24,0.68)` worst-case over light photo) | `#FBF8F2` | `#59605E` | **6.08 : 1** | >= 4.5:1 (AA) |
-| Footer cream text on forest green | `#F1EAD9` | `#1E3A2F` | **10.29 : 1** | >= 4.5:1 (AAA) |
-| Footer muted text on forest green | `#CBD6CE` | `#1E3A2F` | **8.26 : 1** | >= 4.5:1 (AAA) |
+| Body text on page | `--text` | `--bg` | **13.22 : 1** | >= 4.5 |
+| Body text on surface | `--text` | `--surface` | **14.28 : 1** | >= 4.5 |
+| Body text on secondary | `--text` | `--secondary` | **11.29 : 1** | >= 4.5 |
+| Muted text on page | `--text-muted` | `--bg` | **5.76 : 1** | >= 4.5 |
+| Muted text on surface | `--text-muted` | `--surface` | **6.22 : 1** | >= 4.5 |
+| Muted text on secondary | `--text-muted` | `--secondary` | **4.92 : 1** | >= 4.5 |
+| Primary link on page | `--primary` | `--bg` | **6.98 : 1** | >= 4.5 |
+| Primary link on surface | `--primary` | `--surface` | **7.54 : 1** | >= 4.5 |
+| Label on primary | `--on-primary` | `--primary` | **7.54 : 1** | >= 4.5 |
+| Label on primary hover | `--on-primary` | `--primary-hover` | **9.80 : 1** | >= 4.5 |
+| Muted label on primary | `--on-primary-muted` | `--primary` | **5.44 : 1** | >= 4.5 |
+| Muted label on primary hover | `--on-primary-muted` | `--primary-hover` | **7.07 : 1** | >= 4.5 |
+| Ivory on primary | `--bg` | `--primary` | **6.98 : 1** | >= 4.5 |
+| Accent-strong text on page | `--accent-strong` | `--bg` | **6.20 : 1** | >= 4.5 |
+| Accent-strong text on surface | `--accent-strong` | `--surface` | **6.69 : 1** | >= 4.5 |
+| Accent-strong text on secondary | `--accent-strong` | `--secondary` | **5.29 : 1** | >= 4.5 |
+| Ivory on accent-strong | `--on-primary` | `--accent-strong` | **6.69 : 1** | >= 4.5 |
+| Ink on accent fill ("You" tag) | `--text` | `--accent` | **5.57 : 1** | >= 4.5 |
+| Error on page | `--error` | `--bg` | **6.97 : 1** | >= 4.5 |
+| Error on prominent alert | `--error` | `--error-bg` | **6.09 : 1** | >= 4.5 |
+| Success on page | `--success` | `--bg` | **6.98 : 1** | >= 4.5 |
+| Success on success alert | `--success` | `--success-bg` | **6.26 : 1** | >= 4.5 |
+| Field border on surface | `--border-input` | `--surface` | **3.37 : 1** | >= 3.0 (UI) |
+| Field border on page | `--border-input` | `--bg` | **3.12 : 1** | >= 3.0 (UI) |
+| Focus ring on page | `--primary` | `--bg` | **6.98 : 1** | >= 3.0 (UI) |
+| Focus ring on surface | `--primary` | `--surface` | **7.54 : 1** | >= 3.0 (UI) |
+| Focus ring on primary | `--bg` | `--primary` | **6.98 : 1** | >= 3.0 (UI) |
+
+### 2.5 Worst-case scrim calculations
+
+Real photos cannot be checked in this session (NOT RUN). To be safe we assume the darkest possible pixel behind ivory scrims (pure black) and the lightest possible pixel behind dark scrims (pure white).
+
+**Hero, desktop** — ivory scrim at `rgb(var(--bg-rgb) / 0.80)` at its weakest point behind the text. Black photo pixel + 0.80 ivory = `#C6C5C1`.
+
+| Text | Ratio | Requirement |
+|---|---|---|
+| H1 and sentence `--text` | **8.27 : 1** | 4.5 |
+| Eyebrow `--text` | **8.27 : 1** | 4.5 |
+| H1 second line `--hero-accent` (large text) | **3.87 : 1** | 3.0 |
+
+**Hero, mobile (bottom-up scrim)** — 0.86 through the middle, 0.92 at the bottom. Black pixel + 0.86 = `#D5D4CF`: `--text` **9.62 : 1**, `--hero-accent` **4.51 : 1**. At 0.92 = `#E4E2DE`: `--text` **11.04 : 1**, `--hero-accent` **5.17 : 1**.
+
+**CTA band** — 42 % photo over primary, then `rgb(var(--text-rgb) / 0.72)`. Worst case (pure white photo) gives a scrim of `#444C47`: `--on-primary` **8.86 : 1**, `--on-primary-muted` **6.39 : 1**.
+
+**Staff login panel** — `rgb(var(--text-rgb) / 0.82)` at the bottom over a pure white photo pixel gives `#50514F`: `--on-primary` **7.98 : 1**, `--on-primary-muted` **5.76 : 1**.
 
 ---
 
@@ -62,7 +114,7 @@ Light theme only (warm ivory page, forest green primary). There is no dark theme
 - **Body stack**: `"DM Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif`
 - **Sinhala & Tamil**: `:lang(si)` uses `"Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", sans-serif`; `:lang(ta)` uses `"Noto Sans Tamil", "Latha", "Nirmala UI", sans-serif`. Both enforce `line-height: 1.8`.
 - **Local fonts only**: `@font-face` rules load from `/fonts/` (`font-display: swap`) with zero external font requests. `index.html` preloads only the display regular (`PlayfairDisplay-Regular.woff2`) and body regular (`DMSans-Regular.woff2`). Missing font files fall through cleanly to system serif/sans stacks.
-- **Two-tone headlines**: Section and hero headlines render most words in `--color-ink` and one key word (`<em>`) in italic `--color-accent`.
+- **Two-tone headlines**: Section headlines render most words in `--text` and one key word (`<em>`) in italic `--accent-strong`. The hero follows the brief: line one is `--text`, line two is `--hero-accent`, and the sentence below stays `--text`.
 - **Fluid scale**:
   - `--text-hero`: `clamp(2.45rem, 5.8vw + 0.6rem, 5.25rem)`, `line-height: 1.05`
   - `--text-3xl`: `clamp(1.85rem, 2.8vw + 1rem, 2.75rem)`, `line-height: 1.12`
@@ -83,14 +135,14 @@ Light theme only (warm ivory page, forest green primary). There is no dark theme
   - Fields & panels: `16px` (`--radius-lg`) / `12px` (`--radius-md`)
   - Buttons, chips, eyebrow pills: `999px` (`--radius-pill`)
   - Feature photo ("About" section): organic asymmetric `120px 40px 120px 40px` (`--radius-organic`)
-- **Layout width**: `--content-max: 1240px` with fluid gutters; public pages sit on warm cream with outer framing on wide screens.
+- **Layout width**: `--content-max: 1240px` with fluid gutters; public pages sit on warm ivory with outer framing on wide screens.
 - **Primary CTA pair**: Forest-green pill button paired with an adjacent `44px` circle button holding `IconArrowUpRight`. Hover fills the pill with a left-to-right sweep and rotates the arrow `45deg`.
-- **Eyebrow pill**: Sand pill (`--color-sand`) with a `7px` saffron dot (`--color-saffron`) and short label above each section title.
+- **Eyebrow pill**: `--secondary` pill with `--text` label and a `7px` `--accent` dot above each section title.
 - **Sri Lankan ornaments**:
   - `Moonstone`: concentric half-circle bands generated via a loop in SVG, used in the footer, loading spinner, empty states, and 404 page.
   - `ContourLines`: subtle tea-hill contour paths at `0.07` opacity.
   - `BotanicalLeaf`: low-opacity corner foliage in the footer.
-  - `FooterWave`: curved top SVG edge transitioning from cream into forest green.
+  - `FooterWave`: curved top SVG edge transitioning from ivory into forest green.
 
 ---
 
@@ -112,7 +164,7 @@ All animations restrict themselves to `transform`, `opacity`, `clip-path`, and `
 - **Do**: Keep `Photo` aspect ratios reserved (`16/9`, `4/3`, `3/2`) so layout shift is zero; swap failed/missing local `.webp` images silently to `ArtFallback` SVGs.
 - **Do**: Use 44px minimum touch targets on mobile, `dvh` with `vh` fallbacks, and safe-area insets.
 - **Do**: Label placeholder copy, sample guest notes (`"Sample"` badge), and sample room rates honestly.
-- **Don't**: Use pure `#FFFFFF`/`#000000`, purple/violet/indigo hues, neon or coloured photo gradients, glassmorphism stacks, emoji as UI icons, `!important`, inline styles (except CSS custom properties), or external network requests for assets.
+- **Don't**: Use pure black, purple/violet/indigo hues, neon or coloured photo gradients, glassmorphism stacks, emoji as UI icons, `!important`, inline styles (except CSS custom properties), or external network requests for assets. Pure white is allowed **only** as `--surface`, and `--accent` must never carry text or the only meaning.
 
 ---
 
