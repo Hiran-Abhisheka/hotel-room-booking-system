@@ -76,7 +76,7 @@ const FILTERS = [
 ];
 
 const TONES = {
-  arriving: 'saffron',
+  arriving: 'accent',
   'in-house': 'success',
   departing: 'warning',
   confirmed: 'neutral',

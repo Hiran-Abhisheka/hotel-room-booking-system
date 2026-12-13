@@ -27,14 +27,12 @@
   color: var(--on-primary);
 }
 
-.badge--gold,
-.badge--saffron {
+.badge--accent {
   background: var(--accent);
   color: var(--text);
 }
 
-.badge--gold .badge__dot,
-.badge--saffron .badge__dot {
+.badge--accent .badge__dot {
   background: var(--text);
 }
 

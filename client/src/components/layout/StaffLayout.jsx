@@ -1,5 +1,5 @@
-// Staff portal workspace shell: deep forest sidebar (drawer below 1024px),
-// cream content area, topbar with page title, user menu and logout.
+// Staff portal workspace shell: forest sidebar (drawer below 1024px),
+// ivory content area, topbar with page title, user menu and logout.
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { HOTEL_NAME } from '../../config.js';

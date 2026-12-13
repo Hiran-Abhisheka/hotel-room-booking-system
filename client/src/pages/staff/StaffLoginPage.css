@@ -40,7 +40,7 @@
 .staff-login__scrim {
   position: absolute;
   inset: 0;
-  /* Text-tinted scrim; the lower half holds cream text at >= 0.70 alpha. */
+  /* Text-tinted scrim; the lower half keeps on-primary text at >= 0.70 alpha. */
   background: linear-gradient(
     180deg,
     rgb(var(--text-rgb) / 0.25) 0%,

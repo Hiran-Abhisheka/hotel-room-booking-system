@@ -198,7 +198,7 @@
   }
 }
 
-/* Tinted sand band */
+/* Tinted band */
 .section--tinted {
   background: var(--secondary);
 }
@@ -544,7 +544,7 @@
 .cta-card__scrim {
   position: absolute;
   inset: 0;
-  /* Dark text-tinted scrim so cream text keeps at least 4.5:1 on any photo. */
+  /* Text-tinted scrim so on-primary text keeps at least 4.5:1 on any photo. */
   background: rgb(var(--text-rgb) / 0.72);
 }
 

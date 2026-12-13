@@ -121,7 +121,7 @@ export default function LandingPage() {
                   Compare our six room types in USD and check your preferred Sri Lanka dates.
                 </p>
               </div>
-              <ArrowAction as={Link} to="/rooms" variant="sand" size="lg">
+              <ArrowAction as={Link} to="/rooms" variant="tint" size="lg">
                 Browse rooms
               </ArrowAction>
             </div>

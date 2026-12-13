@@ -84,7 +84,7 @@ export default function StyleguidePage() {
       <header className="styleguide__header">
         <Eyebrow>Design system · noindex</Eyebrow>
         <h1 className="styleguide__type-hero">
-          Warm cream, <em>forest green</em>, and coastal light.
+          Warm ivory, <em>forest green</em>, and coastal light.
         </h1>
         <p className="lead">
           Internal token and component reference for {HOTEL_NAME}. The site uses a single light
@@ -189,7 +189,7 @@ export default function StyleguidePage() {
             Family space
           </Chip>
           <Stepper value={guests} onChange={setGuests} />
-          <Badge tone="saffron" dot>
+          <Badge tone="accent" dot>
             From {formatPrice(65)}
           </Badge>
           <Badge tone="sample">Sample</Badge>

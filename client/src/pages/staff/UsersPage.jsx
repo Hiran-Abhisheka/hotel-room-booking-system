@@ -300,7 +300,7 @@ export default function UsersPage() {
                         <Avatar name={row.name} size="sm" />
                         <span className="users-page__name">
                           {row.name}
-                          {isSelf(row) ? <Badge tone="saffron">You</Badge> : null}
+                          {isSelf(row) ? <Badge tone="accent">You</Badge> : null}
                         </span>
                       </div>
                     </td>

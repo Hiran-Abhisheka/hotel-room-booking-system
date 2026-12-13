@@ -55,8 +55,8 @@ export function ArrowAction({
   children,
   ...props
 }) {
-  const isSand = variant === 'sand';
-  const classes = ['arrow-action', isSand ? 'arrow-action--sand' : '', className]
+  const isTint = variant === 'tint';
+  const classes = ['arrow-action', isTint ? 'arrow-action--tint' : '', className]
     .filter(Boolean)
     .join(' ');
   const isButton = Tag === 'button';
