@@ -18,6 +18,17 @@ function renderRooms(entry = '/rooms') {
 }
 
 describe('RoomsPage', () => {
+  // Pin the clock: the URL below uses fixed dates, and the page clamps past
+  // check-ins to "tomorrow", so the suite must not drift with the real date.
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-13T06:00:00Z'));
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it('renders without dates instead of crashing', async () => {
     renderRooms();
 
