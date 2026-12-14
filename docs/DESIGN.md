@@ -92,13 +92,13 @@ Every pair below is asserted by `client/tests/unit/tokens.contrast.test.js`, whi
 
 Real photos cannot be checked in this session (NOT RUN). To be safe we assume the darkest possible pixel behind ivory scrims (pure black) and the lightest possible pixel behind dark scrims (pure white).
 
-**Hero, desktop** — ivory scrim at `rgb(var(--bg-rgb) / 0.80)` at its weakest point behind the text. Black photo pixel + 0.80 ivory = `#C6C5C1`.
+**Hero, desktop** — ivory scrim at `rgb(var(--bg-rgb) / 0.84)` at its weakest point behind the text (0.85 at the left edge). Black photo pixel + 0.84 ivory = `#D0CFCA`.
 
 | Text | Ratio | Requirement |
 |---|---|---|
-| H1 and sentence `--text` | **8.27 : 1** | 4.5 |
-| Eyebrow `--text` | **8.27 : 1** | 4.5 |
-| H1 second line `--hero-accent` (large text) | **3.87 : 1** | 3.0 |
+| H1 line 1, sentence, eyebrow `--text` | **9.15 : 1** | 4.5 |
+| H1 line 2 `--hero-accent` (large text) | **4.29 : 1** | 3.0 |
+| "How booking works" link `--primary` | **4.84 : 1** | 4.5 |
 
 **Hero, mobile (bottom-up scrim)** — 0.86 through the middle, 0.92 at the bottom. Black pixel + 0.86 = `#D5D4CF`: `--text` **9.62 : 1**, `--hero-accent` **4.51 : 1**. At 0.92 = `#E4E2DE`: `--text` **11.04 : 1**, `--hero-accent` **5.17 : 1**.
 
