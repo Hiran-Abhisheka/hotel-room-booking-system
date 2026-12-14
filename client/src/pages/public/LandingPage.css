@@ -41,12 +41,14 @@
   position: absolute;
   inset: 0;
   /* The ivory scrim ends where the text column ends, then fades out so the
-     photo stays visible on the right. Alpha is >= 0.80 behind every text run. */
+     photo stays visible on the right. Alpha is >= 0.84 behind every text run:
+     on a pure-black pixel that still leaves --primary at 4.84:1 (and the ink
+     copy far above it). */
   --text-end: 46%;
   background: linear-gradient(
     90deg,
-    rgb(var(--bg-rgb) / 0.82) 0,
-    rgb(var(--bg-rgb) / 0.8) var(--text-end),
+    rgb(var(--bg-rgb) / 0.85) 0,
+    rgb(var(--bg-rgb) / 0.84) var(--text-end),
     rgb(var(--bg-rgb) / 0) calc(var(--text-end) + 24%)
   );
 }
@@ -73,9 +75,18 @@
 }
 
 .hero-card__eyebrow {
-  background: var(--secondary);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
   color: var(--text);
-  border: 1px solid var(--border);
+}
+
+.hero-card__eyebrow::before {
+  width: 28px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--accent);
 }
 
 .hero-card__title {
@@ -86,6 +97,11 @@
 }
 
 .hero-card__title em {
+  color: var(--hero-accent);
+}
+
+/* The brief puts the whole second headline line in the accent tone. */
+.hero-card__title .hero-animate-line:nth-child(2) {
   color: var(--hero-accent);
 }
 
