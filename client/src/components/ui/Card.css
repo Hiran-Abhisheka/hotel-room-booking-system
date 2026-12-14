@@ -1,0 +1,35 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+.card__header {
+  padding: var(--space-6) var(--space-6) 0;
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.card__body {
+  padding: var(--space-6);
+}
+
+.card__header + .card__body {
+  padding-top: var(--space-4);
+}
+
+.card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--border);
+  background: var(--secondary);
+}

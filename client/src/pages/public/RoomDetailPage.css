@@ -1,0 +1,221 @@
+.room-detail {
+  padding-block: var(--space-8) var(--space-20);
+}
+
+.room-detail__breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.room-detail__breadcrumb a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.room-detail__breadcrumb a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.room-detail__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.85fr);
+  align-items: start;
+  gap: clamp(var(--space-6), 4vw, var(--space-10));
+}
+
+.room-detail__photo {
+  border-radius: var(--radius-hero);
+  box-shadow: var(--shadow-2);
+}
+
+.room-detail__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.room-detail__header h1 {
+  margin: 0;
+  font-size: var(--text-3xl);
+}
+
+.room-detail__price {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--accent-strong);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-detail__price small {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.room-detail__lead {
+  max-width: 62ch;
+}
+
+.room-detail__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.room-detail__facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.room-detail__facts svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent-strong);
+}
+
+.room-detail__section {
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border);
+}
+
+.room-detail__section h2 {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xl);
+}
+
+.room-detail__amenities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.room-detail__amenities li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.room-detail__amenities svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent-strong);
+}
+
+.room-detail__note {
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.room-detail__booking {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-4));
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+}
+
+.room-detail__booking h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+}
+
+.room-detail__booking > p {
+  margin-top: 0;
+  font-size: var(--text-sm);
+}
+
+.room-detail__form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.room-detail__summary {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.room-detail__summary div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.room-detail__summary dt {
+  color: var(--text-muted);
+}
+
+.room-detail__summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.room-detail__summary div:last-child {
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--border);
+  font-size: var(--text-base);
+}
+
+.room-detail__summary div:last-child dd {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--accent-strong);
+}
+
+.room-detail__dates {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-detail__change {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .room-detail__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .room-detail__booking {
+    position: static;
+  }
+}

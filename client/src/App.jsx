@@ -1,108 +1,80 @@
-import { useEffect, useState } from 'react';
-import './App.css';
+// Application routes and providers. Public pages load eagerly; the internal
+// styleguide and staff portal routes are code-split via React.lazy.
+import { Suspense, lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
+import { ROLES } from './constants/roles';
+import PublicLayout from './components/layout/PublicLayout';
+import StaffLayout from './components/layout/StaffLayout';
+import ScrollToTop from './components/layout/ScrollToTop';
+import ProtectedRoute from './routes/ProtectedRoute';
+import Spinner from './components/ui/Spinner';
+import ToastViewport from './components/ui/ToastViewport';
+import LandingPage from './pages/public/LandingPage';
+import RoomsPage from './pages/public/RoomsPage';
+import RoomDetailPage from './pages/public/RoomDetailPage';
+import BookingConfirmationPage from './pages/public/BookingConfirmationPage';
+import StatusPage from './pages/public/StatusPage';
+import NotFoundPage from './pages/public/NotFoundPage';
 
-// Read service URLs from Vite env vars so Docker and local runs can differ.
-const SERVICES = [
-  {
-    name: 'Auth service',
-    key: 'auth',
-    url: import.meta.env.VITE_AUTH_URL || 'http://localhost:4001',
-  },
-  {
-    name: 'Hotel API service',
-    key: 'api',
-    url: import.meta.env.VITE_API_URL || 'http://localhost:4002',
-  },
-  {
-    name: 'Realtime service',
-    key: 'realtime',
-    url: import.meta.env.VITE_REALTIME_URL || 'http://localhost:4003',
-  },
-];
+const StyleguidePage = lazy(() => import('./pages/public/StyleguidePage'));
+const StaffLoginPage = lazy(() => import('./pages/staff/StaffLoginPage'));
+const StaffDashboardPage = lazy(() => import('./pages/staff/StaffDashboardPage'));
+const StaffBookingsPage = lazy(() => import('./pages/staff/StaffBookingsPage'));
+const UsersPage = lazy(() => import('./pages/staff/UsersPage'));
 
-const initialStatuses = SERVICES.reduce((acc, service) => {
-  acc[service.key] = { state: 'checking', message: 'Checking...' };
-  return acc;
-}, {});
-
-function App() {
-  const [statuses, setStatuses] = useState(initialStatuses);
-
-  useEffect(() => {
-    async function checkServices() {
-      // Check all services in parallel so the page loads quickly.
-      const checks = SERVICES.map(async (service) => {
-        try {
-          const response = await fetch(`${service.url}/health`);
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-
-          const data = await response.json();
-
-          return {
-            key: service.key,
-            state: 'up',
-            message: data.db ? `OK (${data.db})` : 'OK',
-          };
-        } catch (error) {
-          return {
-            key: service.key,
-            state: 'down',
-            message: error.message || 'Cannot reach service',
-          };
-        }
-      });
-
-      const results = await Promise.all(checks);
-
-      setStatuses((current) => {
-        const next = { ...current };
-        results.forEach((result) => {
-          next[result.key] = { state: result.state, message: result.message };
-        });
-        return next;
-      });
-    }
-
-    checkServices();
-  }, []);
-
+function RouteLoader() {
   return (
-    <main className="page">
-      <div className="card">
-        <p className="eyebrow">Day 1 scaffold</p>
-        <h1>Hotel Room Booking System</h1>
-        <p className="intro">
-          This page checks the health endpoint of each backend service. Green means the service is
-          reachable.
-        </p>
-
-        <ul className="status-list">
-          {SERVICES.map((service) => {
-            const status = statuses[service.key];
-            return (
-              <li key={service.key} className="status-item">
-                <div>
-                  <p className="service-name">{service.name}</p>
-                  <p className="service-url">{service.url}/health</p>
-                </div>
-                <div className={`badge badge-${status.state}`}>
-                  <span className="dot" aria-hidden="true" />
-                  <span>{status.message}</span>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-
-        <p className="hint">
-          Tip: start the full stack with <code>docker compose up --build</code>.
-        </p>
-      </div>
-    </main>
+    <div className="route-loader">
+      <Spinner size="lg" label="Loading page" />
+    </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ToastProvider>
+      <AuthProvider>
+        <ScrollToTop />
+        <Suspense fallback={<RouteLoader />}>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route index element={<LandingPage />} />
+              <Route path="/rooms" element={<RoomsPage />} />
+              <Route path="/rooms/:slug" element={<RoomDetailPage />} />
+              <Route path="/booking/confirmation" element={<BookingConfirmationPage />} />
+              <Route path="/status" element={<StatusPage />} />
+              <Route path="/styleguide" element={<StyleguidePage />} />
+            </Route>
+
+            <Route path="/staff/login" element={<StaffLoginPage />} />
+
+            <Route
+              path="/staff"
+              element={
+                <ProtectedRoute>
+                  <StaffLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<StaffDashboardPage />} />
+              <Route path="bookings" element={<StaffBookingsPage />} />
+              <Route
+                path="users"
+                element={
+                  <ProtectedRoute roles={[ROLES.ADMIN]}>
+                    <UsersPage />
+                  </ProtectedRoute>
+                }
+              />
+            </Route>
+
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+        <ToastViewport />
+      </AuthProvider>
+    </ToastProvider>
+  );
+}

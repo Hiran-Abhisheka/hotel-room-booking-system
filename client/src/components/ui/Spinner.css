@@ -1,0 +1,36 @@
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.moonstone-spinner__ring {
+  width: 1.35rem;
+  height: 0.85rem;
+  animation: pulse-soft 1.4s ease-in-out infinite;
+}
+
+.spinner--lg .moonstone-spinner__ring {
+  width: 4.5rem;
+  height: 2.6rem;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.route-loader {
+  display: grid;
+  place-items: center;
+  min-height: 45vh;
+  padding: var(--space-12);
+}

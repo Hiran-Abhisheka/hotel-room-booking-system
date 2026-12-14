@@ -1,0 +1,73 @@
+.alert {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: var(--text-sm);
+}
+
+.alert--info {
+  border-left-color: var(--accent-strong);
+  background: var(--secondary);
+  color: var(--text);
+}
+
+.alert--success {
+  border-left-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.alert--warning {
+  border-left-color: var(--accent-strong);
+  background: var(--secondary);
+  color: var(--accent-strong);
+}
+
+.alert--error {
+  border-left-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.alert__icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 2px;
+}
+
+.alert__title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.alert__text {
+  margin-top: var(--space-1);
+}
+
+.alert__text p {
+  margin: 0;
+}
+
+.alert__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+
+.alert__close svg {
+  width: 1rem;
+  height: 1rem;
+}

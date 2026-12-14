@@ -1,0 +1,120 @@
+/* Design tokens: one light theme only (warm ivory page, forest primary).
+   This file is the single home for every colour in the client except the
+   theme-color meta tag in index.html and the favicon. */
+:root {
+  color-scheme: light;
+
+  --font-display: 'Playfair Display', 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia,
+    serif;
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-si: 'Noto Sans Sinhala', 'Iskoola Pota', 'Nirmala UI', sans-serif;
+  --font-ta: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', sans-serif;
+
+  /* ---- Palette: the only colour literals in the client ------------------- */
+  /* Base surfaces and text */
+  --bg: #f8f6f1; /* warm ivory page */
+  --surface: #ffffff; /* cards, fields, modals, hero frame, header tabs */
+  --secondary: #eae4d9; /* chips, alternate bands, skeletons */
+  --text: #292b28;
+  --text-muted: #5e625b;
+
+  /* Actions */
+  --primary: #355c4b; /* buttons, links, footer, staff sidebar */
+  --primary-hover: #2a4a3c;
+  --on-primary: var(--surface);
+  --on-primary-muted: #d5ddd7;
+
+  /* Accent is decorative only: never text, never the sole carrier of meaning */
+  --accent: #c49a6c;
+  --accent-strong: #7a5430; /* the warm tone allowed for actual text */
+  --hero-accent: var(--accent-strong);
+
+  /* Lines, feedback and state */
+  --border: #ddd5c6;
+  --border-input: #8a8d84;
+  --error: #9b2c2c;
+  --error-bg: #f6e3e1;
+  --success: var(--primary);
+  --success-bg: #e3ece7;
+
+  /* The hero frame and the header tabs must be exactly the same colour. */
+  --frame: var(--surface);
+
+  /* RGB triplets so shadows, scrims and fills can use tinted alpha:
+     rgb(var(--text-rgb) / 0.12). Never pure black. */
+  --bg-rgb: 248 246 241;
+  --text-rgb: 41 43 40;
+  --primary-rgb: 53 92 75;
+
+
+  /* Spacing scale (4px rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Shapes & radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-hero: 32px;
+  --radius-organic: 120px 40px 120px 40px;
+  --radius-pill: 999px;
+
+  /* Layered tinted shadows (tinted with the text colour, never black) */
+  --shadow-1: 0 1px 2px rgb(var(--text-rgb) / 0.06), 0 8px 22px rgb(var(--text-rgb) / 0.07);
+  --shadow-2: 0 12px 32px rgb(var(--text-rgb) / 0.1), 0 2px 8px rgb(var(--text-rgb) / 0.06);
+  --shadow-3: 0 24px 60px rgb(var(--text-rgb) / 0.18);
+
+  /* Z-index layers */
+  --z-base: 0;
+  --z-sticky: 35;
+  --z-header: 50;
+  --z-overlay: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+
+  /* Motion */
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-route: 300ms;
+  --duration-reveal: 650ms;
+  --duration-slow: 850ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Fluid typography */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: clamp(1.0625rem, 0.25vw + 1rem, 1.125rem);
+  --text-lg: clamp(1.125rem, 0.45vw + 1rem, 1.25rem);
+  --text-xl: clamp(1.25rem, 0.8vw + 1rem, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.6vw + 1rem, 2.05rem);
+  --text-3xl: clamp(1.9rem, 2.8vw + 1rem, 2.85rem);
+  --text-display: clamp(2.45rem, 5.8vw + 0.65rem, 5.25rem);
+
+  /* Layout */
+  --content-max: 1240px;
+  --gutter: clamp(16px, 3vw, 28px);
+  --header-height: 4.5rem;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-route: 1ms;
+    --duration-reveal: 1ms;
+    --duration-slow: 1ms;
+  }
+}

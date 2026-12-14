@@ -18,6 +18,12 @@ services:
       PORT: ${PORT_AUTH}
       MONGO_URI: ${MONGO_URI}
       CLIENT_ORIGIN: ${CLIENT_ORIGIN}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
+      # Used only by `npm run seed:admin` inside this container.
+      SEED_ADMIN_NAME: ${SEED_ADMIN_NAME}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD}
     volumes:
       # Bind mount makes source edits visible immediately.
       - ./services/auth-service:/app
@@ -35,6 +41,8 @@ services:
       PORT: ${PORT_API}
       MONGO_URI: ${MONGO_URI}
       CLIENT_ORIGIN: ${CLIENT_ORIGIN}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
     volumes:
       - ./services/hotel-api-service:/app
       - /app/node_modules
@@ -49,6 +57,8 @@ services:
     environment:
       PORT: ${PORT_REALTIME}
       CLIENT_ORIGIN: ${CLIENT_ORIGIN}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
     volumes:
       - ./services/realtime-service:/app
       - /app/node_modules

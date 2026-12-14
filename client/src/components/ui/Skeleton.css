@@ -1,0 +1,49 @@
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--secondary) 25%,
+    var(--secondary) 37%,
+    var(--secondary) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton--text {
+  height: 0.85rem;
+  margin-bottom: var(--space-3);
+}
+
+.skeleton--heading {
+  width: 48%;
+  height: 1.6rem;
+  margin-bottom: var(--space-4);
+}
+
+.skeleton--block {
+  height: 12rem;
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-4);
+}
+
+.skeleton--row {
+  height: 3rem;
+  margin-bottom: var(--space-3);
+}
+
+.skeleton-page {
+  width: min(100% - var(--space-8), var(--content-max));
+  margin: var(--space-16) auto;
+}
+
+.skeleton-table {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
